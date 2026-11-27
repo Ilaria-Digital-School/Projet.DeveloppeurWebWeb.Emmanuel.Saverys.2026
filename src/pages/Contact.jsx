@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import CreateFormContact from "../component/FormContact";
 import CreateQuestion from "../component/elements/createQuestion";
 import CreateTopPageInfos from "../component/elements/createTopPageInfos";
@@ -7,17 +7,61 @@ import PostPermis from "/PDF/Formation post-permis.pdf";
 import AAC from "/PDF/AAC.pdf";
 import LITIGE from "/PDF/REclamations ET LITIGE.pdf";
 import CS from "/PDF/J3DP00_DEPLIANT_CONDUITE_SUPERVISEE-web.pdf";
-import CreateRemoveHour from "../component/elements/createRemoveHour";
 import useDocumentMeta from "../component/useDocumentMeta";
 import CoursTheorique from "/PDF/coursTheorique.pdf";
 
 const Contact = () => {
+
   useDocumentMeta({
     title: "FAQ & Contact | ECSR Rafa Auto Conduite",
     description:
       "Consultez notre FAQ et contactez ECSR Rafa Auto Conduite à Saintes pour toutes vos questions, demandes d'inscription ou renseignements sur le permis B et le code de la route.",
     canonical: "https://ecsr-rafa.com/contact",
   });
+
+  const [selectedCategory, setSelectedCategory] = useState("Toutes");
+  const [searchTerm, setSearchTerm] = useState("");
+
+  useEffect(() => {
+    const normalize = (text) =>
+      text.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+
+    const categories = document.querySelectorAll(".faq-category-title");
+    const questions = document.querySelectorAll(".question-card");
+
+    let currentCategory = "";
+
+    categories.forEach((category) => {
+      currentCategory = category.textContent.trim();
+
+      // Vérifie si la catégorie sélectionnée correspond.
+      const showCategory =
+        selectedCategory === "Toutes" ||
+        currentCategory === selectedCategory;
+
+      // Récupère les questions de cette catégorie.
+      let hasVisibleQuestion = false;
+
+      let next = category.nextElementSibling;
+
+      while (next && !next.classList.contains("faq-category-title")) {
+        if (next.classList.contains("question-card")) {
+          const matchesSearch = normalize(next.innerText).includes(
+            normalize(searchTerm)
+          );
+
+          next.style.display = showCategory && matchesSearch ? "" : "none";
+
+          if (showCategory && matchesSearch) hasVisibleQuestion = true;
+        }
+
+        next = next.nextElementSibling;
+      }
+
+      // Affiche la catégorie uniquement si elle contient des résultats.
+      category.style.display = hasVisibleQuestion ? "" : "none";
+    });
+  }, [selectedCategory, searchTerm]);
   return (
     <div>
       <CreateTopPageInfos
@@ -28,6 +72,7 @@ const Contact = () => {
       <strong className="questionPreRepondu-title">
         Question pré-répondue ci-dessous :
       </strong>
+
       <input
         type="text"
         className="faq-search"
@@ -59,6 +104,18 @@ const Contact = () => {
           });
         }}
       />
+      <select
+        className="faq-category-filter"
+        value={selectedCategory}
+        onChange={(e) => setSelectedCategory(e.target.value)}
+      >
+        <option value="Toutes">Toutes les catégories</option>
+        <option value="Inscriptions et documents :">Inscriptions et documents</option>
+        <option value="Notre Auto-école :">Notre Auto-école</option>
+        <option value="Cours et formations :">Cours et formations</option>
+        <option value="Examens :">Examens</option>
+        <option value="Renseignements :">Renseignements</option>
+      </select>
       <strong className="faq-category-title">
         Inscriptions et documents :
       </strong>
@@ -1142,7 +1199,6 @@ conduire/permis-1-eu-par-jour/definition-du-permis-1-eu-par-jour"
         }
       />
       <CreateFormContact />
-      <CreateRemoveHour />
     </div>
   );
 };

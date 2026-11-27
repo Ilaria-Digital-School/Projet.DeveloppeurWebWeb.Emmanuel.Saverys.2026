@@ -9,6 +9,7 @@ import Utilisateur from "../assets/666201.png";
 import useDocumentMeta from "../component/useDocumentMeta";
 import CreateInfos from "../component/elements/createImportTopInfos";
 
+
 const Avis = () => {
   useDocumentMeta({
     title: "Avis clients | ECSR Rafa Auto Conduite",
@@ -96,6 +97,7 @@ const Avis = () => {
           </div>
         </div>
  <CreateAvisGoogleMap avis={avisMock} />
+ 
         <div className="Satisfaction-div">
           <h2>• Satisfaction Élève</h2>
 
@@ -134,6 +136,7 @@ const Avis = () => {
             }
           />
         </div>
+        <CreateFormAvis />
       </section>
 
      

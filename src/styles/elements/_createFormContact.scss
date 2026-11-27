@@ -1,157 +1,292 @@
+
 @use "../variables" as *;
 @use "../mixins" as *;
 
 // ==========================================
-// FORMULAIRE DE CONTACT
+// FORMULAIRE DE CONTACT — ECSR RAFA
+// Style harmonisé avec les cartes FAQ
 // ==========================================
 
 .contact-form-container {
-  max-width: 700px;
-  margin: 4rem auto 2rem;
-  padding: 2rem;
+  position: relative;
 
-  background-color: $background-color;
-  border-radius: 12px;
-  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+  // Même largeur et centrage que les cartes FAQ
+  width: 95%;
+  max-width: 900px;
+  margin: 12.5rem auto 3rem;
+  padding: clamp(1.3rem, 3vw, 2rem);
+
+  overflow: hidden;
+
+  background: #fff;
+  border: 1px solid rgba(209, 45, 93, 0.09);
+  border-radius: 13px;
+
+  box-shadow: 0 3px 14px rgba(80, 20, 40, 0.035);
+
+  transition:
+    border-color 0.3s ease,
+    box-shadow 0.3s ease,
+    transform 0.3s ease;
+
+  // Même réaction au survol que les cartes FAQ
+  &:hover {
+    border-color: rgba(209, 45, 93, 0.25);
+    box-shadow: 0 7px 22px rgba(80, 20, 40, 0.07);
+  }
+
+  // ==========================================
+  // TITRE
+  // ==========================================
 
   h2 {
-    margin-bottom: 0.5rem;
+    margin: 0 0 1.2rem;
 
-    color: $text-color;
-    font-family: "Poppins", sans-serif;
+    color: #30242b;
+    font-family: Arial, sans-serif;
+    font-size: 1.5rem;
+    font-weight: 800;
+
+    text-align: center;
+
+    // Soulignement identique aux titres FAQ
+    &::after {
+      content: "";
+      display: block;
+
+      width: 75px;
+      height: 4px;
+
+      margin: 0.8rem auto 0;
+
+      background: linear-gradient(
+        135deg,
+        #d12d5d,
+        #c92453,
+        #b11f4a
+      );
+
+      border-radius: 999px;
+    }
+  }
+
+  // Texte d'introduction
+  h4 {
+    margin: 0 0 1.5rem;
+
+    color: #625761;
+    font-family: Arial, sans-serif;
+    font-size: 0.92rem;
+    font-weight: 400;
+    line-height: 1.65;
+
     text-align: center;
   }
 
-  p {
-    margin-bottom: 1.5rem;
-
-    color: $text-color;
-    font-family: "Inter", sans-serif;
-  }
+  // ==========================================
+  // FORMULAIRE
+  // ==========================================
 
   form {
     display: flex;
     flex-direction: column;
     gap: 1rem;
 
+    // Prénom et nom sur une même ligne
     .input-row {
       display: flex;
-      flex-wrap: wrap;
       gap: 1rem;
+      width: 100%;
 
       input {
         flex: 1;
-        min-width: 45%;
+        min-width: 0;
       }
     }
 
+    // Champs de saisie
     input,
     select,
     textarea {
       box-sizing: border-box;
       width: 100%;
-      padding: 0.8rem;
+      min-width: 0;
 
-      border: 1px solid #ccc;
-      border-radius: $border-radius-md;
+      padding: 0.8rem 1rem;
 
-      font-family: "Inter", sans-serif;
-      font-size: 1rem;
+      color: #30242b;
+      font-family: Arial, sans-serif;
+      font-size: 0.92rem;
 
+      background: #fff;
+
+      border: 1px solid rgba(209, 45, 93, 0.16);
+      border-radius: 9px;
+
+      outline: none;
+
+      transition:
+        border-color 0.25s ease,
+        box-shadow 0.25s ease,
+        background-color 0.25s ease;
+
+      &::placeholder {
+        color: #a39aa0;
+        opacity: 1;
+      }
+
+      // Mise en évidence du champ actif
+      &:focus {
+        border-color: #d12d5d;
+
+        box-shadow: 0 0 0 3px rgba(209, 45, 93, 0.08);
+      }
+
+      // Champ contenant une erreur
       &.error {
-        border: 2px solid #c92453;
+        border: 1.5px solid #c92453;
+        background: #fff7f9;
+
+        box-shadow: 0 0 0 3px rgba(201, 36, 83, 0.06);
       }
     }
+
+    // ==========================================
+    // LISTE DÉROULANTE
+    // ==========================================
+
+    select {
+      appearance: none;
+      cursor: pointer;
+
+      // Flèche personnalisée
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23b11f4a' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+
+      background-repeat: no-repeat;
+      background-position: right 1rem center;
+      background-size: 16px;
+
+      padding-right: 2.8rem;
+    }
+
+    // ==========================================
+    // PRÉFÉRENCE DE CONTACT
+    // ==========================================
+
+    label {
+      display: block;
+
+      margin-bottom: -0.55rem;
+
+      color: #30242b;
+      font-family: Arial, sans-serif;
+      font-size: 0.9rem;
+      font-weight: 700;
+    }
+
+    // ==========================================
+    // ZONE DE MESSAGE
+    // ==========================================
 
     textarea {
-      min-height: 120px;
+      min-height: 135px;
       resize: vertical;
+      line-height: 1.65;
     }
+
+    // ==========================================
+    // MESSAGES D'ERREUR
+    // ==========================================
 
     .error-msg {
-      margin-top: -0.5rem;
-      margin-bottom: 0.5rem;
+      display: block;
+
+      margin-top: -0.6rem;
+      padding-left: 0.25rem;
 
       color: #c92453;
-      font-size: 0.9rem;
+      font-family: Arial, sans-serif;
+      font-size: 0.85rem;
+      font-weight: 600;
     }
+
+    // ==========================================
+    // BOUTON ENVOYER
+    // ==========================================
 
     button {
-      padding: 0.9rem 2rem;
+      position: relative;
+      overflow: hidden;
+
+      width: 100%;
+      padding: 0.85rem 1.5rem;
+      margin-top: 0.2rem;
+
+      color: #fff;
+      font-family: Arial, sans-serif;
+      font-size: 0.95rem;
+      font-weight: 700;
+
+      background: linear-gradient(
+        135deg,
+        #d12d5d,
+        #c92453,
+        #b11f4a
+      );
 
       border: none;
-      border-radius: $border-radius-full;
+      border-radius: 9px;
 
-      background-color: $text-color;
-      color: $text-light;
-
-      font-size: 1rem;
-      font-weight: $font-weight-bold;
+      box-shadow: 0 3px 10px rgba(177, 31, 74, 0.12);
 
       cursor: pointer;
-      transition: background-color $transition-base;
+
+      transition:
+        background 0.25s ease,
+        box-shadow 0.25s ease,
+        transform 0.25s ease;
 
       &:hover {
-        background-color: #000;
+        background: linear-gradient(
+          135deg,
+          #c92453,
+          #b11f4a
+        );
+
+        box-shadow: 0 6px 16px rgba(177, 31, 74, 0.2);
+        transform: translateY(-2px);
+      }
+
+      &:active {
+        transform: translateY(0);
+        box-shadow: 0 2px 6px rgba(177, 31, 74, 0.12);
+      }
+
+      &:focus-visible {
+        outline: 3px solid rgba(209, 45, 93, 0.25);
+        outline-offset: 3px;
       }
     }
-  }
 
-  // ==========================================
-  // RESPONSIVE
-  // ==========================================
+    // ==========================================
+    // MESSAGE DE CONFIRMATION
+    // ==========================================
 
-  @media (max-width: 1440px) {
-    max-width: 500px;
-    width: 90%;
+    .success-msg {
+      margin: 0;
+      padding: 0.85rem 1rem;
 
-    h2 {
-      font-size: 1.3rem;
-    }
-
-    p {
-      margin-bottom: 1rem;
+      color: #216b45;
+      font-family: Arial, sans-serif;
       font-size: 0.9rem;
-    }
+      font-weight: 600;
+      line-height: 1.6;
 
-    form {
-      gap: 0.7rem;
+      text-align: center;
 
-      .input-row {
-        gap: 0.5rem;
-
-        input {
-          min-width: 100%;
-          padding: 0.6rem;
-          font-size: 0.9rem;
-        }
-      }
-
-      input,
-      select,
-      textarea {
-        padding: 0.6rem;
-        font-size: 0.9rem;
-      }
-
-      textarea {
-        min-height: 90px;
-      }
-
-      button {
-        padding: 0.7rem 1.5rem;
-        font-size: 0.9rem;
-      }
-    }
-  }
-
-  @include respond-to(tablet) {
-    padding: 1.5rem;
-
-    form {
-      .input-row {
-        flex-direction: column;
-      }
+      background: rgba(34, 197, 94, 0.07);
+      border: 1px solid rgba(34, 197, 94, 0.2);
+      border-radius: 9px;
     }
   }
 }
@@ -162,25 +297,168 @@
 
 .contact-info-header {
   width: 100%;
-  margin-bottom: 2rem;
+  margin-bottom: 1.5rem;
+  padding: 0.8rem 1rem;
 
-  color: #1f2933;
-  font-family: "Inter", sans-serif;
-  font-size: 1rem;
+  color: #30242b;
+  font-family: Arial, sans-serif;
+  font-size: 0.92rem;
 
   text-align: center;
 
+  background: #fff8fa;
+  border: 1px solid rgba(209, 45, 93, 0.1);
+  border-radius: 9px;
+
+  p {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+
+    margin: 0;
+    line-height: 1.8;
+  }
+
+  svg {
+    flex-shrink: 0;
+    color: #d12d5d;
+  }
+
   a {
-    color: #2563eb;
-    font-weight: $font-weight-medium;
+    color: #b11f4a !important;
+    font-weight: 700;
     text-decoration: none;
 
+    transition: color 0.25s ease;
+
     &:hover {
+      color: #d12d5d !important;
       text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+  }
+}
+
+// ==========================================
+// RESPONSIVE — TABLETTE
+// ==========================================
+
+@media (max-width: 768px) {
+  .contact-form-container {
+    width: 95%;
+    padding: 1.3rem;
+
+    h2 {
+      font-size: 1.35rem;
+    }
+
+    h4 {
+      font-size: 0.9rem;
+    }
+
+    form {
+      .input-row {
+        flex-direction: column;
+        gap: 0.8rem;
+      }
+
+      input,
+      select,
+      textarea {
+        padding: 0.75rem 0.85rem;
+        font-size: 0.9rem;
+      }
+
+      textarea {
+        min-height: 120px;
+      }
     }
   }
 
-  @include respond-to(mobile) {
-    font-size: 0.95rem;
+  .contact-info-header {
+    font-size: 0.88rem;
+  }
+}
+
+// ==========================================
+// RESPONSIVE — MOBILE
+// ==========================================
+
+@media (max-width: 480px) {
+  .contact-form-container {
+    width: 94%;
+    margin: 6.5rem auto 4rem;
+    padding: 1rem;
+
+    border-radius: 11px;
+
+    h2 {
+      font-size: 1.2rem;
+
+      &::after {
+        width: 60px;
+        height: 3px;
+      }
+    }
+
+    h4 {
+      margin-bottom: 1.2rem;
+      font-size: 0.86rem;
+    }
+
+    form {
+      gap: 0.85rem;
+
+      input,
+      select,
+      textarea {
+        padding: 0.7rem 0.8rem;
+        font-size: 0.87rem;
+      }
+
+      textarea {
+        min-height: 110px;
+      }
+
+      label {
+        font-size: 0.85rem;
+      }
+
+      .error-msg {
+        font-size: 0.8rem;
+      }
+
+      button {
+        padding: 0.8rem 1rem;
+        font-size: 0.9rem;
+      }
+    }
+  }
+
+  .contact-info-header {
+    margin-bottom: 1.2rem;
+    padding: 0.7rem;
+
+    font-size: 0.82rem;
+
+    p {
+      gap: 0.3rem;
+    }
+  }
+}
+
+// ==========================================
+// ACCESSIBILITÉ
+// ==========================================
+
+@media (prefers-reduced-motion: reduce) {
+  .contact-form-container,
+  .contact-form-container *,
+  .contact-info-header,
+  .contact-info-header * {
+    transition: none !important;
+    animation: none !important;
   }
 }

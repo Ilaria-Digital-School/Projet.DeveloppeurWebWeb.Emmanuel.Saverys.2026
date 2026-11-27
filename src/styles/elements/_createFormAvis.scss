@@ -1,63 +1,222 @@
 
 @use "../variables" as *;
 
-// COULEURS DU FORMULAIRE
 $form-primary: #d12d5d;
-$form-primary-dark: #b11f4a;
-$form-primary-light: #ed7193;
+$form-dark: #b11f4a;
+$form-light: #ed7193;
 $form-background: #fff4f7;
 $form-text: #414047;
-$form-muted: #85818a;
 $form-border: rgba(209, 45, 93, 0.16);
 
-// CONTENEUR PRINCIPAL
+// Section
+.avis-section {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0 12px;
+  box-sizing: border-box;
+}
+
+// Bouton Google
+.google-review-btn {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  width: min(470px, 100%);
+  box-sizing: border-box;
+  margin: 25px auto 0;
+  padding: 20px 23px;
+  overflow: hidden;
+  border: 1px solid rgba(66, 133, 244, 0.2);
+  border-radius: 18px;
+  color: #414141;
+  background: linear-gradient(135deg, #fff, #f4f8ff);
+  box-shadow: 0 7px 24px rgba(66, 133, 244, 0.1);
+  text-decoration: none;
+  transition: transform 250ms ease, box-shadow 250ms ease, border-color 250ms ease;
+  animation: google-float 3.5s ease-in-out infinite;
+
+  &::before {
+    content: "";
+    position: absolute;
+    top: -100%;
+    left: -60%;
+    width: 40%;
+    height: 300%;
+    background: linear-gradient(90deg, transparent, rgba(66, 133, 244, 0.12), transparent);
+    transform: rotate(25deg);
+    transition: left 650ms ease;
+    pointer-events: none;
+  }
+
+  &:hover {
+    transform: translateY(-5px);
+    border-color: rgba(66, 133, 244, 0.45);
+    box-shadow: 0 13px 30px rgba(66, 133, 244, 0.17);
+
+    &::before { left: 140%; }
+
+    .google-review-btn__logo { transform: rotate(10deg) scale(1.12); }
+    .google-review-btn__arrow { transform: translate(4px, -4px); }
+  }
+
+  &:active { transform: scale(0.98); }
+
+  &:focus-visible {
+    outline: 2px solid #4285f4;
+    outline-offset: 4px;
+  }
+
+  &__top {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  &__logo {
+    display: grid;
+    flex: 0 0 43px;
+    width: 43px;
+    height: 43px;
+    place-items: center;
+    border-radius: 13px;
+    background: white;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.06);
+    color: #4285f4;
+    font-family: Arial, sans-serif;
+    font-size: 34px;
+    font-weight: 800;
+    line-height: 1;
+    background-image: conic-gradient(
+      from -45deg,
+      #4285f4 0deg 90deg,
+      #34a853 90deg 180deg,
+      #fbbc05 180deg 250deg,
+      #ea4335 250deg 310deg,
+      #4285f4 310deg 360deg
+    );
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    transition: transform 250ms ease;
+  }
+
+  &__heading {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 4px;
+    font-size: 17px;
+    font-weight: 800;
+
+    small {
+      color: #777;
+      font-size: 11px;
+      font-weight: 500;
+    }
+  }
+
+  &__arrow {
+    color: #4285f4;
+    font-size: 24px;
+    transition: transform 250ms ease;
+  }
+
+  &__bottom {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 11px;
+    border-radius: 11px;
+    color: white;
+    background: linear-gradient(110deg, #4285f4, #3478df);
+    box-shadow: 0 4px 12px rgba(66, 133, 244, 0.2);
+    font-size: 13px;
+    font-weight: 700;
+    transition: box-shadow 250ms ease;
+  }
+
+  &:hover &__bottom {
+    box-shadow: 0 6px 17px rgba(66, 133, 244, 0.3);
+  }
+
+  &__stars {
+    color: #ffcf40;
+    font-size: 17px;
+    letter-spacing: 1px;
+  }
+}
+
+@keyframes google-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-3px); }
+}
+
+// Séparation Google / formulaire
+.avis-separator {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  width: min(470px, 100%);
+  margin: 25px auto;
+  color: #999;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+
+  &::before,
+  &::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, $form-border, transparent);
+  }
+}
+
+// Formulaire
 .form-container {
   position: relative;
-  width: min(1000px, 100%);
+  width: min(1050px, 100%);
   box-sizing: border-box;
-  margin: 120px auto 0;
-  padding: clamp(25px, 4vw, 45px);
+  margin: 0 auto 100px;
+  padding: clamp(22px, 3vw, 32px);
   overflow: hidden;
   border: 1px solid $form-border;
   border-radius: $border-radius-lg;
   background: linear-gradient(145deg, #fff, $form-background);
-  box-shadow: 0 12px 35px rgba(177, 31, 74, 0.08);
+  box-shadow: 0 8px 25px rgba(177, 31, 74, 0.07);
 
-  // Barre décorative supérieure
   &::before {
     content: "";
     position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 4px;
-    background: linear-gradient(
-      90deg,
-      $form-primary-dark,
-      $form-primary,
-      $form-primary-light
-    );
+    inset: 0 0 auto;
+    height: 3px;
+    background: linear-gradient(90deg, $form-dark, $form-primary, $form-light);
   }
 
   h2 {
-    margin: 0 0 $spacing-xl;
-    color: $form-primary-dark;
-    font-size: clamp(26px, 3vw, 34px);
+    width: 100%;
+    margin: 0 0 $spacing-lg;
+    color: $form-dark;
+    font-size: clamp(20px, 2.5vw, 24px);
     font-weight: $font-weight-bold;
     text-align: center;
+    line-height: 1.25;
   }
 }
 
-// STRUCTURE DU FORMULAIRE
 .avis-form {
   display: flex;
   flex-direction: column;
-  gap: $spacing-lg;
+  gap: $spacing-md;
 
-  // Nom et prénom sur une même ligne
   .name-row {
     display: flex;
-    gap: $spacing-lg;
+    gap: $spacing-md;
 
     .form-group {
       flex: 1;
@@ -66,11 +225,11 @@ $form-border: rgba(209, 45, 93, 0.16);
   }
 }
 
-// CHAMPS ET LABELS
+// Champs
 .form-group {
   display: flex;
   flex-direction: column;
-  gap: 9px;
+  gap: 7px;
   min-width: 0;
 
   label {
@@ -84,83 +243,79 @@ $form-border: rgba(209, 45, 93, 0.16);
   textarea {
     width: 100%;
     box-sizing: border-box;
-    padding: 14px 15px;
+    padding: 11px 13px;
     border: 1px solid $form-border;
     border-radius: $border-radius-md;
     outline: none;
     color: $form-text;
-    background: rgba(255, 255, 255, 0.9);
+    background: rgba(255, 255, 255, 0.95);
     font-family: inherit;
-    font-size: $font-size-small;
-    transition:
-      border-color $transition-hover,
-      box-shadow $transition-hover;
+    font-size: 14px;
+    transition: border-color $transition-hover, box-shadow $transition-hover;
 
-    &::placeholder {
-      color: #aaa2a6;
-    }
+    &::placeholder { color: #aaa2a6; }
 
     &:focus {
       border-color: $form-primary;
-      box-shadow: 0 0 0 3px rgba(209, 45, 93, 0.09);
+      box-shadow: 0 0 0 3px rgba(209, 45, 93, 0.08);
     }
   }
 
-  select {
-    cursor: pointer;
-  }
+  select { cursor: pointer; }
 
   textarea {
-    min-height: 160px;
+    min-height: 120px;
     resize: vertical;
     line-height: 1.6;
   }
 }
 
-// ÉTOILES DE NOTATION
+// Étoiles
 .stars {
   display: flex;
   flex-direction: row-reverse;
   justify-content: flex-end;
   align-items: center;
-  gap: 3px;
+  gap: 4px;
   width: fit-content;
-  padding: 6px 10px;
+  padding: 7px 10px;
   border: 1px solid $form-border;
   border-radius: $border-radius-md;
   background: white;
-  cursor: pointer;
 }
 
 .star {
+  padding: 0;
+  border: 0;
   color: #d8d1d4;
-  font-size: 21px;
+  background: transparent;
+  font-size: 23px;
   line-height: 1;
-  transition:
-    color 180ms ease,
-    transform 180ms ease;
+  cursor: pointer;
+  transition: color 180ms ease, transform 180ms ease;
 
-  // Colore l'étoile survolée et les précédentes
   &.filled,
   &:hover,
-  &:hover ~ & {
-    color: #f5a018;
-  }
+  &:hover ~ & { color: #f5a018; }
 
-  &:hover {
-    transform: scale(1.1);
+  &:hover { transform: scale(1.15); }
+
+  &:focus-visible {
+    outline: 2px solid $form-primary;
+    outline-offset: 2px;
   }
 }
 
-// CHOIX DE PUBLICATION
+// Autorisation
 .publication-choice {
   display: flex;
-  gap: $spacing-md;
+  gap: $spacing-sm;
 }
 
 .choice-btn {
   flex: 1;
-  padding: 12px;
+  min-width: 0;
+  padding: 10px 13px;
   border: 1px solid $form-border;
   border-radius: $border-radius-md;
   color: $form-text;
@@ -168,129 +323,137 @@ $form-border: rgba(209, 45, 93, 0.16);
   font-size: $font-size-small;
   font-weight: $font-weight-semibold;
   cursor: pointer;
-  transition:
-    background $transition-hover,
-    color $transition-hover,
-    border-color $transition-hover,
-    box-shadow $transition-hover;
+  transition: all $transition-hover;
 
   &:hover {
     border-color: $form-primary;
     color: $form-primary;
   }
 
-  // Apparence du choix sélectionné
   &.active {
     border-color: $form-primary;
     color: white;
-    background: linear-gradient(
-      120deg,
-      $form-primary-dark,
-      $form-primary,
-      $form-primary-light
-    );
-    box-shadow: 0 4px 12px rgba(209, 45, 93, 0.15);
+    background: linear-gradient(120deg, $form-dark, $form-primary, $form-light);
+    box-shadow: 0 3px 10px rgba(209, 45, 93, 0.14);
   }
 }
 
-// BOUTON D'ENVOI
+// Envoi
 .btn-submit {
   width: 100%;
-  padding: 15px 20px;
+  padding: 12px 18px;
   border: none;
   border-radius: $border-radius-md;
   color: white;
-  background: linear-gradient(
-    120deg,
-    $form-primary-dark,
-    $form-primary,
-    $form-primary-light
-  );
-  box-shadow: 0 5px 15px rgba(209, 45, 93, 0.17);
+  background: linear-gradient(120deg, $form-dark, $form-primary, $form-light);
+  box-shadow: 0 4px 12px rgba(209, 45, 93, 0.15);
   font-size: $font-size-small;
   font-weight: $font-weight-bold;
   cursor: pointer;
-  transition:
-    transform $transition-hover,
-    box-shadow $transition-hover;
+  transition: transform $transition-hover, box-shadow $transition-hover;
 
   &:hover {
     transform: translateY(-2px);
-    box-shadow: 0 8px 20px rgba(209, 45, 93, 0.23);
+    box-shadow: 0 7px 16px rgba(209, 45, 93, 0.2);
   }
 
-  &:active {
-    transform: translateY(0);
-  }
+  &:active { transform: translateY(0); }
 }
 
-// MESSAGE DE CONFIRMATION OU D'ERREUR
-.avis-form > p {
+.form-message {
   margin: 0;
-  padding: 13px;
-  border-radius: $border-radius-sm;
+  padding: 10px 12px;
+  border: 1px solid $form-border;
+  border-radius: $border-radius-md;
   background: $form-background;
   font-size: $font-size-small;
   line-height: 1.5;
   text-align: center;
+
+  &.error { color: #c62828; }
+  &.success { color: #2e7d32; }
 }
 
-// TABLETTE
+// Responsive
 @media (max-width: 768px) {
-  .form-container {
-    width: 100%;
-    padding: $spacing-xl;
-  }
-
-  .avis-form {
-    gap: $spacing-lg;
-  }
+  .form-container { padding: $spacing-lg; }
 }
 
-// MOBILE
 @media (max-width: 600px) {
+  .google-review-btn {
+    padding: 16px;
+    border-radius: 15px;
+
+    &__logo {
+      flex-basis: 38px;
+      width: 38px;
+      height: 38px;
+      font-size: 30px;
+    }
+
+    &__heading { font-size: 15px; }
+    &__bottom { font-size: 12px; }
+  }
+
   .form-container {
-    margin-top: 50px;
-    padding: $spacing-xl $spacing-md;
+    margin-bottom: 80px;
+    padding: $spacing-lg $spacing-md;
     border-radius: $border-radius-md;
 
     h2 {
-      margin-bottom: $spacing-lg;
-      font-size: 25px;
+      margin-bottom: $spacing-md;
+      font-size: 23px;
     }
   }
 
   .avis-form {
-    gap: $spacing-lg;
-  }
+    gap: $spacing-md;
 
-  .name-row {
-    flex-direction: column;
-    gap: $spacing-lg;
+    .name-row {
+      flex-direction: column;
+      gap: $spacing-md;
+    }
   }
 
   .form-group {
+    gap: 6px;
+
+    label { font-size: 13px; }
+
     input,
     select,
     textarea {
-      padding: 12px;
-      font-size: 14px;
+      padding: 11px;
+      font-size: 13px;
     }
 
-    textarea {
-      min-height: 130px;
-    }
+    textarea { min-height: 110px; }
   }
 
-  .star {
-    font-size: 20px;
-  }
+  .star { font-size: 21px; }
+  .choice-btn { padding: 9px; font-size: 13px; }
+  .btn-submit { padding: 12px; }
+}
 
-  .choice-btn {
-    padding: 11px;
-  }
-
-  .btn-submit {
+@media (max-width: 350px) {
+  .google-review-btn {
     padding: 13px;
+
+    &__heading { font-size: 13px; }
+    &__heading small { font-size: 10px; }
+    &__bottom { gap: 6px; font-size: 11px; }
+    &__stars { font-size: 14px; }
+  }
+
+  .form-container { padding: $spacing-md $spacing-sm; }
+  .publication-choice { flex-direction: column; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .avis-section *,
+  .avis-section *::before,
+  .avis-section *::after {
+    animation: none !important;
+    transition: none !important;
   }
 }

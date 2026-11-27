@@ -2,7 +2,7 @@ import React from "react";
 
 const CreateSideInfos = ({ image, title1, text1, title2, text2, title3, text3 }) => {
   return (
-    <section className="side-infos">
+    <section className="side-infos" id="horaires">
       <div className="side-infos__image">
         <img src={image} alt={title1} />
       </div>

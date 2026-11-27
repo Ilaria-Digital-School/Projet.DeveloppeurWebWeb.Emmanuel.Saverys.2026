@@ -21,10 +21,10 @@ $avis-width: 1550px;
   width: 100%;
   margin-top: 130px;
   padding: $spacing-2xl $spacing-lg;
+  padding-bottom: calc(#{$spacing-2xl} + 70px);
   overflow: hidden;
   color: $avis-text;
 
-  // Décorations lumineuses
   &::before,
   &::after {
     content: "";
@@ -229,7 +229,7 @@ $avis-width: 1550px;
 .avis-list-GM {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  align-content: stretch;
+  align-content: start;
   gap: 24px;
   min-width: 0;
 }
@@ -239,8 +239,11 @@ $avis-width: 1550px;
   position: relative;
   display: flex;
   flex-direction: column;
+  width: 100%;
+  height: 340px;
+  min-height: 340px;
+  box-sizing: border-box;
   min-width: 0;
-  min-height: 280px;
   padding: 30px;
   overflow: hidden;
   border: 1px solid rgba(255, 255, 255, 0.95);
@@ -250,7 +253,9 @@ $avis-width: 1550px;
   box-shadow: 0 10px 28px rgba(177, 31, 74, 0.07);
   backdrop-filter: blur(12px);
   cursor: pointer;
-  animation: avis-card-in 650ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+
+  animation: avis-slide-left 750ms cubic-bezier(0.22, 0.75, 0.25, 1) both;
+
   transition:
     transform $transition-hover,
     box-shadow $transition-hover,
@@ -302,6 +307,7 @@ $avis-width: 1550px;
     position: relative;
     z-index: 1;
     display: flex;
+    flex-shrink: 0;
     align-items: center;
     gap: 15px;
     margin-bottom: 18px;
@@ -346,30 +352,45 @@ $avis-width: 1550px;
   &__stars {
     position: relative;
     z-index: 1;
+    flex-shrink: 0;
     margin-bottom: 16px;
     color: $avis-star;
     font-size: 19px;
     letter-spacing: 3px;
   }
 
-  // TEXTE DE L'AVIS
+  // TEXTE COMPLET DE L'AVIS
   &__text {
-    display: -webkit-box;
     position: relative;
     z-index: 1;
+    flex: 1;
+    min-height: 0;
     margin: 0 0 18px;
-    overflow: hidden;
+    overflow-y: auto;
+    overflow-x: hidden;
+    overflow-wrap: anywhere;
+    scroll-behavior: auto;
     color: #57535a;
     font-size: 15px;
     line-height: 1.8;
-    -webkit-box-orient: vertical;
-    -webkit-line-clamp: 5;
+    scrollbar-width: thin;
+    scrollbar-color: $avis-primary-light transparent;
+
+    &::-webkit-scrollbar {
+      width: 4px;
+    }
+
+    &::-webkit-scrollbar-thumb {
+      border-radius: 10px;
+      background: $avis-primary-light;
+    }
   }
 
   // DATE
   small {
     position: relative;
     z-index: 1;
+    flex-shrink: 0;
     margin-top: auto;
     color: #99929a;
     font-size: 12px;
@@ -422,28 +443,33 @@ $avis-width: 1550px;
   align-items: center;
   justify-content: center;
   padding: $spacing-lg;
+  overflow-y: auto;
   background: rgba(55, 28, 38, 0.62);
   backdrop-filter: blur(10px);
   animation: avis-modal-in 250ms ease both;
 
   > div {
     width: min(700px, 90%);
+    max-height: calc(100vh - 80px);
+    overflow-y: auto;
     animation: avis-card-in 350ms ease both;
   }
 
   .avis-card-GM {
-    min-height: 300px;
+    height: 380px;
+    min-height: 380px;
     padding: 38px;
     border-color: $avis-border;
     cursor: default;
     background: $avis-surface;
+    animation: none;
 
     &:hover {
       transform: none;
     }
   }
 
-  // Boutons
+  // BOUTONS
   button {
     position: absolute;
     display: grid;
@@ -464,7 +490,7 @@ $avis-width: 1550px;
     }
   }
 
-  // Flèches
+  // FLÈCHES
   &__arrow {
     top: 50%;
     width: 46px;
@@ -481,7 +507,7 @@ $avis-width: 1550px;
     }
   }
 
-  // Fermeture
+  // FERMETURE
   &__close {
     top: 20px;
     right: 25px;
@@ -525,6 +551,20 @@ $avis-width: 1550px;
   }
 }
 
+// ANIMATION DESKTOP : GLISSEMENT VERS LA GAUCHE
+@keyframes avis-slide-left {
+  from {
+    opacity: 0;
+    transform: translateX(65px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+// ANIMATION D'APPARITION
 @keyframes avis-card-in {
   from {
     opacity: 0;
@@ -559,7 +599,8 @@ $avis-width: 1550px;
   }
 
   .avis-card-GM {
-    min-height: 250px;
+    height: 320px;
+    min-height: 320px;
     padding: 23px;
 
     &__top {
@@ -587,6 +628,7 @@ $avis-width: 1550px;
   .avis-container-GM {
     margin-top: 80px;
     padding: $spacing-xl $spacing-md;
+    padding-bottom: calc(#{$spacing-xl} + 60px);
   }
 
   .avis-heading-GM {
@@ -683,7 +725,7 @@ $avis-width: 1550px;
     }
   }
 
-  // CARTES
+  // CARTES MOBILE
   .avis-list-GM {
     grid-template-columns: minmax(0, 1fr);
     gap: 20px;
@@ -691,8 +733,12 @@ $avis-width: 1550px;
   }
 
   .avis-card-GM {
-    min-height: 250px;
+    height: 320px;
+    min-height: 320px;
     padding: 25px;
+
+    // ANIMATION MOBILE : FONDU ET LÉGER ZOOM
+    animation: avis-mobile-in 550ms cubic-bezier(0.2, 0.7, 0.3, 1) both;
 
     &__top {
       gap: 13px;
@@ -723,7 +769,6 @@ $avis-width: 1550px;
       margin-bottom: 15px;
       font-size: 14px;
       line-height: 1.75;
-      -webkit-line-clamp: 5;
     }
 
     small {
@@ -742,14 +787,17 @@ $avis-width: 1550px;
     > div {
       width: calc(100% - 45px);
       max-width: 500px;
+      max-height: calc(100vh - 100px);
     }
 
     .avis-card-GM {
-      min-height: 260px;
+      height: 340px;
+      min-height: 340px;
       padding: 25px;
+      animation: none;
     }
 
-    // Flèches rapprochées et centrées en bas de la modale
+    // FLÈCHES EN BAS DE LA MODALE
     &__arrow {
       top: auto;
       bottom: 18px;
@@ -778,11 +826,25 @@ $avis-width: 1550px;
   }
 }
 
+// ANIMATION MOBILE
+@keyframes avis-mobile-in {
+  from {
+    opacity: 0;
+    transform: scale(0.96) translateY(12px);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
 // TRÈS PETITS ÉCRANS
 @media (max-width: 380px) {
   .avis-container-GM {
     padding-right: 12px;
     padding-left: 12px;
+    padding-bottom: calc(#{$spacing-xl} + 50px);
   }
 
   .avis-summary-GM {
@@ -819,7 +881,8 @@ $avis-width: 1550px;
   }
 
   .avis-card-GM {
-    min-height: 230px;
+    height: 300px;
+    min-height: 300px;
     padding: 20px;
   }
 

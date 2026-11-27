@@ -90,7 +90,7 @@ ${formData.message}`,
   };
 
   return (
-    <div className="contact-form-container">
+    <div className="contact-form-container" id="contact-formulaire">
       <h2>Nous contacter :</h2>
       <div className="contact-info-header">
         <p>

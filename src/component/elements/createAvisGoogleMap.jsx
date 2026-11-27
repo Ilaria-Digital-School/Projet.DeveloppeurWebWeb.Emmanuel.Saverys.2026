@@ -1,7 +1,5 @@
 
 import React, { useEffect, useState } from 'react';
-import CreateFormAvis from './createFormAvis';
-
 // Carte d'un avis client
 const AvisCard = ({ avis, onClick }) => (
   <article className="avis-card-GM" onClick={onClick}>
@@ -72,7 +70,6 @@ const CreateAvisGoogleMap = ({ avis = [] }) => {
 
   return (
     <section className="avis-container-GM">
-
       {/* Titre de la section */}
       <div className="avis-heading-GM">
         <span>LA CONFIANCE DE NOS CLIENTS</span>
@@ -166,7 +163,6 @@ const CreateAvisGoogleMap = ({ avis = [] }) => {
           </button>
         </div>
       )}
-      <CreateFormAvis />
     </section>
   );
 };

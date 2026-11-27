@@ -1,4 +1,3 @@
-
 @use "../variables" as *;
 @use "../mixins" as *;
 
@@ -16,7 +15,12 @@
   border-radius: 13px;
   background: #fff;
   box-shadow: 0 3px 14px rgba(80, 20, 40, 0.035);
-  transition: border-color 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease;
+
+  // Transition progressive des propriétés visuelles au survol et à l'ouverture.
+  transition:
+    border-color 0.3s ease,
+    box-shadow 0.3s ease,
+    transform 0.3s ease;
 
   &:hover {
     transform: translateY(-2px);
@@ -24,6 +28,7 @@
     box-shadow: 0 7px 22px rgba(80, 20, 40, 0.07);
   }
 
+  // Style appliqué uniquement lorsque la question est ouverte.
   &.open {
     border-color: rgba(209, 45, 93, 0.3);
     box-shadow: 0 9px 26px rgba(177, 31, 74, 0.085);
@@ -34,7 +39,7 @@
       .icon {
         background: #d12d5d;
         color: #fff;
-        transform: none;
+        transform: rotate(180deg);
       }
     }
   }
@@ -80,7 +85,12 @@
     font-size: 1.15rem;
     font-weight: 500;
     line-height: 1;
-    transition: background 0.25s ease, color 0.25s ease;
+
+    // Rotation de l'icône pour indiquer visuellement l'état ouvert/fermé.
+    transition:
+      background 0.3s ease,
+      color 0.3s ease,
+      transform 0.35s ease;
   }
 }
 
@@ -91,67 +101,137 @@
 .question-content {
   display: grid;
   grid-template-rows: 0fr;
+  transition: grid-template-rows 0.45s ease-in-out;
+}
+
+.question-content-inner {
+  min-height: 0;
+  overflow: hidden;
   padding: 0 1.2rem;
-  transition: grid-template-rows 0.4s ease, padding 0.4s ease;
 
   p {
-    min-height: 0;
-    overflow: hidden;
     margin: 0;
     color: #625761;
     font-family: Arial, sans-serif;
     font-size: 0.92rem;
     line-height: 1.75;
+    opacity: 0;
+    transform: translateY(-8px);
+    transition:
+      opacity 0.3s ease,
+      transform 0.4s ease,
+      margin 0.4s ease;
   }
 }
 
 .question-card.open {
   .question-content {
     grid-template-rows: 1fr;
+  }
+
+  .question-content-inner {
     padding-bottom: 1.1rem;
 
     p {
       margin-top: 0.35rem;
+      opacity: 1;
+      transform: translateY(0);
+      transition-delay: 0.08s;
     }
   }
 }
 
 // ==========================================
-// BARRE DE RECHERCHE FAQ
+// RECHERCHE ET FILTRE FAQ
 // ==========================================
 
-.faq-search {
+.faq-search,
+.faq-category-filter {
   display: block;
   width: 560px;
   max-width: 90%;
-  margin: -1.4rem auto 4rem;
-  padding: 15px 22px 15px 52px;
-  border: 1px solid rgba(209, 45, 93, 0.16);
-  border-radius: 14px;
+  min-height: 50px;
+  margin-right: auto;
+  margin-left: auto;
+  border: 1px solid rgba(209, 45, 93, 0.13);
+  border-radius: 12px;
   outline: none;
   background-color: #fff;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='22' viewBox='0 0 24 24' fill='none' stroke='%23d12d5d' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-4-4'/%3E%3C/svg%3E");
-  background-repeat: no-repeat;
-  background-position: 19px center;
   color: #30242b;
   font-family: Arial, sans-serif;
-  font-size: 0.98rem;
-  box-shadow: 0 5px 20px rgba(80, 20, 40, 0.045);
-  transition: border-color 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease;
+  font-size: 0.95rem;
+  box-shadow: 0 4px 16px rgba(80, 20, 40, 0.025);
 
-  &::placeholder {
-    color: #a39aa0;
-    font-weight: 400;
-  }
+  // Transition des bordures et des ombres lors du focus.
+  transition:
+    border-color 0.25s ease,
+    box-shadow 0.25s ease,
+    background-color 0.25s ease;
 
   &:hover {
-    border-color: rgba(209, 45, 93, 0.35);
+    border-color: rgba(209, 45, 93, 0.3);
   }
 
   &:focus {
     border-color: #d12d5d;
     background-color: #fff;
-    box-shadow: 0 0 0 4px rgba(209, 45, 93, 0.08), 0 9px 25px rgba(177, 31, 74, 0.08);
+    box-shadow:
+      0 0 0 4px rgba(209, 45, 93, 0.07),
+      0 7px 20px rgba(177, 31, 74, 0.06);
+  }
+}
+
+// ==========================================
+// BARRE DE RECHERCHE
+// ==========================================
+
+.faq-search {
+  margin-top: 2.5rem;
+  margin-bottom: 0.75rem;
+  padding: 14px 22px 14px 52px;
+
+  // Icône de recherche intégrée directement dans le champ.
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='22' viewBox='0 0 24 24' fill='none' stroke='%23d12d5d' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-4-4'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: 19px center;
+
+  &::placeholder {
+    color: #a39aa0;
+    font-weight: 400;
+  }
+}
+
+// ==========================================
+// FILTRE CATÉGORIE
+// ==========================================
+
+.faq-category-filter {
+  margin-top: 0;
+  margin-bottom: 3.5rem;
+  padding: 13px 45px 13px 18px;
+
+  // appearance: none supprime le style natif du navigateur.
+  // Cela permet de personnaliser la flèche et l'apparence du select.
+  appearance: none;
+
+  // Flèche personnalisée intégrée au menu.
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='%23d12d5d' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 17px center;
+
+  // Centre le texte affiché dans le menu fermé.
+  text-align: center;
+  text-align-last: center;
+
+  color: #625761;
+  font-weight: 600;
+  cursor: pointer;
+
+  option {
+    background: #fff;
+    color: #30242b;
+    font-weight: 500;
+    text-align: center;
   }
 }
 
@@ -262,12 +342,24 @@
     padding-bottom: 1rem;
   }
 
-  .faq-search {
+  .faq-search,
+  .faq-category-filter {
     width: 90%;
-    margin: -1rem auto 3rem;
+    min-height: 47px;
+    font-size: 0.9rem;
+  }
+
+  .faq-search {
+    margin-top: 2rem;
+    margin-bottom: 0.65rem;
     padding: 13px 18px 13px 46px;
     background-position: 15px center;
-    font-size: 0.94rem;
+  }
+
+  .faq-category-filter {
+    margin-bottom: 3rem;
+    padding: 12px 40px 12px 15px;
+    background-position: right 15px center;
   }
 
   .faq-category-title {
@@ -319,12 +411,25 @@
     padding-bottom: 0.9rem;
   }
 
-  .faq-search {
+  .faq-search,
+  .faq-category-filter {
     width: 92%;
-    margin: -0.5rem auto 2.5rem;
+    min-height: 44px;
+    border-radius: 10px;
+    font-size: 0.86rem;
+  }
+
+  .faq-search {
+    margin-top: 1.7rem;
+    margin-bottom: 0.6rem;
     padding: 12px 15px 12px 43px;
     background-position: 13px center;
-    font-size: 0.9rem;
+  }
+
+  .faq-category-filter {
+    margin-bottom: 2.5rem;
+    padding: 11px 38px 11px 13px;
+    background-position: right 13px center;
   }
 
   .faq-category-title {
@@ -354,11 +459,15 @@
 // ACCESSIBILITÉ
 // ==========================================
 
+// Désactive les animations pour les utilisateurs ayant demandé
+// une réduction des mouvements dans les paramètres de leur appareil.
 @media (prefers-reduced-motion: reduce) {
   .question-card,
   .question-header,
   .question-header .icon,
   .question-content,
+  .question-content p,
+  .faq-category-filter,
   .faq-search {
     transition: none;
   }
