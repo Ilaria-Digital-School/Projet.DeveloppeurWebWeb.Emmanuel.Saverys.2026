@@ -23,7 +23,7 @@ const CreateTarif = ({ leftTitle, leftItems = [], rightTitle, rightItems = [] })
     setSelectedIndex((current) =>
       current === null
         ? null
-        : (current + direction + services.length) % services.length
+        : (current + direction + services.length) % services.length // Calcule le nouvel index du service en fonction du sens de navigation,
     );
   };
 
@@ -37,6 +37,8 @@ const CreateTarif = ({ leftTitle, leftItems = [], rightTitle, rightItems = [] })
       if (event.key === "ArrowRight") navigate(1);
     };
 
+    // Ajoute un écouteur pour détecter les touches du clavier,
+    // puis le supprime au démontage du composant pour éviter les écouteurs inutiles.
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, [selectedIndex]);
@@ -47,7 +49,7 @@ const CreateTarif = ({ leftTitle, leftItems = [], rightTitle, rightItems = [] })
       <button
         type="button"
         className="tarif-row"
-        key={`${offset + index}-${item.label}`}
+        key={`${offset + index}-${item.label}`} // Génère une clé unique pour identifier chaque élément et optimiser son rendu dans React.
         onClick={(event) => {
           event.stopPropagation();
           openService(offset + index);

@@ -1,9 +1,8 @@
-
 @use "../variables" as *;
 @use "../mixins" as *;
 
 // ==========================================
-// ANIMATIONS
+// ANIMATIONS — Entrée progressive des éléments
 // ==========================================
 
 @keyframes satisfaction-appear {
@@ -11,7 +10,6 @@
     opacity: 0;
     transform: translateY(20px);
   }
-
   to {
     opacity: 1;
     transform: translateY(0);
@@ -29,12 +27,12 @@
   animation: satisfaction-appear .8s ease both;
 
   > h2 {
+    margin-top: 50px;
     color: $primary-color-dark;
     font-size: clamp(22px, 2vw, 28px);
     font-weight: 800;
     letter-spacing: -.5px;
     text-align: center;
-    margin-top: 50px;
   }
 }
 
@@ -90,6 +88,7 @@
     box-shadow: 0 12px 35px rgba($primary-color, .12);
     transition: transform .4s ease;
 
+    // Subtle zoom on hover / Léger agrandissement au survol
     &:hover {
       transform: scale(1.01);
     }
@@ -126,6 +125,7 @@
     transform $transition-base,
     box-shadow $transition-base;
 
+  // Décalage progressif des animations / Staggered entrance effect
   &:nth-child(1) {
     animation-delay: .2s;
   }
@@ -138,6 +138,7 @@
     animation-delay: .5s;
   }
 
+  // Mise en évidence du bloc au survol
   &:hover {
     transform: translateX(4px);
     box-shadow: 0 8px 22px rgba($primary-color, .09);
@@ -214,6 +215,7 @@
       transform $transition-base,
       box-shadow $transition-base;
 
+    // External link indicator / Indicateur de lien externe
     &::after {
       content: "↗";
       font-size: 18px;
@@ -240,7 +242,8 @@
 
 @include respond-to(tablet) {
   .Satisfaction-div {
-     margin-top: 0;
+    margin-top: 0;
+
     > h2 {
       margin-bottom: $spacing-lg;
     }
@@ -261,16 +264,15 @@
 }
 
 // ==========================================
-// MOBILE
+// MOBILE — Empilement vertical des contenus
 // ==========================================
 
 @media (max-width: 768px) {
   .Satisfaction-div {
-     h2 {
+    h2 {
       margin-bottom: $spacing-lg;
       font-size: 22px;
       text-align: center;
-     
     }
   }
 
@@ -279,6 +281,7 @@
     gap: $spacing-xl;
   }
 
+  // L'image apparaît au-dessus des statistiques
   .top-infos__banner {
     grid-column: 1;
     grid-row: 1;
@@ -299,6 +302,7 @@
   .top-infos__block {
     padding: $spacing-md;
 
+    // Disable horizontal movement on touch screens
     &:hover {
       transform: none;
     }
@@ -325,7 +329,7 @@
 }
 
 // ==========================================
-// PETITS ÉCRANS
+// PETITS ÉCRANS — Ajustements typographiques
 // ==========================================
 
 @media (max-width: 350px) {
@@ -345,4 +349,3 @@
     font-size: 12px;
   }
 }
-

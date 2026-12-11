@@ -59,8 +59,11 @@ const CreateAvisGoogleMap = ({ avis = [] }) => {
   );
 
   // Passe à l'avis précédent ou suivant
+  // direction : 1 pour l'avis suivant, -1 pour l'avis précédent.
   const changeAvis = (direction) => {
     setActiveAvis((prev) => (prev + direction + avis.length) % avis.length);
+    // Met à jour l'index de l'avis en ajoutant ou retirant 1,
+    // tout en permettant de passer du dernier au premier et inversement grâce au modulo.
   };
 
   // Message si aucun avis n'est disponible

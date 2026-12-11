@@ -1,23 +1,36 @@
 
+// ==========================================
+// COULEURS
+// ==========================================
+
 $primary: #b11f4a;
 $primary-light: #d12d5d;
 $primary-hover: #c92453;
 $primary-soft: #fff0f4;
+
 $blue: #2563eb;
 $blue-light: #e8f2ff;
 $blue-pale: #f3f8ff;
 $blue-border: #c9def7;
+
 $green: #16a34a;
 $green-light: #eaf6ee;
 $green-border: #cce8d4;
+
 $purple: #7c3aed;
 $purple-light: #f2edfa;
 $purple-border: #e2d6f1;
+
 $bg: #fff8fa;
 $surface: #fff;
 $text: #414047;
 $text-muted: #85818a;
 $border: #eadce4;
+
+
+// ==========================================
+// PAGE PRINCIPALE
+// ==========================================
 
 .exam-page {
   min-height: 100vh;
@@ -25,12 +38,24 @@ $border: #eadce4;
   position: relative;
   isolation: isolate;
   overflow: hidden;
+
   background:
-    linear-gradient(135deg, rgba(255, 240, 246, .90), rgba(232, 242, 255, .86)),
-    url("https://images.unsplash.com/photo-1744235558478-da9b5ed73c7f?auto=format&fit=crop&w=3000&q=85") center / cover fixed;
+    linear-gradient(
+      135deg,
+      rgba(245, 240, 243, .93),
+      rgba(226, 234, 244, .91)
+    ),
+    url("https://images.unsplash.com/photo-1744235558478-da9b5ed73c7f?auto=format&fit=crop&w=3000&q=85")
+      center / cover fixed;
+
   color: $text;
   font-family: system-ui, sans-serif;
 }
+
+
+// ==========================================
+// TITRE
+// ==========================================
 
 .exam-header {
   position: relative;
@@ -57,30 +82,35 @@ $border: #eadce4;
       transform: translateX(-50%);
       border-radius: 999px;
       background: $primary-light;
-      box-shadow: 0 3px 12px rgba(209,45,93,.2);
+      box-shadow: 0 3px 12px rgba(209, 45, 93, .2);
     }
   }
 }
+
+
+// ==========================================
+// BARRES DE SÉLECTION
+// ==========================================
 
 .serie-header {
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 12px;
-  max-width: 520px;
-  margin: 0 auto 30px;
+  max-width: 650px;
+  margin: 0 auto 22px;
 }
 
 .serie-title {
   display: flex;
   align-items: center;
   gap: 10px;
-  color: #000000;
+  color: $text;
   font-size: 1.7rem;
   font-weight: 900;
 
   span {
-    opacity: .75;
+    opacity: .8;
   }
 
   input {
@@ -89,87 +119,111 @@ $border: #eadce4;
     border: 1px solid $blue-border;
     border-radius: 12px;
     outline: none;
-    background: $blue-pale;
-    color: #414047;
+    background: rgba(243, 248, 255, .95);
+    color: $text;
     text-align: center;
     font-weight: 850;
-    box-shadow: 0 5px 16px rgba(37,99,235,.07);
+    box-shadow: 0 4px 12px rgba(37, 99, 235, .06);
     transition: .2s ease;
-
-    
 
     &:focus {
       transform: translateY(-2px);
       border-color: $blue;
-      background: $blue-light;
-      box-shadow: 0 0 0 4px rgba(37,99,235,.13);
+      background: white;
+      box-shadow: 0 0 0 4px rgba(37, 99, 235, .12);
     }
   }
 }
 
 .series-select {
   flex: 1;
+  min-width: 0;
 
   select {
     width: 100%;
-    padding: 14px 16px;
-    border: 1px solid #414047;
+    min-height: 48px;
+    padding: 13px 16px;
+    border: 1px solid rgba(65, 64, 71, .2);
     border-radius: 12px;
     outline: none;
-    color: #414047;
+    background: rgba(255, 255, 255, .94);
+    color: $text;
     font-weight: 800;
     text-align: center;
-    box-shadow: 0 5px 16px rgba(124,58,237,.07);
+    box-shadow: 0 4px 12px rgba(42, 65, 105, .05);
     cursor: pointer;
     transition: .2s ease;
 
-  
+    &:hover {
+      border-color: rgba(177, 31, 74, .4);
+    }
+
+    &:focus {
+      border-color: $primary-light;
+      box-shadow: 0 0 0 4px rgba(209, 45, 93, .1);
+    }
 
     option {
       background: white;
-      color: #414047;
+      color: $text;
       font-weight: 700;
     }
   }
 }
 
+
+// ==========================================
+// BOUTONS PARAMÈTRES ET TIRAGE
+// ==========================================
+
 .settings-btn,
 .random-btn {
-  display: flex;
+  display: inline-flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  width: 48px;
-  height: 48px;
-  border: 1px solid $border;
+  gap: 9px;
+  min-height: 48px;
+  padding: 0 18px;
+  border: 1px solid transparent;
   border-radius: 12px;
-  font-size: 1.2rem;
+  font-size: .9rem;
+  font-weight: 800;
+  white-space: nowrap;
   cursor: pointer;
-  transition: .2s ease;
+  transition:
+    transform .2s ease,
+    box-shadow .2s ease,
+    background .2s ease,
+    border-color .2s ease;
+
+  span:first-child {
+    font-size: 1.15rem;
+    line-height: 1;
+  }
 
   &:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 8px 18px rgba(42,65,105,.13);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 18px rgba(42, 65, 105, .12);
   }
 
   &:active {
-    transform: scale(.96);
+    transform: scale(.97);
   }
 
   &:focus-visible {
-    outline: 3px solid rgba(209,45,93,.3);
+    outline: 3px solid rgba(209, 45, 93, .3);
     outline-offset: 3px;
   }
 }
 
 .settings-btn {
-  border-color: transparent;
   background: #414047;
   color: white;
-  box-shadow: 0 5px 13px rgba(177,31,74,.2);
+  box-shadow: 0 4px 12px rgba(65, 64, 71, .16);
 
   &:hover {
-    background: $primary-hover;
+    background: #292830;
   }
 }
 
@@ -177,13 +231,50 @@ $border: #eadce4;
   background: white;
   color: $blue;
   border-color: $blue-border;
-  box-shadow: 0 5px 16px rgba(37,99,235,.07);
+  box-shadow: 0 4px 12px rgba(37, 99, 235, .06);
 
   &:hover {
     background: $blue-light;
     border-color: $blue;
   }
 }
+
+.serie-controls {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+}
+
+.serie-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  width: 100%;
+}
+
+.serie-actions button {
+  flex: 1;
+  max-width: 190px;
+}
+
+@media (max-width: 480px) {
+  .serie-actions {
+    gap: 8px;
+  }
+
+  .serie-actions button {
+    padding: 0 10px;
+    font-size: .75rem;
+  }
+}
+
+
+// ==========================================
+// CARTES DES QUESTIONS
+// ==========================================
 
 .questions {
   display: grid;
@@ -201,12 +292,15 @@ $border: #eadce4;
   position: relative;
   overflow: hidden;
   padding: 24px;
-  border: 1px solid rgba(226,220,232,.85);
+  border: 1px solid rgba(226, 220, 232, .9);
   border-radius: 17px;
-  background: rgba(255,255,255,.96);
-  box-shadow: 0 8px 25px rgba(42,65,105,.07);
+  background: rgba(255, 255, 255, .97);
+  box-shadow: 0 8px 25px rgba(42, 65, 105, .07);
   backdrop-filter: blur(8px);
-  transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+  transition:
+    transform .25s ease,
+    box-shadow .25s ease,
+    border-color .25s ease;
 
   &::after {
     content: "";
@@ -215,16 +309,18 @@ $border: #eadce4;
     right: -55px;
     width: 125px;
     height: 125px;
-    border: 1px solid rgba(77,131,199,.13);
+    border: 1px solid rgba(77, 131, 199, .13);
     border-radius: 50%;
-    box-shadow: 0 0 0 15px rgba(77,131,199,.035), 0 0 0 30px rgba(124,58,237,.025);
+    box-shadow:
+      0 0 0 15px rgba(77, 131, 199, .035),
+      0 0 0 30px rgba(124, 58, 237, .025);
     pointer-events: none;
   }
 
   &:hover {
-    transform: translateY(-4px);
+    transform: translateY(-3px);
     border-color: #d6c5df;
-    box-shadow: 0 14px 32px rgba(42,65,105,.12);
+    box-shadow: 0 14px 32px rgba(42, 65, 105, .11);
   }
 
   h3 {
@@ -241,6 +337,11 @@ $border: #eadce4;
     padding: 16px;
   }
 }
+
+
+// ==========================================
+// BADGES
+// ==========================================
 
 .badge {
   position: relative;
@@ -273,6 +374,11 @@ $border: #eadce4;
   border-color: $green-border;
 }
 
+
+// ==========================================
+// RÉPONSES
+// ==========================================
+
 .answer-btn {
   width: 100%;
   margin-top: 10px;
@@ -283,13 +389,16 @@ $border: #eadce4;
   color: white;
   font-weight: 850;
   cursor: pointer;
-  box-shadow: 0 5px 15px rgba(37,99,235,.2);
-  transition: transform .2s ease, box-shadow .2s ease, background .2s ease;
+  box-shadow: 0 5px 15px rgba(37, 99, 235, .16);
+  transition:
+    transform .2s ease,
+    box-shadow .2s ease,
+    background .2s ease;
 
   &:hover {
     transform: translateY(-2px);
     background: #1d4ed8;
-    box-shadow: 0 8px 20px rgba(37,99,235,.28);
+    box-shadow: 0 8px 20px rgba(37, 99, 235, .23);
   }
 
   &:active {
@@ -297,7 +406,7 @@ $border: #eadce4;
   }
 
   &:focus-visible {
-    outline: 3px solid rgba(37,99,235,.3);
+    outline: 3px solid rgba(37, 99, 235, .3);
     outline-offset: 3px;
   }
 }
@@ -312,6 +421,11 @@ $border: #eadce4;
   color: $text;
   line-height: 1.75;
 }
+
+
+// ==========================================
+// NAVIGATION DES CATÉGORIES
+// ==========================================
 
 .question-nav {
   display: flex;
@@ -337,13 +451,13 @@ $border: #eadce4;
   }
 
   &:focus-visible {
-    outline: 3px solid rgba(209,45,93,.3);
+    outline: 3px solid rgba(209, 45, 93, .3);
     outline-offset: 3px;
   }
 
   &.active {
     color: white;
-    box-shadow: 0 5px 13px rgba(42,65,105,.16);
+    box-shadow: 0 5px 13px rgba(42, 65, 105, .14);
   }
 }
 
@@ -392,6 +506,11 @@ $border: #eadce4;
   }
 }
 
+
+// ==========================================
+// NAVIGATION DES SÉRIES
+// ==========================================
+
 .multiChoice-navigation {
   display: flex;
   align-items: center;
@@ -411,20 +530,29 @@ $border: #eadce4;
   border-radius: 11px;
   text-decoration: none;
   font-weight: 850;
-  transition: transform .2s ease, box-shadow .2s ease, background .2s ease;
-  box-shadow: 0 5px 15px rgba(42,65,105,.09);
+  transition:
+    transform .2s ease,
+    box-shadow .2s ease,
+    background .2s ease;
+  box-shadow: 0 5px 15px rgba(42, 65, 105, .08);
 
-  &:hover {
+  &:hover:not(:disabled) {
     transform: translateY(-3px);
-    box-shadow: 0 8px 20px rgba(42,65,105,.15);
+    box-shadow: 0 8px 20px rgba(42, 65, 105, .13);
   }
 
-  &:active {
+  &:active:not(:disabled) {
     transform: scale(.98);
   }
 
+  &:disabled {
+    opacity: .4;
+    cursor: not-allowed;
+    box-shadow: none;
+  }
+
   &:focus-visible {
-    outline: 3px solid rgba(209,45,93,.3);
+    outline: 3px solid rgba(209, 45, 93, .3);
     outline-offset: 3px;
   }
 
@@ -433,7 +561,7 @@ $border: #eadce4;
     background: white;
     color: $primary;
 
-    &:hover {
+    &:hover:not(:disabled) {
       background: $primary-soft;
       border-color: $primary-light;
     }
@@ -443,11 +571,16 @@ $border: #eadce4;
     background: $primary;
     color: white;
 
-    &:hover {
+    &:hover:not(:disabled) {
       background: $primary-hover;
     }
   }
 }
+
+
+// ==========================================
+// FENÊTRE DES PARAMÈTRES
+// ==========================================
 
 .settings-overlay {
   position: fixed;
@@ -457,8 +590,8 @@ $border: #eadce4;
   align-items: center;
   justify-content: center;
   padding: 20px;
-  background: rgba(24,35,58,.58);
-  backdrop-filter: blur(6px);
+  background: rgba(24, 30, 42, .62);
+  backdrop-filter: blur(7px);
   animation: settings-fade .2s ease both;
 }
 
@@ -469,8 +602,8 @@ $border: #eadce4;
   border-top: 4px solid $primary-light;
   border-radius: 17px;
   background: white;
-  box-shadow: 0 22px 60px rgba(35,30,55,.2);
-  animation: settings-appear .3s cubic-bezier(.2,.8,.2,1) both;
+  box-shadow: 0 22px 60px rgba(35, 30, 55, .2);
+  animation: settings-appear .3s cubic-bezier(.2, .8, .2, 1) both;
 }
 
 .settings-header {
@@ -508,7 +641,7 @@ $border: #eadce4;
   }
 
   &:focus-visible {
-    outline: 3px solid rgba(209,45,93,.3);
+    outline: 3px solid rgba(209, 45, 93, .3);
     outline-offset: 2px;
   }
 }
@@ -539,9 +672,14 @@ $border: #eadce4;
 
   &:focus {
     border-color: $purple;
-    box-shadow: 0 0 0 3px rgba(124,58,237,.13);
+    box-shadow: 0 0 0 3px rgba(124, 58, 237, .13);
   }
 }
+
+
+// ==========================================
+// ANIMATIONS
+// ==========================================
 
 @keyframes settings-fade {
   from {
@@ -564,6 +702,11 @@ $border: #eadce4;
     transform: translateY(0) scale(1);
   }
 }
+
+
+// ==========================================
+// TABLETTES ET MOBILES
+// ==========================================
 
 @media (max-width: 768px) {
   .exam-page {
@@ -595,8 +738,10 @@ $border: #eadce4;
 
   .settings-btn,
   .random-btn {
-    width: 43px;
-    height: 43px;
+    min-height: 43px;
+    padding: 0 12px;
+    gap: 7px;
+    font-size: .82rem;
   }
 
   .question-card {
@@ -624,22 +769,60 @@ $border: #eadce4;
   }
 }
 
-@media (max-width: 400px) {
+@media (max-width: 480px) {
   .serie-header {
-    gap: 6px;
+    gap: 7px;
+  }
+
+  .serie-title {
+    font-size: 1.15rem;
+  }
+
+  .serie-title input {
+    width: 62px;
+    padding: 9px 4px;
+  }
+
+  .settings-btn,
+  .random-btn {
+    min-height: 42px;
+    padding: 0 9px;
+    gap: 5px;
+    font-size: .75rem;
+  }
+
+  .settings-btn span:first-child,
+  .random-btn span:first-child {
+    font-size: 1rem;
   }
 
   .series-select select {
     padding: 12px 6px;
     font-size: .85rem;
   }
+}
 
+@media (max-width: 360px) {
   .settings-btn,
   .random-btn {
-    width: 39px;
-    height: 39px;
+    padding: 0 7px;
+    font-size: .7rem;
+  }
+
+  .serie-title {
+    gap: 5px;
+    font-size: 1rem;
+  }
+
+  .serie-title input {
+    width: 55px;
   }
 }
+
+
+// ==========================================
+// ACCESSIBILITÉ
+// ==========================================
 
 @media (prefers-reduced-motion: reduce) {
   .exam-page *,
@@ -647,5 +830,14 @@ $border: #eadce4;
   .settings-panel {
     animation: none !important;
     transition: none !important;
+  }
+}
+.faq-link {
+  color: #2563eb;
+  font-weight: 700;
+  text-underline-offset: 3px;
+
+  &:hover {
+    color: #1d4ed8;
   }
 }

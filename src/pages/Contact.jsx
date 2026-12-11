@@ -111,6 +111,7 @@ const Contact = () => {
       >
         <option value="Toutes">Toutes les catégories</option>
         <option value="Inscriptions et documents :">Inscriptions et documents</option>
+        <option value="Procédure administrative :">Procédure administrative</option>
         <option value="Notre Auto-école :">Notre Auto-école</option>
         <option value="Cours et formations :">Cours et formations</option>
         <option value="Examens :">Examens</option>
@@ -173,6 +174,7 @@ const Contact = () => {
                 href="https://www.google.com/maps/place/ECSR+-+%C3%89cole+de+Conduite+et+de+S%C3%A9curit%C3%A9+Routi%C3%A8re+RAFA/@45.7412712,-0.6620413,18z/data=!4m15!1m8!3m7!1s0x4801032f6d7e081f:0x30ed302a45636b62!2s34+Rue+des+Foug%C3%A8res,+17100+Saintes!3b1!8m2!3d45.741388!4d-0.662283!16s%2Fg%2F11nnl0j1nl!3m5!1s0x480103f11b5b3261:0xdaf1d38c5441129f!8m2!3d45.7412407!4d-0.6625389!16s%2Fg%2F11t9lm_fbf?entry=ttu&g_ep=EgoyMDI2MDIxMC4wIKXMDSoASAFQAw%3D%3D"
                 target="_blank"
                 rel="noopener noreferrer"
+                className="faq-link"
               >
                 Cliquez ici pour nous trouver !
               </a>
@@ -245,6 +247,295 @@ const Contact = () => {
           </>
         }
       />
+      <strong className="faq-category-title">
+        Procédure administrative :
+      </strong>
+
+    <CreateQuestion
+        id="inscription-examen"
+        defaultOpen={window.location.hash === "#inscription-examen"}
+        question={
+          <>
+           Comment obtenir votre numéro{"  "}
+            <strong style={{ color: "#b11f4a" }}>
+               NEPH{" "}
+            </strong>{" "}
+            ?
+          </>
+        }
+        answer={
+          <>
+            Pour vous inscrire à l'examen du permis de conduire, vous devez
+            effectuer une demande en ligne sur le site officiel de l'ANTS.
+            Cette démarche permet notamment d'obtenir votre numéro NEPH,
+            indispensable pour passer les épreuves du permis de conduire.
+
+            <br />
+            <br />
+
+            <strong>1. Préparer les documents nécessaires :</strong>
+            <br />
+            Avant de commencer, munissez-vous des documents suivants :
+            <br />
+            - Une pièce d'identité (carte nationale d'identité ou passeport).
+            <br />
+            - Un justificatif de domicile de moins de 6 mois.
+            <br />
+            - Une photo d'identité et une signature numériques (code e-photo).
+            <br />
+            - Votre ASSR2 ou ASR, si vous êtes concerné(e).
+            <br />
+            - Selon votre âge et votre situation, une attestation de recensement,
+            un justificatif relatif à la JDC, un avis médical ou la pièce
+            d'identité de votre représentant légal peuvent également être demandés.
+
+            <br />
+            <br />
+
+            <strong>2. Se connecter à l'ANTS :</strong>
+            <br />
+            Rendez-vous sur le site officiel de l'ANTS, puis connectez-vous
+            à votre compte ou créez-en un. Sélectionnez ensuite la rubrique
+            « Permis de conduire ».
+
+            <br />
+            <br />
+
+            <strong>3. Commencer votre demande :</strong>
+            <br />
+            Sélectionnez le motif :
+            <br />
+            « Je m'inscris pour pouvoir me présenter aux épreuves du permis
+            de conduire ou dans le cadre d'une formation de conducteur ».
+            <br />
+            Précisez votre situation personnelle et la catégorie de permis souhaitée.
+
+            <br />
+            <br />
+
+            <strong>4. Renseigner vos informations personnelles :</strong>
+            <br />
+            Complétez les informations demandées concernant votre état civil,
+            votre adresse et vos coordonnées.
+
+            <br />
+            <br />
+
+            <strong>5. Ajouter votre photo et votre signature :</strong>
+            <br />
+            Vous pouvez utiliser un code e-photo obtenu auprès d'un photographe
+            ou d'une cabine agréée.
+
+            <br />
+            <br />
+
+            <strong>6. Ajouter les pièces justificatives :</strong>
+            <br />
+            Transmettez les documents demandés en veillant à leur lisibilité.
+
+            <br />
+            <br />
+
+            <strong>7. Valider votre demande :</strong>
+            <br />
+            Vérifiez attentivement le récapitulatif avant de valider définitivement
+            votre dossier.
+
+            <br />
+            <br />
+
+            <strong>8. Suivre votre demande :</strong>
+            <br />
+            Vous pourrez consulter son avancement directement depuis votre
+            compte ANTS. Une fois votre dossier traité, vous recevrez votre
+            Attestation d'Inscription au Permis de Conduire (AIPC), contenant
+            votre numéro NEPH.
+
+            <br />
+            <br />
+
+            <strong>Accéder à la démarche officielle :</strong>
+            <br />
+            <a
+              href="https://moncompte.ants.gouv.fr/mon_espace"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="faq-link"
+            >
+              S'inscrire à l'examen du permis de conduire sur l'ANTS
+            </a>
+          </>
+        }
+      />
+      <CreateQuestion
+        id="result-exam"
+        defaultOpen={window.location.hash === "#result-exam"}
+        question={
+          <>
+            Comment consulter le {" "}
+            <strong style={{ color: "#b11f4a" }}>
+              résultat de mon examen du permis de conduire
+            </strong>{" "}
+            ?
+          </>}
+        answer={
+          <>
+            Le résultat de votre examen est disponible sur votre espace
+            personnel le lendemin de l'examen, mais il est possible que vous ne
+            soyez pas encore inscrit(e) le jour même des résultats. Ne paniquez
+            pas si vous n'arrivez pas à vous connecter immédiatement.
+            <br />
+            <br />
+            - Si vous n’êtes pas inscrit(e) : vous devez vous inscrire
+            vous-même. Pour cela, il vous suffit de fournir votre numéro NEPH et
+            votre email pour créer votre compte. Cela prend seulement quelques
+            minutes.
+            <br />
+            <br />
+            - Si vous avez déjà créé un compte mais que vous n’arrivez pas à y
+            accéder, utilisez la fonction « mot de passe oublié » pour récupérer
+            l’accès.
+            <br />
+            <br />
+            Vous pouvez consulter votre résultat via le lien officiel ou vous
+            inscrire au préalable :<br />
+            <a
+              href="https://candidat.permisdeconduire.gouv.fr/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="faq-link"
+            >
+              Accéder à mon résultat
+            </a>
+          </>
+        }
+      />
+
+  
+
+      <CreateQuestion
+        id="titre-temporaire"
+        defaultOpen={window.location.hash === "#titre-temporaire"}
+        question={
+          <>
+            Comment obtenir mon{" "}
+            <strong style={{ color: "#b11f4a" }}>
+              permis de conduire temporaire (CEPC)
+            </strong>{" "}
+            ?
+          </>
+        }
+        answer={
+          <>
+            À la suite de l'obtention de votre examen du permis de conduire, vous pouvez télécharger votre{" "}
+            <strong>permis de conduire temporaire</strong>, également appelé CEPC (Certificat d'Examen du Permis de Conduire).
+
+            <br />
+            <br />
+
+            Ce document est généralement disponible dès la publication de vos résultats positifs. Il vous permet de conduire légalement en attendant la fabrication et la réception de votre permis définitif.
+
+            <br />
+            <br />
+
+            <strong>Comment télécharger votre CEPC ?</strong>
+            <br />
+
+            1. Rendez-vous sur le site officiel des résultats du permis de conduire. (lien ci-dessous)
+            <br />
+            2. Cliquez sur votre résultat <strong>« Examen favorable »</strong>.
+            <br />
+            3. Un bouton <strong>« Télécharger le certificat »</strong> apparaîtra.
+            <br />
+            4. Cliquez dessus pour télécharger votre CEPC au format PDF.
+            <br />
+            <br />
+
+            <strong>À savoir :</strong>
+            <br />
+            - Le CEPC est valable pendant 4 mois à compter de sa date de délivrance.
+            <br />
+            - Il est utilisable dès son téléchargement, sous réserve des conditions réglementaires.
+            <br />
+            - Il permet de justifier de votre droit à conduire en attendant la réception du permis définitif.
+            <br />
+            <br />
+
+            Pour télécharger votre permis de conduire temporaire, rendez-vous sur le site officiel :
+            <br />
+            <br />
+
+            <strong>
+              <a
+                href="https://candidat.permisdeconduire.gouv.fr/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="faq-link"
+              >
+                Cliquez ici pour consulter vos résultats et télécharger votre CEPC !
+              </a>
+            </strong>
+          </>
+        }
+      />
+
+
+      <CreateQuestion
+        id="commander-permis"
+        defaultOpen={window.location.hash === "#commander-permis"}
+        question={
+          <>
+            Comment commander mon{" "}
+            <strong style={{ color: "#b11f4a" }}>
+              permis de conduire définitif 
+            </strong>{" "}
+            ?
+          </>}
+        answer={
+          <>
+            Après l'obtention de votre examen du permis de conduire, vous devez effectuer une démarche en ligne afin de demander la fabrication de votre permis de conduire définitif.
+
+            <br />
+            <br />
+
+            <strong>Pour effectuer votre demande :</strong>
+            <br />
+            1 - Rendez-vous sur le site officiel de l'ANTS (lien ci-dessous).
+            <br />
+            2 - Accédez à la rubrique <strong>« Démarches en ligne »</strong>, puis <strong>« Permis de conduire »</strong>.
+            <br />
+            3 - Sélectionnez <strong>« Je demande la fabrication d'un titre de permis de conduire »</strong>.
+            <br />
+            <br />
+            4 - Remplissez les différentes informations demandées et fournissez les documents justificatifs :
+            <br />
+            - Une copie recto-verso de votre pièce d'identité.
+            <br />
+            - Un justificatif de domicile.
+            <br />
+            - Une photo-signature numérique (e-photo) de moins de 6 mois, réalisée auprès d'un professionnel agréé (renseignez le code e-photo fourni par le professionnel).
+            <br />
+            <br />
+
+            Une fois votre demande validée, vous pourrez suivre son avancement depuis votre espace personnel.
+
+            <br />
+            <br />
+
+            <strong>
+              <a
+                href="https://moncompte.ants.gouv.fr/mon_espace"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="faq-link"
+              >
+                Cliquez ici pour commander votre permis de conduire !
+              </a>
+            </strong>
+          </>
+        }
+      />
+
       <strong className="faq-category-title">Notre Auto-école :</strong>
       <CreateQuestion
         id="engagements"
@@ -331,7 +622,7 @@ const Contact = () => {
               href={LITIGE}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-blue-600 underline"
+              className="faq-link"
             >
               Résolution des problèmes/litiges.pdf
             </a>
@@ -544,6 +835,7 @@ const Contact = () => {
               href={ReglementInterieur}
               target="_blank"
               rel="noopener noreferrer"
+              className="faq-link"
             >
               Cliquer ici pour ouvrir le PDF
             </a>
@@ -580,7 +872,7 @@ const Contact = () => {
             <br />
             - Des bilans réguliers pour suivre les progrès de l’élève.
             <br />
-            <a href={AAC} target="_blank" rel="noopener noreferrer">
+            <a href={AAC} target="_blank" rel="noopener noreferrer" className="faq-link">
               Voir les Avantages de la conduite accompagnée ici !
             </a>
             <br />
@@ -603,7 +895,7 @@ const Contact = () => {
             <br />
             - Objectif : Renforcer l'expérience avant l'examen
             <br />
-            <a href={CS} target="_blank" rel="noopener noreferrer">
+            <a href={CS} target="_blank" rel="noopener noreferrer" className="faq-link">
               Voir les Avantages de la conduite supervisée ici !
             </a>
             <br />
@@ -647,7 +939,7 @@ const Contact = () => {
         answer={
           <>
             {" "}
-            <a href={CoursTheorique} target="_blank" rel="noopener noreferrer">
+            <a href={CoursTheorique} target="_blank" rel="noopener noreferrer" className="faq-link">
               clique ici pour voir les thématiques traitées en cours théoriques
               !
             </a>{" "}
@@ -741,6 +1033,7 @@ const Contact = () => {
               href="/quiz-permis-page"
               target="_blank"
               rel="noopener noreferrer"
+              className="faq-link"
             >
               ici
             </a>{" "}
@@ -835,40 +1128,7 @@ const Contact = () => {
           </>
         }
       />
-      <CreateQuestion
-        question="Comment consulter le résultat de mon examen du permis de conduire ?"
-        answer={
-          <>
-            Le résultat de votre examen est disponible sur votre espace
-            personnel le lendemin de l'examen, mais il est possible que vous ne
-            soyez pas encore inscrit(e) le jour même des résultats. Ne paniquez
-            pas si vous n'arrivez pas à vous connecter immédiatement.
-            <br />
-            <br />
-            - Si vous n’êtes pas inscrit(e) : vous devez vous inscrire
-            vous-même. Pour cela, il vous suffit de fournir votre numéro NEPH et
-            votre email pour créer votre compte. Cela prend seulement quelques
-            minutes.
-            <br />
-            <br />
-            - Si vous avez déjà créé un compte mais que vous n’arrivez pas à y
-            accéder, utilisez la fonction « mot de passe oublié » pour récupérer
-            l’accès.
-            <br />
-            <br />
-            Vous pouvez consulter votre résultat via le lien officiel ou vous
-            inscrire au préalable :<br />
-            <a
-              href="https://www.securite-routiere.gouv.fr/resultats-du-permis-de-conduire"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-blue-600 underline"
-            >
-              Accéder à mon résultat
-            </a>
-          </>
-        }
-      />
+
       <strong className="faq-category-title">Renseignements :</strong>
 
       <CreateQuestion
@@ -916,7 +1176,7 @@ const Contact = () => {
             <br />• Assurer des déplacements plus sûrs et citoyens par des
             moyens de mobilité responsables
             <br />
-            <a href={PostPermis} target="_blank" rel="noopener noreferrer">
+            <a href={PostPermis} target="_blank" rel="noopener noreferrer" className="faq-link">
               Cliquer ici pour ouvrir le PDF
             </a>
           </>
@@ -940,7 +1200,7 @@ const Contact = () => {
               href="https://share.google/vInodXSTQWkVWUcKc"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-blue-600 underline"
+              className="faq-link"
             >
               Accéder à mon Kopilote
             </a>
@@ -966,8 +1226,6 @@ const Contact = () => {
             Cette politique nous permet d’organiser au mieux le planning des
             moniteurs et de garantir des places pour tous les élèves.
             <br />
-            <br />
-            <a href="#form-annulation"> Click ici pour annuler une leçon </a>
           </>
         }
       />
@@ -1091,6 +1349,8 @@ const Contact = () => {
               href="https://www.automobile.ceremh.org/index.php?espace=2&amp;ppPage=8"
               target="_blank"
               rel="noopener noreferrer"
+              className="faq-link"
+
             >
               Se renseigner ou passer le permis avec mon handicap ici !
             </a>
@@ -1132,6 +1392,7 @@ const Contact = () => {
 conduire/permis-1-eu-par-jour/definition-du-permis-1-eu-par-jour"
               target="_blank"
               rel="noopener noreferrer"
+              className="faq-link"
             >
               Se renseigner comment en bénéficier ici !
             </a>
@@ -1165,6 +1426,7 @@ conduire/permis-1-eu-par-jour/definition-du-permis-1-eu-par-jour"
               href="https://www.moncompteformation.gouv.fr/espace-public/de-nouvelles-regles-pour-mobiliser-votre-cpf"
               target="_blank"
               rel="noopener noreferrer"
+              className="faq-link"
             >
               moncompteformation.gouv.fr
             </a>{" "}

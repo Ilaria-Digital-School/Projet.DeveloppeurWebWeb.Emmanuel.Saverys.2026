@@ -40,7 +40,7 @@ const Accueil = () => {
             ),
           },
           {
-            image: offreImg,
+            image: facadeImg,
             title: "Nos offres de formation",
             text: (
               <>
@@ -59,7 +59,7 @@ const Accueil = () => {
             ),
           },
           {
-            image: AvantageSlide,
+            image: facadeImg,
             title: (
               <>
                 Découvre les différents types de conduite{" "}

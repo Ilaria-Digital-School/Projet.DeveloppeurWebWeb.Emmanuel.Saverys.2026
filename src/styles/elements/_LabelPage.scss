@@ -1,7 +1,9 @@
-
 @use "../variables" as *;
 
-// Variables
+// ==========================================
+// VARIABLES — COULEURS DU LABEL
+// ==========================================
+
 $label-primary: #d12d5d;
 $label-dark: #b11f4a;
 $label-text: #29272d;
@@ -9,7 +11,10 @@ $label-muted: #68646c;
 $label-border: #e9e3e7;
 $label-white: #FEFEFE;
 
-// Page
+// ==========================================
+// PAGE PRINCIPALE
+// ==========================================
+
 .label-page {
   width: 100%;
   min-height: 100vh;
@@ -25,7 +30,10 @@ $label-white: #FEFEFE;
   }
 }
 
-// Titre
+// ==========================================
+// TITRE DE PAGE
+// ==========================================
+
 .label-title {
   max-width: 850px;
   margin: 50px auto 45px;
@@ -34,6 +42,7 @@ $label-white: #FEFEFE;
   line-height: 1.2;
   text-align: center;
 
+  // Soulignement décoratif centré sous le titre
   &::after {
     content: "";
     display: block;
@@ -45,7 +54,10 @@ $label-white: #FEFEFE;
   }
 }
 
-// Présentation
+// ==========================================
+// PRÉSENTATION DU LABEL
+// ==========================================
+
 .label-section {
   display: grid;
   grid-template-columns: 220px 1fr;
@@ -70,11 +82,15 @@ $label-white: #FEFEFE;
   }
 }
 
-// Blocs de texte
+// ==========================================
+// BLOCS DE TEXTE
+// ==========================================
+
 .label-block {
   padding-left: 17px;
   border-left: 4px solid $label-primary;
 
+  // Espacement entre deux blocs successifs
   & + .label-block {
     margin-top: 25px;
   }
@@ -94,7 +110,10 @@ $label-white: #FEFEFE;
   }
 }
 
-// Conteneur des onglets
+// ==========================================
+// CONTENEUR DES ONGLETS
+// ==========================================
+
 .service-group {
   width: 100%;
   padding: 28px;
@@ -108,7 +127,10 @@ $label-white: #FEFEFE;
   width: 100%;
 }
 
-// Navigation
+// ==========================================
+// NAVIGATION ENTRE LES ONGLETS
+// ==========================================
+
 .label-tab-bar {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -129,12 +151,15 @@ $label-white: #FEFEFE;
   cursor: pointer;
   transition: 0.25s ease;
 
+  // Survol : léger déplacement et mise en évidence
+  // Hover effect with subtle upward movement
   &:hover {
     transform: translateY(-2px);
     border-color: $label-primary;
     color: $label-primary;
   }
 
+  // Apparence de l'onglet actuellement sélectionné
   &.active {
     border-color: $label-primary;
     background: linear-gradient(135deg, $label-primary, $label-dark);
@@ -142,13 +167,17 @@ $label-white: #FEFEFE;
     box-shadow: 0 5px 14px rgba($label-primary, 0.2);
   }
 
+  // Focus visible pour la navigation au clavier
   &:focus-visible {
     outline: 3px solid rgba($label-primary, 0.3);
     outline-offset: 3px;
   }
 }
 
-// Contenu fixe des onglets
+// ==========================================
+// CONTENU FIXE DES ONGLETS
+// ==========================================
+
 .label-tab-content {
   display: grid;
   grid-template-columns: 190px minmax(0, 1fr);
@@ -160,6 +189,7 @@ $label-white: #FEFEFE;
   background: $label-white;
   animation: label-content 0.3s ease both;
 
+  // Zone d'affichage de l'image
   .label-tab-image {
     display: flex;
     align-items: center;
@@ -177,6 +207,8 @@ $label-white: #FEFEFE;
     }
   }
 
+  // Zone textuelle avec défilement indépendant
+  // Independent scrolling keeps the tab height fixed
   .label-tab-text {
     min-width: 0;
     height: 100%;
@@ -189,6 +221,7 @@ $label-white: #FEFEFE;
     scrollbar-width: thin;
     scrollbar-color: rgba($label-primary, 0.5) transparent;
 
+    // Personnalisation de la barre de défilement
     &::-webkit-scrollbar {
       width: 5px;
     }
@@ -224,32 +257,38 @@ $label-white: #FEFEFE;
   }
 }
 
-// Transitions d'apparition
+// ==========================================
+// ANIMATIONS — APPARITION DES CONTENUS
+// ==========================================
+
+// Apparition de la section avec déplacement vertical
 @keyframes label-appear {
   from {
     opacity: 0;
     transform: translateY(12px);
   }
-
   to {
     opacity: 1;
     transform: translateY(0);
   }
 }
 
+// Transition spécifique lors du changement d'onglet
 @keyframes label-content {
   from {
     opacity: 0;
     transform: translateY(6px);
   }
-
   to {
     opacity: 1;
     transform: translateY(0);
   }
 }
 
-// Tablettes
+// ==========================================
+// RESPONSIVE — TABLETTES
+// ==========================================
+
 @media (max-width: 850px) {
   .label-page {
     padding-top: 85px;
@@ -267,7 +306,10 @@ $label-white: #FEFEFE;
   }
 }
 
-// Mobiles
+// ==========================================
+// RESPONSIVE — MOBILES
+// ==========================================
+
 @media (max-width: 600px) {
   .label-page {
     padding: 65px 15px 35px;
@@ -336,7 +378,10 @@ $label-white: #FEFEFE;
   }
 }
 
-// Petits mobiles
+// ==========================================
+// RESPONSIVE — PETITS MOBILES
+// ==========================================
+
 @media (max-width: 380px) {
   .label-tab-bar {
     grid-template-columns: 1fr;
@@ -344,15 +389,5 @@ $label-white: #FEFEFE;
 
   .label-tab-content {
     height: 390px;
-  }
-}
-
-// Accessibilité
-@media (prefers-reduced-motion: reduce) {
-  .label-page *,
-  .label-page *::before,
-  .label-page *::after {
-    animation: none !important;
-    transition: none !important;
   }
 }

@@ -10,13 +10,11 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: clamp(3.5rem, 6vw, 5.5rem);
-
+  gap: clamp(2.5rem, 4vw, 3.5rem);
   width: 100%;
   max-width: 1320px;
   margin: 0 auto;
   padding: clamp(3rem, 6vw, 5.5rem) clamp(1rem, 3vw, 2rem);
-
   box-sizing: border-box;
 }
 
@@ -26,11 +24,9 @@
 
 .service-group {
   position: relative;
-
   display: flex;
   flex-direction: column;
   align-items: center;
-
   width: 100%;
   gap: 2.5rem;
 }
@@ -41,15 +37,12 @@
 
 .service-group-title {
   position: static;
-
   display: flex;
   flex-direction: column;
   align-items: center;
-
   width: 100%;
   margin: 0;
   padding: 0 0 1.6rem;
-
   color: #25212a;
   font-size: clamp(2.2rem, 4.5vw, 3.6rem);
   font-weight: 900;
@@ -58,37 +51,25 @@
   text-align: center;
   text-transform: uppercase;
 
-  // Soulignement dégradé
+  // Decorative gradient underline.
   &::after {
     content: "";
-
     position: absolute;
     bottom: 0;
     left: 50%;
-
     width: clamp(75px, 12vw, 125px);
     height: 5px;
-
     transform: translateX(-50%);
-
     border-radius: 20px;
-    background: linear-gradient(
-      90deg,
-      #b11f4a,
-      #d12d5d,
-      #f18aa8
-    );
-
+    background: linear-gradient(90deg, #b11f4a, #d12d5d, #f18aa8);
     box-shadow: 0 4px 15px rgba(209, 45, 93, 0.2);
   }
 
-  // Accent visuel autour du titre
+  // Small uppercase label above the main heading.
   &::before {
     content: "FORMATION À LA CONDUITE";
-
     display: block;
     margin-bottom: 1rem;
-
     color: #d12d5d;
     font-size: 0.72rem;
     font-weight: 800;
@@ -103,62 +84,42 @@
 
 .service-toggle {
   position: relative;
-
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 0.45rem;
-
   padding: 0.45rem;
-
   border: 1px solid rgba(209, 45, 93, 0.13);
   border-radius: 100px;
-
   background: #fff0f4;
   box-shadow: 0 8px 25px rgba(105, 35, 58, 0.06);
 
   button {
     position: relative;
-
     min-width: 155px;
     padding: 0.95rem 1.6rem;
-
     border: none;
     border-radius: 100px;
-
     background: transparent;
     color: #766b70;
-
     font-family: inherit;
     font-size: 0.92rem;
     font-weight: 750;
-
     cursor: pointer;
-
-    transition:
-      background 0.3s ease,
-      color 0.3s ease,
-      box-shadow 0.3s ease,
-      transform 0.3s ease;
+    // Smoothly animates the selected and hover states.
+    transition: background 0.3s ease, color 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease;
 
     &:hover {
       color: #b11f4a;
     }
 
     &.active {
-      background: linear-gradient(
-        135deg,
-        #d12d5d,
-        #b11f4a
-      );
-
+      background: linear-gradient(135deg, #d12d5d, #b11f4a);
       color: #fff;
-
-      box-shadow:
-        0 6px 16px rgba(177, 31, 74, 0.25),
-        inset 0 1px 0 rgba(255, 255, 255, 0.2);
+      box-shadow: 0 6px 16px rgba(177, 31, 74, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.2);
     }
 
+    // Visible keyboard focus without affecting normal mouse interaction.
     &:focus-visible {
       outline: 3px solid rgba(209, 45, 93, 0.3);
       outline-offset: 4px;
@@ -174,19 +135,21 @@
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   align-items: stretch;
-
   width: 100%;
   gap: clamp(1.2rem, 2vw, 2rem);
 
+  // Entry animation when switching to the right-hand content.
   &.slide-right {
     animation: servicesEnterRight 0.55s cubic-bezier(0.2, 0.7, 0.2, 1) both;
   }
 
+  // Entry animation when switching to the left-hand content.
   &.slide-left {
     animation: servicesEnterLeft 0.55s cubic-bezier(0.2, 0.7, 0.2, 1) both;
   }
 }
 
+// Fades in the cards while moving them slightly from the right.
 @keyframes servicesEnterRight {
   from {
     opacity: 0;
@@ -199,6 +162,7 @@
   }
 }
 
+// Same entrance effect, mirrored horizontally.
 @keyframes servicesEnterLeft {
   from {
     opacity: 0;
@@ -218,86 +182,54 @@
 .service-card {
   position: relative;
   isolation: isolate;
-
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-
   min-width: 0;
   min-height: 390px;
   padding: clamp(1.6rem, 2.5vw, 2.3rem);
-
   overflow: hidden;
-
   border: 1px solid rgba(209, 45, 93, 0.1);
   border-radius: 25px;
-
   background: #fff;
-
-  box-shadow:
-    0 12px 35px rgba(65, 28, 43, 0.055),
-    0 2px 8px rgba(65, 28, 43, 0.025);
-
+  box-shadow: 0 12px 35px rgba(65, 28, 43, 0.055), 0 2px 8px rgba(65, 28, 43, 0.025);
   cursor: pointer;
+  // Cubic-bezier easing creates a softer, more natural card movement.
+  transition: transform 0.4s cubic-bezier(0.2, 0.7, 0.2, 1), box-shadow 0.4s ease, border-color 0.4s ease;
 
-  transition:
-    transform 0.4s cubic-bezier(0.2, 0.7, 0.2, 1),
-    box-shadow 0.4s ease,
-    border-color 0.4s ease;
-
-  // Halo décoratif
+  // Blurred pink halo positioned outside the card's upper-right corner.
   &::before {
     content: "";
-
     position: absolute;
     z-index: -1;
     top: -100px;
     right: -100px;
-
     width: 230px;
     height: 230px;
-
     border-radius: 50%;
     background: rgba(209, 45, 93, 0.075);
     filter: blur(45px);
-
-    transition:
-      transform 0.5s ease,
-      opacity 0.5s ease;
+    transition: transform 0.5s ease, opacity 0.5s ease;
   }
 
-  // Ligne supérieure
+  // Gradient strip that expands horizontally on hover.
   &::after {
     content: "";
-
     position: absolute;
     top: 0;
     left: 0;
-
     width: 100%;
     height: 5px;
-
-    background: linear-gradient(
-      90deg,
-      #b11f4a,
-      #d12d5d,
-      #f18aa8
-    );
-
+    background: linear-gradient(90deg, #b11f4a, #d12d5d, #f18aa8);
     transform: scaleX(0.25);
     transform-origin: left;
-
     transition: transform 0.4s ease;
   }
 
   &:hover {
     transform: translateY(-10px);
-
     border-color: rgba(209, 45, 93, 0.35);
-
-    box-shadow:
-      0 25px 55px rgba(105, 35, 58, 0.12),
-      0 8px 20px rgba(209, 45, 93, 0.06);
+    box-shadow: 0 25px 55px rgba(105, 35, 58, 0.12), 0 8px 20px rgba(209, 45, 93, 0.06);
 
     &::before {
       transform: scale(1.35);
@@ -329,15 +261,12 @@
 
 .service-title {
   position: relative;
-
   margin: 0 0 0.7rem;
-
   color: #29232a;
   font-size: clamp(1.25rem, 1.7vw, 1.65rem);
   font-weight: 850;
   line-height: 1.2;
   letter-spacing: -0.045em;
-
   transition: color 0.3s ease;
 }
 
@@ -347,7 +276,6 @@
 
 .service-subtitle {
   margin: 0 0 1.8rem;
-
   color: #d12d5d;
   font-size: 0.83rem;
   font-weight: 800;
@@ -363,41 +291,30 @@
 .service-points {
   display: flex;
   flex-direction: column;
-
   width: 100%;
   gap: 1rem;
-
   margin: 0 0 2rem;
   padding: 1.4rem 0 0;
-
   border-top: 1px solid #f3e5e9;
-
   list-style: none;
 
   li {
     position: relative;
-
     padding-left: 1.5rem;
-
     color: #514750;
     font-size: 0.94rem;
     font-weight: 500;
     line-height: 1.55;
 
-
     &::before {
       content: "";
-
       position: absolute;
       top: 0.55em;
       left: 0;
-
       width: 7px;
       height: 7px;
-
       border-radius: 50%;
       background: #d12d5d;
-
       box-shadow: 0 0 0 4px rgba(209, 45, 93, 0.09);
     }
   }
@@ -411,30 +328,17 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-
   min-width: 125px;
   margin-top: auto;
   padding: 0.85rem 1.5rem;
-
   border-radius: 12px;
-
-  background: linear-gradient(
-    135deg,
-    #d12d5d,
-    #b11f4a
-  );
-
+  background: linear-gradient(135deg, #d12d5d, #b11f4a);
   color: #fff;
-
   font-size: 1.3rem;
   font-weight: 900;
   letter-spacing: -0.035em;
-
   box-shadow: 0 7px 18px rgba(177, 31, 74, 0.16);
-
-  transition:
-    transform 0.3s ease,
-    box-shadow 0.3s ease;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
 // ==========================================
@@ -446,31 +350,22 @@
   align-items: center;
   justify-content: center;
   flex-wrap: wrap;
-
   width: 100%;
   gap: 1rem;
-
   margin-top: 0.5rem;
 
   a {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-
     min-width: 190px;
     min-height: 52px;
     padding: 0.9rem 1.7rem;
-
     border-radius: 12px;
-
     font-size: 0.9rem;
     font-weight: 800;
     text-decoration: none;
-
-    transition:
-      transform 0.3s ease,
-      background 0.3s ease,
-      box-shadow 0.3s ease;
+    transition: transform 0.3s ease, background 0.3s ease, box-shadow 0.3s ease;
 
     &:hover {
       transform: translateY(-3px);
@@ -482,34 +377,81 @@
     }
   }
 
+  // Primary button with an animated light reflection.
   .btn-primary {
-    border: 1px solid #d12d5d;
-
-    background: linear-gradient(
-      135deg,
-      #d12d5d,
-      #b11f4a
-    );
-
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 12px;
+    background: linear-gradient(115deg, #e43c70 0%, #d12d5d 45%, #941b43 100%);
     color: #fff;
+    box-shadow: 0 6px 18px rgba(177, 31, 74, 0.25), 0 0 0 1px rgba(209, 45, 93, 0.08);
+    transition: transform 0.3s ease, box-shadow 0.3s ease, filter 0.3s ease;
 
-    box-shadow: 0 8px 20px rgba(177, 31, 74, 0.2);
+    // A diagonal highlight travels across the button on hover.
+    &::before {
+      content: "";
+      position: absolute;
+      top: -50%;
+      left: -75%;
+      z-index: -1;
+      width: 45%;
+      height: 200%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+      transform: rotate(25deg);
+      transition: left 0.6s ease;
+    }
 
     &:hover {
-      background: #a91c43;
-      box-shadow: 0 12px 25px rgba(177, 31, 74, 0.28);
+      transform: translateY(-3px);
+      filter: saturate(1.15);
+      box-shadow: 0 12px 28px rgba(177, 31, 74, 0.32), 0 0 22px rgba(209, 45, 93, 0.2);
+
+      &::before {
+        left: 130%;
+      }
+    }
+
+    &:active {
+      transform: translateY(-1px) scale(0.98);
     }
   }
 
+  // Secondary button with a soft radial hover glow.
   .btn-secondary {
-    border: 1px solid rgba(209, 45, 93, 0.25);
-
-    background: #fff;
+    position: relative;
+    overflow: hidden;
+    border: 1px solid rgba(209, 45, 93, 0.3);
+    border-radius: 12px;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.95), rgba(255, 240, 244, 0.8));
     color: #b11f4a;
+    box-shadow: 0 4px 14px rgba(177, 31, 74, 0.06), inset 0 1px 0 #fff;
+    transition: all 0.3s ease;
+
+    // Radial light remains invisible until the hover state.
+    &::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at center, rgba(209, 45, 93, 0.12), transparent 70%);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
 
     &:hover {
-      border-color: #d12d5d;
-      background: #fff0f4;
+      transform: translateY(-3px);
+      border-color: rgba(209, 45, 93, 0.65);
+      background: #fff;
+      box-shadow: 0 9px 22px rgba(177, 31, 74, 0.13), 0 0 16px rgba(209, 45, 93, 0.08);
+
+      &::before {
+        opacity: 1;
+      }
+    }
+
+    &:active {
+      transform: translateY(-1px) scale(0.98);
     }
   }
 }
@@ -664,23 +606,5 @@
 
   .service-toggle button {
     font-size: 0.75rem;
-  }
-}
-
-// ==========================================
-// ACCESSIBILITÉ
-// ==========================================
-
-@media (prefers-reduced-motion: reduce) {
-  .service-card,
-  .service-card *,
-  .service-toggle button,
-  .service-actions a {
-    animation: none !important;
-    transition: none !important;
-  }
-
-  .service-group-cards {
-    animation: none !important;
   }
 }

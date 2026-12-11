@@ -1,3 +1,4 @@
+
 @use "../variables" as *;
 @use "../mixins" as *;
 
@@ -15,12 +16,8 @@
   border-radius: 13px;
   background: #fff;
   box-shadow: 0 3px 14px rgba(80, 20, 40, 0.035);
-
-  // Transition progressive des propriétés visuelles au survol et à l'ouverture.
-  transition:
-    border-color 0.3s ease,
-    box-shadow 0.3s ease,
-    transform 0.3s ease;
+  // Smooth transition between default, hover and open states.
+  transition: border-color 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease;
 
   &:hover {
     transform: translateY(-2px);
@@ -28,7 +25,7 @@
     box-shadow: 0 7px 22px rgba(80, 20, 40, 0.07);
   }
 
-  // Style appliqué uniquement lorsque la question est ouverte.
+  // Open state: highlights the card and updates its header icon.
   &.open {
     border-color: rgba(209, 45, 93, 0.3);
     box-shadow: 0 9px 26px rgba(177, 31, 74, 0.085);
@@ -73,8 +70,8 @@
   }
 
   .icon {
-    flex-shrink: 0;
     display: grid;
+    flex-shrink: 0;
     place-items: center;
     width: 27px;
     height: 27px;
@@ -85,12 +82,8 @@
     font-size: 1.15rem;
     font-weight: 500;
     line-height: 1;
-
-    // Rotation de l'icône pour indiquer visuellement l'état ouvert/fermé.
-    transition:
-      background 0.3s ease,
-      color 0.3s ease,
-      transform 0.35s ease;
+    // The rotation visually indicates whether the answer is expanded.
+    transition: background 0.3s ease, color 0.3s ease, transform 0.35s ease;
   }
 }
 
@@ -100,8 +93,9 @@
 
 .question-content {
   display: grid;
-  grid-template-rows: 0fr;
+  // 0fr hides the answer; 1fr allows it to expand smoothly.
   transition: grid-template-rows 0.45s ease-in-out;
+  grid-template-rows: 0fr;
 }
 
 .question-content-inner {
@@ -117,10 +111,8 @@
     line-height: 1.75;
     opacity: 0;
     transform: translateY(-8px);
-    transition:
-      opacity 0.3s ease,
-      transform 0.4s ease,
-      margin 0.4s ease;
+    // Opacity and vertical movement create a progressive reveal.
+    transition: opacity 0.3s ease, transform 0.4s ease, margin 0.4s ease;
   }
 }
 
@@ -136,6 +128,7 @@
       margin-top: 0.35rem;
       opacity: 1;
       transform: translateY(0);
+      // Slight delay synchronizes the text with the container expansion.
       transition-delay: 0.08s;
     }
   }
@@ -161,12 +154,8 @@
   font-family: Arial, sans-serif;
   font-size: 0.95rem;
   box-shadow: 0 4px 16px rgba(80, 20, 40, 0.025);
-
-  // Transition des bordures et des ombres lors du focus.
-  transition:
-    border-color 0.25s ease,
-    box-shadow 0.25s ease,
-    background-color 0.25s ease;
+  // Smooth feedback when hovering or focusing either control.
+  transition: border-color 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease;
 
   &:hover {
     border-color: rgba(209, 45, 93, 0.3);
@@ -175,9 +164,7 @@
   &:focus {
     border-color: #d12d5d;
     background-color: #fff;
-    box-shadow:
-      0 0 0 4px rgba(209, 45, 93, 0.07),
-      0 7px 20px rgba(177, 31, 74, 0.06);
+    box-shadow: 0 0 0 4px rgba(209, 45, 93, 0.07), 0 7px 20px rgba(177, 31, 74, 0.06);
   }
 }
 
@@ -189,8 +176,7 @@
   margin-top: 2.5rem;
   margin-bottom: 0.75rem;
   padding: 14px 22px 14px 52px;
-
-  // Icône de recherche intégrée directement dans le champ.
+  // Inline SVG keeps the search icon independent from external assets.
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='22' viewBox='0 0 24 24' fill='none' stroke='%23d12d5d' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-4-4'/%3E%3C/svg%3E");
   background-repeat: no-repeat;
   background-position: 19px center;
@@ -209,20 +195,15 @@
   margin-top: 0;
   margin-bottom: 3.5rem;
   padding: 13px 45px 13px 18px;
-
-  // appearance: none supprime le style natif du navigateur.
-  // Cela permet de personnaliser la flèche et l'apparence du select.
+  // Removes the browser's native select appearance for custom styling.
   appearance: none;
-
-  // Flèche personnalisée intégrée au menu.
+  // Inline SVG replaces the native dropdown arrow.
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='%23d12d5d' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
   background-repeat: no-repeat;
   background-position: right 17px center;
-
-  // Centre le texte affiché dans le menu fermé.
+  // Centers the selected value without changing the dropdown layout.
   text-align: center;
   text-align-last: center;
-
   color: #625761;
   font-weight: 600;
   cursor: pointer;
@@ -452,23 +433,5 @@
       width: 60px;
       height: 3px;
     }
-  }
-}
-
-// ==========================================
-// ACCESSIBILITÉ
-// ==========================================
-
-// Désactive les animations pour les utilisateurs ayant demandé
-// une réduction des mouvements dans les paramètres de leur appareil.
-@media (prefers-reduced-motion: reduce) {
-  .question-card,
-  .question-header,
-  .question-header .icon,
-  .question-content,
-  .question-content p,
-  .faq-category-filter,
-  .faq-search {
-    transition: none;
   }
 }

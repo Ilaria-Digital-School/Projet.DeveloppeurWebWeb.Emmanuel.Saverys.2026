@@ -1,4 +1,3 @@
-
 // ==========================================
 // BARRE DE STATUT
 // ==========================================
@@ -6,21 +5,16 @@
 .status-bar {
   position: relative;
   z-index: 1000;
-
   display: grid;
   grid-template-columns: 1fr auto 1fr;
   align-items: center;
-
   width: 100%;
   min-height: 43px;
   padding: 5px 25px;
-
   background: #292c32;
   color: #fff;
-
   font-family: Arial, sans-serif;
   font-size: 0.78rem;
-
   border-bottom: 1px solid rgba(255, 255, 255, 0.08);
 
   // ========================================
@@ -49,11 +43,9 @@
     display: inline-flex;
     align-items: center;
     gap: 6px;
-
     color: rgba(255, 255, 255, 0.78);
     text-decoration: none;
     white-space: nowrap;
-
     transition:
       color 0.2s ease,
       background 0.2s ease,
@@ -62,13 +54,13 @@
 
     svg {
       flex-shrink: 0;
-      color: #a99cff;;
-
+      color: #a99cff;
       transition:
         color 0.2s ease,
         transform 0.2s ease;
     }
 
+    // Éclaircissement du lien et déplacement de son icône
     &:hover {
       color: #fff;
 
@@ -76,11 +68,9 @@
         color: #fff;
         transform: translateY(-2px);
       }
-
-     
     }
 
-    // Google conserve ses couleurs
+    // Google conserve les couleurs originales de son icône
     &.status-google {
       svg {
         color: initial;
@@ -92,19 +82,16 @@
     }
 
     // ======================================
-    // CONNEXION - STYLE PERSONNALISÉ
+    // CONNEXION — STYLE PERSONNALISÉ
     // ======================================
 
     &.status-login {
       position: relative;
       gap: 7px;
       padding: 6px 13px;
-
       color: #d9d5ff;
       font-weight: 700;
-
       border-radius: 7px;
-
 
       svg {
         width: 16px;
@@ -117,21 +104,19 @@
         opacity: 0.8;
       }
 
+      // Mise en évidence du bouton au survol
+      // Custom hover effect for the login action
       &:hover {
         color: #fff;
-
         background: linear-gradient(
           135deg,
           rgba(112, 96, 230, 0.38),
           rgba(76, 91, 190, 0.25)
         );
-
         border-color: rgba(171, 159, 255, 0.7);
-
         box-shadow:
           0 3px 12px rgba(83, 75, 190, 0.25),
           inset 0 1px 0 rgba(255, 255, 255, 0.1);
-
         transform: translateY(-1px);
 
         svg {
@@ -146,10 +131,12 @@
   // LIBELLÉS
   // ========================================
 
+  // Libellé complet affiché par défaut
   .status-label {
     display: inline;
   }
 
+  // Libellé raccourci réservé aux petits écrans
   .status-short {
     display: none;
   }
@@ -161,7 +148,6 @@
   .status-arrow {
     font-size: 0.85rem;
     opacity: 0.5;
-
     transition: all 0.2s ease;
   }
 
@@ -174,14 +160,13 @@
     align-items: center;
     justify-content: center;
     gap: 8px;
-
     padding: 0 22px;
-
     color: #f5f5f5;
     font-size: 0.78rem;
     font-weight: 600;
     white-space: nowrap;
 
+    // Indicateur visuel de l'état d'ouverture
     .status-indicator {
       width: 7px;
       height: 7px;
@@ -189,11 +174,13 @@
       border-radius: 50%;
     }
 
+    // Établissement ouvert
     &.open .status-indicator {
       background: #55c77a;
       box-shadow: 0 0 7px rgba(85, 199, 122, 0.5);
     }
 
+    // Établissement fermé
     &.closed .status-indicator {
       background: #ff6565;
       box-shadow: 0 0 7px rgba(255, 101, 101, 0.4);
@@ -243,43 +230,44 @@
   .status-bar {
     display: grid;
 
-    // Le statut prend toute la largeur.
-    // Les deux groupes occupent ensuite
-    // les quatre colonnes de la deuxième ligne.
+    // Quatre colonnes pour les liens et une ligne
+    // supplémentaire réservée au statut central
     grid-template-columns: repeat(4, minmax(0, 1fr));
     grid-template-rows: auto auto;
-
     align-items: center;
     justify-content: stretch;
-
     gap: 5px 2px;
     padding: 7px 8px;
 
-    // Statut en première ligne
+    // --------------------------------------
+    // STATUT CENTRAL — PREMIÈRE LIGNE
+    // --------------------------------------
+
     .status-center {
       grid-column: 1 / -1;
       grid-row: 1;
-
       display: flex;
       align-items: center;
       justify-content: center;
-
       width: 100%;
       padding: 0 2px 2px;
-
       font-size: 0.7rem;
       line-height: 1.3;
       white-space: normal;
       text-align: center;
     }
 
-    // Les deux groupes sont rendus transparents
-    // pour placer leurs liens dans la même grille.
+    // Les groupes ne génèrent plus de conteneurs
+    // afin de positionner directement leurs liens dans la grille
     .status-actions {
       display: contents;
     }
 
-    // Liens de gauche : colonnes 1 et 2
+    // --------------------------------------
+    // POSITIONNEMENT DES QUATRE LIENS
+    // --------------------------------------
+
+    // Groupe gauche : première et deuxième colonnes
     .status-left .status-link:first-child {
       grid-column: 1;
     }
@@ -288,7 +276,7 @@
       grid-column: 2;
     }
 
-    // Liens de droite : colonnes 3 et 4
+    // Groupe droit : troisième et quatrième colonnes
     .status-right .status-link:first-child {
       grid-column: 3;
     }
@@ -297,25 +285,25 @@
       grid-column: 4;
     }
 
-    // Les quatre liens sont sur la deuxième ligne
+    // --------------------------------------
+    // FORMATAGE DES LIENS MOBILES
+    // --------------------------------------
+
     .status-link {
       grid-row: 2;
-
-      width: 100%;
-      min-width: 0;
-      min-height: 30px;
-
       display: flex;
       align-items: center;
       justify-content: center;
-
+      width: 100%;
+      min-width: 0;
+      min-height: 30px;
       gap: 4px;
       padding: 4px 2px;
-
       font-size: 0.64rem;
       text-align: center;
       white-space: nowrap;
 
+      // Remplacement des libellés complets par les versions courtes
       .status-label {
         display: none;
       }
@@ -337,20 +325,19 @@
       }
     }
 
-    // Connexion conserve son identité visuelle
+    // --------------------------------------
+    // CONNEXION — VERSION MOBILE
+    // --------------------------------------
+
     .status-link.status-login {
       min-height: 30px;
       gap: 3px;
-
       padding: 4px 2px;
       font-size: 0.64rem;
-
       color: #d9d5ff;
-
       background: rgba(112, 96, 230, 0.2);
       border: 1px solid rgba(148, 135, 255, 0.4);
       border-radius: 5px;
-
       box-shadow: none;
 
       svg {
@@ -385,7 +372,6 @@
       gap: 3px;
       min-height: 28px;
       padding: 3px 1px;
-
       font-size: 0.58rem;
 
       svg {

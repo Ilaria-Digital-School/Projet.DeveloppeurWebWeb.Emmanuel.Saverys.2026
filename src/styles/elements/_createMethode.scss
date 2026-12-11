@@ -1,3 +1,4 @@
+
 @use "../variables" as *;
 @use "../mixins" as *;
 
@@ -9,7 +10,6 @@
   display: flex;
   align-items: flex-start;
   justify-content: center;
-
   width: 100%;
 }
 
@@ -20,16 +20,12 @@
 .methode-card {
   position: relative;
   z-index: 1;
-
   display: flex;
   flex-direction: column;
   gap: 10px;
-
   width: 100%;
   max-width: 700px;
-
   background: transparent;
-
   animation: fadeIn 0.35s ease forwards;
 
   // ==========================================
@@ -40,27 +36,22 @@
     display: flex;
     align-items: center;
     justify-content: center;
-
     padding-bottom: 5px;
 
     h2 {
       position: relative;
-
       margin: 0;
       padding-top: 20px;
-
       background: linear-gradient(135deg, #ffffff, #f8d7df);
       background-clip: text;
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
-
       font-family: "Poppins", sans-serif;
       font-size: 1.5rem;
       font-weight: 800;
       letter-spacing: 2px;
       text-align: center;
       text-transform: uppercase;
-
       cursor: pointer;
       transition: all $transition-base;
 
@@ -81,7 +72,6 @@
   .methode-content {
     p {
       margin: 0;
-
       color: #f0f0f0;
       font-family: "Inter", sans-serif;
       font-size: 1.1rem;
@@ -96,7 +86,7 @@
 }
 
 // ==========================================
-// ANIMATION
+// ANIMATION D'APPARITION
 // ==========================================
 
 @keyframes fadeIn {

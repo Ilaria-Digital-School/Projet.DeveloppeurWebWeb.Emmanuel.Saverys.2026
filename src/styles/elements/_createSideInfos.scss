@@ -13,17 +13,19 @@
   padding: 4rem 2rem 2rem;
   background: #fff;
 
-  // Animation d'apparition
+  // Initial state: the section starts slightly below its final position.
   opacity: 0;
   transform: translateY(55px) scale(0.97);
+  // Cubic-bezier creates a smooth deceleration at the end of the entrance.
   transition: opacity 0.8s ease, transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
 
+  // The visible class triggers the entrance animation.
   &.visible {
     opacity: 1;
     transform: translateY(0) scale(1);
   }
 
-  // Conteneur principal
+  // Main layout: image and text are stacked on mobile.
   .content-wrapper {
     display: flex;
     flex-direction: column;
@@ -37,6 +39,7 @@
       justify-content: space-evenly;
     }
 
+    // Reverses the image and text positions on desktop.
     &.right {
       @media (min-width: 768px) {
         flex-direction: row-reverse;
@@ -82,7 +85,7 @@
     }
   }
 
-  // Contenu texte
+  // Text content
   .text-container {
     width: 100%;
     text-align: center;
@@ -106,6 +109,7 @@
         font-size: 1.5rem;
       }
 
+      // Short gradient underline centered below the heading.
       &::after {
         content: "";
         display: block;
@@ -128,7 +132,7 @@
       }
     }
 
-    // Bouton
+    // Action button
     .btn-sideinfo {
       display: inline-flex;
       align-items: center;
@@ -165,13 +169,14 @@
         transition: transform 0.3s ease;
       }
 
+      // Moves the arrow slightly forward when hovering over the button.
       &:hover .btn-arrow {
         transform: translateX(3px);
       }
     }
   }
 
-  // Alignement desktop
+  // Desktop alignment: text and button share the same left edge.
   .content-wrapper.right .text-container,
   .content-wrapper.left .text-container {
     @media (min-width: 768px) {
@@ -187,7 +192,7 @@
     }
   }
 
-  // Responsive
+  // Desktop spacing and section padding.
   @media (min-width: 768px) {
     gap: 2rem;
     padding: 5rem 3rem 4rem;
@@ -218,6 +223,7 @@
     border: none;
     box-shadow: none;
 
+    // Removes desktop hover effects when the group becomes unframed.
     &:hover {
       border-color: transparent;
       box-shadow: none;
@@ -259,4 +265,3 @@
     gap: 1rem;
   }
 }
-

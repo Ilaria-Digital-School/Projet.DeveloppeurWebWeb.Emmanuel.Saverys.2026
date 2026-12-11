@@ -1,9 +1,9 @@
 import React, { useState, useEffect } from "react";
 import useDocumentMeta from "../component/useDocumentMeta";
 import LogoLabel from "../assets/logoLabelEcsrRafa.png";
-import LabelIcon1 from "../assets/label.jpg";
-import LabelIcon2 from "../assets/CPF.jpg";
-import LabelIcon3 from "../assets/CPF.jpg";
+import LabelIcon1 from "../assets/label.png";
+import LabelIcon2 from "../assets/CPF.png";
+import LabelIcon3 from "../assets/CPF.png";
 import LabelIcon4 from "../assets/permisUnEuroLogo.png";
 import LabelIcon5 from "../assets/qualiopi.png";
 

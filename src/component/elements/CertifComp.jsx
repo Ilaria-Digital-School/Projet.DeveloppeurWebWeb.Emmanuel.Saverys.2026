@@ -1,7 +1,7 @@
 import React from "react";
 
-import label from "../../assets/label.jpg";
-import cpf from "../../assets/CPF.jpg";
+import label from "../../assets/label.png";
+import cpf from "../../assets/CPF.png";
 import unEuroLogo from "../../assets/permisUnEuroLogo.png";
 import qualiopi from "../../assets/qualiopi.png";
 import googleLogo from "../../assets/google.png";
@@ -27,7 +27,7 @@ const CertifComp = () => {
           <div className="google">
             <div className="google__top">
               <img src={googleLogo} alt="Logo Google" />
-              <span>4.9/5</span>
+              <span>4.9 / 5</span>
               <span className="stars">★★★★★</span>
             </div>
 

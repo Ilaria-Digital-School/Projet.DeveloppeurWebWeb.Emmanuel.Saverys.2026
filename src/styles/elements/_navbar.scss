@@ -1,4 +1,3 @@
-
 // ==========================================
 // NAVBAR ECSR RAFA
 // ==========================================
@@ -6,7 +5,11 @@
 @use "../variables" as *;
 @use "../mixins" as *;
 
-// Remise à zéro des espacements de la page
+// ==========================================
+// RÉINITIALISATION GLOBALE
+// ==========================================
+
+// Suppression des marges et espacements par défaut
 html,
 body,
 #root {
@@ -17,11 +20,13 @@ body,
   padding: 0;
 }
 
+// Empêche le débordement horizontal de la page
 html,
 body {
   overflow-x: clip;
 }
 
+// Uniformisation du calcul des dimensions
 *,
 *::before,
 *::after {
@@ -29,43 +34,42 @@ body {
 }
 
 // ==========================================
-// NAVBAR
+// NAVBAR PRINCIPALE
 // ==========================================
 
 .navbar {
   position: sticky;
   top: 0;
   z-index: 10001;
-
   display: flex;
   align-items: center;
   justify-content: space-between;
-
   width: 100%;
   height: clamp(70px, 8vh, 95px);
   margin: 0;
   padding: 0 clamp(1.5rem, 4vw, 3rem);
-
   background: linear-gradient(
     135deg,
     rgba(177, 31, 74, 0.97),
     rgba(150, 25, 65, 0.97) 55%,
     rgba(165, 29, 70, 0.98)
   );
-
   backdrop-filter: blur(18px) saturate(150%);
   -webkit-backdrop-filter: blur(18px) saturate(150%);
-
   border-top: 1px solid rgba(237, 113, 147, 0.55);
   border-bottom: 1px solid rgba(237, 113, 147, 0.7);
-
   box-shadow:
     inset 0 1px 8px rgba(237, 113, 147, 0.16),
     inset 0 -1px 10px rgba(209, 45, 93, 0.2),
     0 5px 22px rgba(70, 5, 25, 0.22),
     0 2px 14px rgba(209, 45, 93, 0.16);
 
-  // Reflets néon
+  // ----------------------------------------
+  // REFLETS NÉON — BORDURES ANIMÉES
+  // ----------------------------------------
+
+  // Deux pseudo-éléments indépendants pour les bordures lumineuses
+  // Animated light reflections along the navbar edges
   &::before,
   &::after {
     content: "";
@@ -74,7 +78,6 @@ body {
     width: 100%;
     height: 2px;
     pointer-events: none;
-
     background: linear-gradient(
       90deg,
       transparent,
@@ -83,11 +86,11 @@ body {
       rgba(237, 113, 147, 0.7) 75%,
       transparent
     );
-
     background-size: 200% 100%;
     box-shadow: 0 0 7px rgba(237, 113, 147, 0.5);
   }
 
+  // Reflet supérieur
   &::before {
     top: -1px;
     animation:
@@ -95,6 +98,7 @@ body {
       neon-pulse 4s ease-in-out infinite;
   }
 
+  // Reflet inférieur avec mouvement inversé
   &::after {
     bottom: -1px;
     animation:
@@ -102,7 +106,10 @@ body {
       neon-pulse 4.5s ease-in-out infinite;
   }
 
-  // LOGO
+  // ==========================================
+  // LOGO ET IDENTITÉ VISUELLE
+  // ==========================================
+
   .logo {
     display: flex;
     align-items: center;
@@ -112,11 +119,11 @@ body {
     img.logo-main {
       height: clamp(50px, 6vw, 80px);
       padding-top: 13px;
-
       transition:
         transform $transition-base,
         filter $transition-base;
 
+      // Léger agrandissement et inclinaison au survol
       &:hover {
         transform: scale(1.08) rotate(-2deg);
         filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.25));
@@ -138,25 +145,22 @@ body {
 
       p {
         margin: 0 0 0 -1px;
-
         font-family: "Poppins", sans-serif;
         font-size: clamp(1.2rem, 2vw, 1.4rem);
         color: transparent;
-
         background-image: linear-gradient(
           120deg,
           rgba(255, 220, 232, 0.5) 35%,
           rgba(255, 255, 255, 0.95) 50%,
           rgba(255, 220, 232, 0.5) 65%
         );
-
         background-size: 200% 100%;
         background-clip: text;
         -webkit-background-clip: text;
-
         animation: text-shine 4.5s infinite ease-in-out;
       }
 
+      // Lien secondaire associé au logo
       .logo__sub {
         display: flex;
         align-items: center;
@@ -173,7 +177,6 @@ body {
         img {
           height: 16px;
           opacity: 0.8;
-
           transition:
             transform $transition-base,
             opacity $transition-base;
@@ -193,28 +196,26 @@ body {
     }
   }
 
+  // ==========================================
   // LIENS DE NAVIGATION
+  // ==========================================
+
   .nav-links {
     position: relative;
-
     display: flex;
     align-items: center;
     gap: clamp(0.5rem, 1.5vw, 1.3rem);
 
     a {
       position: relative;
-
       display: inline-flex;
       align-items: center;
       gap: 7px;
-
       padding: 8px 10px;
-
       color: #fff;
       font-size: clamp(0.85rem, 1.1vw, 1.05rem);
       font-weight: $font-weight-medium;
       text-decoration: none;
-
       transition:
         color $transition-base,
         text-shadow $transition-base;
@@ -223,28 +224,24 @@ body {
         display: inline-flex;
         align-items: center;
         justify-content: center;
-
         font-size: 0.9rem;
         opacity: 0.85;
-
         transition:
           transform $transition-base,
           opacity $transition-base;
       }
 
+      // Soulignement animé sous chaque lien
       &::after {
         content: "";
         position: absolute;
         bottom: 3px;
         left: 10px;
-
         width: 0;
         height: 2px;
-
         background: #fff;
         border-radius: $border-radius-sm;
         box-shadow: 0 0 8px rgba(255, 255, 255, 0.45);
-
         transition: width 0.3s ease;
       }
 
@@ -258,30 +255,30 @@ body {
         }
       }
 
+      // Animation du soulignement sur la page active
       &.active-link::after {
         animation: underlineLoad 0.8s forwards;
       }
     }
   }
 
+  // ==========================================
   // BOUTON ACCESSIBILITÉ
+  // ==========================================
+
   .handicap-icon-mobile {
     display: flex;
     align-items: center;
     justify-content: center;
     flex-shrink: 0;
-
     width: 44px;
     height: 44px;
-
     background: rgba(255, 240, 245, 0.94);
     border: 1px solid rgba(255, 220, 232, 0.65);
     border-radius: $border-radius-full;
-
     box-shadow:
       inset 0 1px 3px rgba(255, 255, 255, 0.65),
       0 2px 8px rgba(100, 10, 40, 0.12);
-
     transition:
       background-color $transition-base,
       border-color $transition-base,
@@ -292,10 +289,8 @@ body {
       display: flex;
       align-items: center;
       justify-content: center;
-
       width: 100%;
       height: 100%;
-
       color: #b11f4a;
       text-decoration: none;
 
@@ -315,28 +310,26 @@ body {
     }
   }
 
-  // HAMBURGER
+  // ==========================================
+  // BOUTON HAMBURGER
+  // ==========================================
+
   .hamburger {
     display: none;
     align-items: center;
     justify-content: center;
     flex-shrink: 0;
-
     width: 42px;
     height: 42px;
     margin: 0;
     padding: 0;
-
     color: #fff;
     font-size: 1.45rem;
-
     background: transparent;
     border: 1px solid rgba(255, 255, 255, 0.35);
     border-radius: 10px;
-
     cursor: pointer;
     z-index: 10002;
-
     transition:
       background $transition-base,
       transform $transition-base;
@@ -358,19 +351,21 @@ body {
 
 @media (max-width: 800px) {
   .navbar {
-    // La navbar occupe toute la largeur de l'écran
+    // La barre reste collée en haut et occupe toute la largeur
+    // Full-width sticky navigation on mobile
     position: sticky;
     top: 0;
     left: 0;
-
     width: 100%;
     max-width: 100%;
     height: 72px;
-
     margin: 0;
     padding: 0 12px;
 
-    // LOGO
+    // ----------------------------------------
+    // LOGO MOBILE
+    // ----------------------------------------
+
     .logo {
       gap: 8px;
       margin: 0;
@@ -404,48 +399,46 @@ body {
       }
     }
 
-    // MENU QUI S'OUVRE JUSQU'AU BORD GAUCHE
+    // ----------------------------------------
+    // MENU PLEIN ÉCRAN
+    // ----------------------------------------
+
     .nav-links {
       box-sizing: border-box;
       position: fixed;
       inset: 0;
       z-index: 10000;
-
       display: flex;
       flex-direction: column;
       align-items: stretch;
       justify-content: center;
       gap: 18px;
-
       width: 100vw;
       max-width: 100vw;
       height: 100vh;
       height: 100dvh;
-
       margin: 0;
       padding: 80px 28px 30px;
-
       background: linear-gradient(
         145deg,
         rgba(205, 48, 96, 0.995),
         rgba(177, 31, 74, 0.998),
         rgba(145, 22, 61, 0.998)
       );
-
       backdrop-filter: blur(18px) saturate(140%);
       -webkit-backdrop-filter: blur(18px) saturate(140%);
-
       box-shadow: 0 0 40px rgba(50, 0, 20, 0.25);
 
-      // Fermé : panneau entièrement hors écran à gauche
+      // Menu fermé : déplacement complet hors écran
+      // Hidden state: panel is shifted entirely to the left
       transform: translateX(-100%);
       visibility: hidden;
       pointer-events: none;
-
       transition:
         transform $transition-slow,
         visibility $transition-slow;
 
+      // Menu ouvert : retour dans la zone visible
       &.open {
         transform: translateX(0);
         visibility: visible;
@@ -457,22 +450,20 @@ body {
         align-items: center;
         justify-content: flex-start;
         gap: 15px;
-
         width: 100%;
         margin: 0;
         padding: 14px 16px;
-
         color: #fff;
         font-size: 1.15rem;
         font-weight: $font-weight-semibold;
         text-align: left;
-
         border-radius: 10px;
-
         opacity: 0;
         transform: translateX(-20px);
         animation: slideIn 0.45s forwards;
 
+        // Apparition successive des liens du menu
+        // Staggered entrance for each navigation item
         @for $i from 1 through 6 {
           &:nth-child(#{$i}) {
             animation-delay: #{$i * 0.08}s;
@@ -498,13 +489,16 @@ body {
       }
     }
 
-    // ACCESSIBILITÉ
-    // Cachée dans la barre mobile lorsqu'elle est fermée
+    // ----------------------------------------
+    // ACCESSIBILITÉ MOBILE
+    // ----------------------------------------
+
+    // Masqué lorsque le menu est fermé
     .handicap-icon-mobile {
       display: none;
     }
 
-    // Affichée en haut à gauche lorsque le menu est ouvert
+    // Position fixe lorsque le menu est ouvert
     &.menu-open {
       .handicap-icon-mobile {
         display: flex;
@@ -512,7 +506,6 @@ body {
         top: 14px;
         left: 14px;
         z-index: 10003;
-
         width: 44px;
         height: 44px;
         margin: 0;
@@ -525,27 +518,30 @@ body {
       }
     }
 
-    // HAMBURGER
+    // ----------------------------------------
+    // HAMBURGER MOBILE
+    // ----------------------------------------
+
     .hamburger {
       display: flex;
       position: relative;
       z-index: 10002;
     }
 
-    // Croix verrouillée en haut à droite
+    // ----------------------------------------
+    // BOUTON DE FERMETURE DU MENU
+    // ----------------------------------------
+
     &.menu-open {
       .hamburger {
         position: fixed;
         top: 14px;
         right: 14px;
-
         width: 44px;
         height: 44px;
-
         color: #b11f4a;
         background: #fff4f7;
         border: 1px solid rgba(255, 255, 255, 0.85);
-
         box-shadow: 0 3px 12px rgba(50, 0, 20, 0.2);
 
         &:hover {
@@ -556,7 +552,10 @@ body {
   }
 }
 
-// Très petits écrans
+// ==========================================
+// RESPONSIVE — TRÈS PETITS ÉCRANS
+// ==========================================
+
 @media (max-width: 420px) {
   .navbar {
     height: 66px;
@@ -584,6 +583,7 @@ body {
       }
     }
 
+    // Ajustement des boutons fixes dans le menu ouvert
     &.menu-open {
       .handicap-icon-mobile {
         top: 11px;
@@ -599,9 +599,10 @@ body {
 }
 
 // ==========================================
-// ANIMATIONS
+// ANIMATIONS — NAVIGATION ET EFFETS VISUELS
 // ==========================================
 
+// Soulignement progressif du lien actif
 @keyframes underlineLoad {
   from {
     width: 0;
@@ -612,6 +613,7 @@ body {
   }
 }
 
+// Apparition latérale des liens du menu mobile
 @keyframes slideIn {
   from {
     opacity: 0;
@@ -624,6 +626,7 @@ body {
   }
 }
 
+// Reflet lumineux qui traverse le texte du logo
 @keyframes text-shine {
   from {
     background-position: -200% 50%;
@@ -634,6 +637,7 @@ body {
   }
 }
 
+// Déplacement horizontal des reflets néon
 @keyframes neon-travel {
   0% {
     background-position: 100% 50%;
@@ -648,6 +652,7 @@ body {
   }
 }
 
+// Variation de luminosité des bordures néon
 @keyframes neon-pulse {
   0%,
   100% {
@@ -661,7 +666,12 @@ body {
   }
 }
 
-// Accessibilité : réduction des animations
+// ==========================================
+// ACCESSIBILITÉ — RÉDUCTION DES ANIMATIONS
+// ==========================================
+
+// Respect des préférences système de réduction des mouvements
+// Disables decorative animations and minimizes transitions
 @media (prefers-reduced-motion: reduce) {
   .navbar::before,
   .navbar::after,

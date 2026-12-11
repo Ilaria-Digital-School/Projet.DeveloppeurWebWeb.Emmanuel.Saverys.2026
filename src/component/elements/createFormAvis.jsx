@@ -21,7 +21,7 @@ const CreateFormAvis = () => {
 
   const handleChange = (e) => {
     const { name, value } = e.target;
-    setFormData((prev) => ({ ...prev, [name]: value }));
+    setFormData((prev) => ({ ...prev, [name]: value })); // Met à jour le champ concerné en conservant les autres valeurs du formulaire.
     setFormMsg("");
   };
 
@@ -131,7 +131,7 @@ ${formData.avis}`
       </div>
 
       <div className="form-container">
-        <h2>Avis sur le site !</h2>
+        <h2>Livre D'or !</h2>
 
         <form onSubmit={handleSubmit} className="avis-form">
           <div className="name-row">
@@ -186,7 +186,8 @@ ${formData.avis}`
                   className={`star ${formData.rating >= star ? "filled" : ""
                     }`}
                   onClick={() => handleRating(star)}
-                  aria-label={`${star} étoile${star > 1 ? "s" : ""}`}
+
+                  aria-label={`${star} étoile${star > 1 ? "s" : ""}`}  // Définit un libellé accessible qui adapte le singulier ou le pluriel selon le nombre d'étoiles.
                   aria-pressed={formData.rating === star}
                 >
                   ★

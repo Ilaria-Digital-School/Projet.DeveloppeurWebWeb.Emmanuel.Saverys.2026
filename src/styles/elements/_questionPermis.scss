@@ -2,6 +2,7 @@
 // BASE
 // ==========================================
 
+// Uniformisation du calcul des dimensions
 *,
 *::before,
 *::after {
@@ -12,13 +13,14 @@
 // ANIMATION D'ENTRÉE
 // ==========================================
 
+// Apparition progressive des éléments avec un déplacement vertical
+// Shared entrance animation for the main quiz components
 .permis-card-wrapper,
 .permis-container > .permis-filters,
 .permis-search,
 .permis-progresss {
   opacity: 0;
   transform: translateY(-50px);
-
   animation: slideDownEntry 0.6s ease forwards;
   animation-delay: 0.2s;
 }
@@ -44,34 +46,29 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-
   min-height: 100dvh;
   padding-top: 4rem;
   padding-bottom: 4rem;
-
   overflow-x: hidden;
-
   background: linear-gradient(
     135deg,
     #d12d5d 0%,
     #c92453 60%,
     #b11f4a 100%
   );
-
   color: white;
   font-family:
     system-ui,
     -apple-system,
     sans-serif;
 }
- 
+
 // ==========================================
-// PROGRESSION
+// PROGRESSION DU QUIZ
 // ==========================================
 
 .permis-progresss {
   margin-bottom: 2rem;
-
   font-size: 1rem;
   font-weight: 600;
 }
@@ -83,58 +80,55 @@
 .permis-card-wrapper {
   display: flex;
   justify-content: center;
-
   width: 100%;
   max-width: 100%;
-
   perspective: 1400px;
 }
 
+// Conteneur 3D qui gère la rotation des deux faces
+// The preserve-3d property keeps both card faces in 3D space
 .permis-card {
   position: relative;
-
   width: 100%;
   max-width: 520px;
   height: 300px;
-
   transform-style: preserve-3d;
   transition: transform 0.8s cubic-bezier(0.4, 0.2, 0.2, 1);
-
   cursor: pointer;
 
+  // Retourne la carte pour afficher la face arrière
   &.flipped {
     transform: rotateY(180deg);
   }
 
+  // Désactive la transition lorsque le retournement doit être instantané
   &.no-transition {
     transition: none !important;
   }
 }
 
-// Faces avant et arrière
+// ------------------------------------------
+// FACES AVANT ET ARRIÈRE
+// ------------------------------------------
 
 .permis-card-face {
   position: absolute;
   inset: 0;
-
   display: flex;
   flex-direction: column;
   justify-content: center;
-
   padding: 2rem;
-
   border-radius: 22px;
-
   background: rgba(255, 255, 255, 0.18);
   backdrop-filter: blur(12px);
   box-shadow: 0 25px 60px rgba(0, 0, 0, 0.35);
-
   text-align: center;
+
+  // Masque la face opposée pendant la rotation 3D
   backface-visibility: hidden;
 
   h3 {
     margin-bottom: 1rem;
-
     font-size: 1.4rem;
     letter-spacing: 1px;
   }
@@ -142,22 +136,22 @@
   p {
     font-size: 1.1rem;
     line-height: 1.6;
-
     word-wrap: break-word;
   }
 
   .hint {
     margin-top: 1.5rem;
-
     font-size: 0.85rem;
     opacity: 0.8;
   }
 }
 
+// Face visible au départ
 .permis-front {
   background: rgba(255, 255, 255, 0.16);
 }
 
+// Face arrière, orientée à 180 degrés
 .permis-back {
   transform: rotateY(180deg);
   background: rgba(255, 255, 255, 0.24);
@@ -171,19 +165,16 @@
   max-width: 100%;
   margin-top: 2.5rem;
   padding: 14px 36px;
-
   border: none;
   border-radius: 50px;
-
   background: rgba(255, 255, 255, 0.25);
   color: white;
-
   font-size: 1rem;
   font-weight: 600;
-
   cursor: pointer;
   transition: all 0.3s ease;
 
+  // Inversion des couleurs et agrandissement au survol
   &:hover {
     background: white;
     color: #b11f4a;
@@ -207,10 +198,8 @@
     max-width: 100%;
     margin-top: 2rem;
     padding: 14px 36px;
-
     border: none;
     border-radius: 50px;
-
     font-weight: 600;
     cursor: pointer;
   }
@@ -225,21 +214,18 @@
   flex-wrap: wrap;
   justify-content: center;
   gap: 10px;
-
   margin-bottom: 1rem;
 
   button {
     padding: 8px 16px;
-
     border: none;
     border-radius: 20px;
-
     background: rgba(255, 255, 255, 0.2);
     color: white;
-
     font-weight: 600;
     cursor: pointer;
 
+    // Mise en évidence du filtre sélectionné
     &.active {
       background: white;
       color: #b11f4a;
@@ -253,24 +239,18 @@
 
 .permis-search {
   display: block;
-
   width: 100%;
   max-width: 420px;
-
   margin: 0 auto 1rem;
   padding: 12px 18px;
-
   border-top: none;
   border-bottom: none;
   border-left: solid 2px #f3f3f3;
   border-right: solid 2px #f3f3f3;
-
   background: transparent;
   color: #f3f3f3;
-
   font-size: 16px;
   text-align: center;
-
   outline: none;
 
   &::placeholder {
@@ -287,12 +267,11 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-
   margin-top: 1.5rem;
-
   cursor: pointer;
   transition: transform 0.3s ease;
 
+  // Rotation complète de l'icône au survol
   &:hover {
     transform: rotate(360deg);
     transition: transform 0.6s ease;
@@ -302,7 +281,6 @@
   svg {
     width: 36px;
     height: 36px;
-
     stroke: white;
   }
 }

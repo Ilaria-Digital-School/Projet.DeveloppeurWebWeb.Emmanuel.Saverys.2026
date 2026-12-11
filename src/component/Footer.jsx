@@ -143,7 +143,7 @@ const Footer = ({ isQuestionPermis }) => {
           rel="noopener noreferrer"
           style={{ color: "#c92453", textDecoration: "underline" }}
         >
-          Site développé par  — me contacter
+          Site développé par Emmanuel Saverys — me contacter
         </a> */}
       </div>
     </footer>

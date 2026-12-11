@@ -1,18 +1,20 @@
-
 @use "../variables" as *;
 @use "../mixins" as *;
 
+// ==========================================
 // SLIDER PRINCIPAL
+// ==========================================
+
 .bg-title {
   position: relative;
   width: 100%;
-  height: clamp(490px, 88vh, 740px);
   min-height: 480px;
+  height: clamp(490px, 88vh, 740px);
   overflow: hidden;
-  background: #100d12;
   isolation: isolate;
+  background: #3f3c41;
 
-  // Conteneur des diapositives
+  // Conteneur horizontal : le déplacement est piloté par transform.
   .slides-wrapper {
     display: flex;
     width: 100%;
@@ -21,7 +23,7 @@
     will-change: transform;
   }
 
-  // Chaque diapositive
+  // Chaque slide occupe toute la largeur disponible.
   .bg-slide {
     position: relative;
     flex: 0 0 100%;
@@ -29,39 +31,36 @@
     height: 100%;
     min-height: 100%;
     overflow: hidden;
+    background: {
+      size: cover;
+      position: center center;
+      repeat: no-repeat;
+    }
 
-    background-size: cover;
-    background-position: center center;
-    background-repeat: no-repeat;
-
-    // Couche image animée : zoom et dézoom en continu
+    // Image indépendante du contenu pour appliquer le zoom sans déplacer le texte.
     &::after {
       content: "";
       position: absolute;
       inset: 0;
       z-index: 0;
-
-      background-image: inherit;
-      background-size: cover;
-      background-position: center center;
-      background-repeat: no-repeat;
-
+      background: {
+        image: inherit;
+        size: cover;
+        position: center center;
+        repeat: no-repeat;
+      }
       transform: scale(1.05);
       transform-origin: center;
-
-      // Zoom lent puis dézoom lent, en boucle infinie
       animation: imageZoom 20s ease-in-out infinite alternate;
-
       will-change: transform;
     }
 
-    // Voile sombre pour améliorer la lisibilité
+    // Dark overlay : améliore la lisibilité du contenu sur les images.
     &::before {
       content: "";
       position: absolute;
       inset: 0;
       z-index: 1;
-
       background:
         linear-gradient(
           90deg,
@@ -78,7 +77,7 @@
     }
   }
 
-  // Bloc de texte central
+  // Panneau central contenant le titre et sa description.
   .overlay {
     position: absolute;
     top: 50%;
@@ -87,24 +86,20 @@
     width: min(90%, 900px);
     padding: clamp(28px, 4vw, 48px);
     transform: translate(-50%, -50%);
-
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
     text-align: center;
-
     color: #fff;
     background: rgba(35, 27, 35, 0.48);
     border: 1px solid rgba(255, 255, 255, 0.13);
     border-radius: 22px;
-
     backdrop-filter: blur(9px);
     -webkit-backdrop-filter: blur(9px);
-
     box-shadow: 0 15px 45px rgba(0, 0, 0, 0.2);
 
-    // Titre
+    // Titre principal avec soulignement décoratif.
     h1 {
       margin: 0 0 18px;
       color: #fff;
@@ -112,7 +107,6 @@
       font-weight: 800;
       line-height: 1.15;
       text-shadow: 0 3px 12px rgba(0, 0, 0, 0.4);
-
       animation: titleReveal 0.8s ease both;
 
       &::after {
@@ -126,7 +120,7 @@
       }
     }
 
-    // Description
+    // Description affichée avec un léger décalage d'animation.
     p {
       max-width: 680px;
       margin: 0;
@@ -135,10 +129,10 @@
       font-weight: 500;
       line-height: 1.8;
       text-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
-
       animation: textReveal 0.9s ease 0.15s both;
     }
 
+    // Liens intégrés au texte avec changement de couleur au survol.
     a {
       color: #ff65b9;
       font-weight: 700;
@@ -152,37 +146,33 @@
     }
   }
 
-  // Navigation par points
+  // Navigation positionnée en bas du slider.
   .slider-nav {
     position: absolute;
     bottom: 18px;
     left: 50%;
     z-index: 3;
     transform: translateX(-50%);
-
     display: flex;
     align-items: center;
     justify-content: center;
     gap: 10px;
-
     padding: 9px 15px;
     border: 1px solid rgba(255, 255, 255, 0.2);
     border-radius: 30px;
     background: rgba(20, 15, 20, 0.55);
-
     backdrop-filter: blur(8px);
     -webkit-backdrop-filter: blur(8px);
 
+    // Points permettant de sélectionner une diapositive.
     .dot {
       display: block;
       width: 10px;
       height: 10px;
       border-radius: 50%;
       cursor: pointer;
-
       background: rgba(255, 255, 255, 0.55);
       border: 1px solid rgba(255, 255, 255, 0.8);
-
       transition:
         width 0.3s ease,
         background 0.3s ease,
@@ -194,6 +184,7 @@
         background: #fff;
       }
 
+      // Active state : le point s'élargit et reprend la couleur principale.
       &.active {
         width: 28px;
         border-radius: 20px;
@@ -205,9 +196,11 @@
   }
 }
 
+// ==========================================
 // ANIMATIONS
+// ==========================================
 
-// Zoom avant puis dézoom progressif en continu
+// Zoom progressif de l'image en arrière-plan.
 @keyframes imageZoom {
   0% {
     transform: scale(1.05);
@@ -218,7 +211,7 @@
   }
 }
 
-// Apparition du titre
+// Révélation verticale du titre.
 @keyframes titleReveal {
   from {
     opacity: 0;
@@ -231,7 +224,7 @@
   }
 }
 
-// Apparition du texte
+// Révélation verticale de la description.
 @keyframes textReveal {
   from {
     opacity: 0;
@@ -244,21 +237,25 @@
   }
 }
 
-// GRANDS ÉCRANS
+// ==========================================
+// RESPONSIVE
+// ==========================================
+
+// Grands écrans.
 @media (min-width: 1600px) {
   .bg-title {
-    height: clamp(560px, 72vh, 800px);
+    height: clamp(560px, 69.6vh, 800px);
   }
 }
 
-// TABLETTES ET PETITS ORDINATEURS
+// Tablettes et petits ordinateurs.
 @media (max-width: 1228px) {
   .bg-title {
     height: clamp(480px, 65vh, 620px);
   }
 }
 
-// TABLETTES
+// Adaptation des dimensions et de la typographie sur tablette.
 @media (max-width: 800px) {
   .bg-title {
     height: clamp(440px, 62vh, 540px);
@@ -280,7 +277,7 @@
   }
 }
 
-// MOBILES
+// Ajustements pour les mobiles.
 @media (max-width: 480px) {
   .bg-title {
     height: 430px;
@@ -292,8 +289,8 @@
       border-radius: 17px;
 
       h1 {
-        font-size: clamp(1.45rem, 5.8vw, 1.8rem);
         margin-bottom: 15px;
+        font-size: clamp(1.45rem, 5.8vw, 1.8rem);
       }
 
       p {
@@ -308,7 +305,7 @@
   }
 }
 
-// PETITS MOBILES
+// Derniers ajustements pour les écrans très étroits.
 @media (max-width: 360px) {
   .bg-title {
     height: 390px;
@@ -323,27 +320,6 @@
 
       p {
         font-size: 0.82rem;
-      }
-    }
-  }
-}
-
-// ACCESSIBILITÉ : RÉDUCTION DES ANIMATIONS
-@media (prefers-reduced-motion: reduce) {
-  .bg-title {
-    .slides-wrapper {
-      transition: none;
-    }
-
-    .bg-slide::after {
-      animation: none;
-      transform: scale(1.05);
-    }
-
-    .overlay {
-      h1,
-      p {
-        animation: none;
       }
     }
   }

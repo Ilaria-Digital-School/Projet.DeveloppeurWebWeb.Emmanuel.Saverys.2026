@@ -1,7 +1,14 @@
+// ==========================================
+// VARIABLES — IDENTITÉ VISUELLE
+// ==========================================
 
 $primary: #b11f4a;
 $primary-light: #d12d5d;
 $primary-hover: #c92453;
+
+// ==========================================
+// OVERLAY DU LOADER — FOND PRINCIPAL
+// ==========================================
 
 .loader-overlay {
   position: fixed;
@@ -19,6 +26,8 @@ $primary-hover: #c92453;
     radial-gradient(ellipse at center, rgba(255,255,255,.12) 0%, transparent 48%),
     linear-gradient(145deg, $primary-light 0%, $primary-hover 48%, $primary 100%);
 
+  // Anneaux décoratifs en arrière-plan
+  // Decorative orbit rings behind the loader
   &::before,
   &::after {
     content: "";
@@ -29,12 +38,14 @@ $primary-hover: #c92453;
     pointer-events: none;
   }
 
+  // Premier cercle : rotation continue
   &::before {
     width: 420px;
     height: 420px;
     animation: loader-orbit 12s linear infinite;
   }
 
+  // Second cercle : rotation inversée et plus lente
   &::after {
     width: 560px;
     height: 560px;
@@ -42,6 +53,10 @@ $primary-hover: #c92453;
     animation: loader-orbit 18s linear infinite reverse;
   }
 }
+
+// ==========================================
+// CONTENEUR CENTRAL — ANNEAUX ANIMÉS
+// ==========================================
 
 .loader-container {
   position: relative;
@@ -52,6 +67,7 @@ $primary-hover: #c92453;
   height: 180px;
   animation: loader-entrance .8s cubic-bezier(.2,.8,.2,1) both;
 
+  // Anneau lumineux principal
   &::before {
     content: "";
     position: absolute;
@@ -63,6 +79,7 @@ $primary-hover: #c92453;
     animation: loader-ring 2.2s cubic-bezier(.65,0,.35,1) infinite;
   }
 
+  // Anneau secondaire avec rotation opposée
   &::after {
     content: "";
     position: absolute;
@@ -72,6 +89,10 @@ $primary-hover: #c92453;
     animation: loader-ring 4s linear infinite reverse;
   }
 }
+
+// ==========================================
+// LOGO — ÉLÉMENT CENTRAL
+// ==========================================
 
 .loader-logo {
   position: relative;
@@ -84,6 +105,10 @@ $primary-hover: #c92453;
   animation: loader-float 2.5s ease-in-out infinite;
   will-change: transform;
 }
+
+// ==========================================
+// HALO LUMINEUX — EFFET DE PROFONDEUR
+// ==========================================
 
 .loader-glow {
   position: absolute;
@@ -100,6 +125,11 @@ $primary-hover: #c92453;
   pointer-events: none;
 }
 
+// ==========================================
+// ANIMATION — APPARITION DU LOADER
+// ==========================================
+
+// Entrée progressive avec agrandissement du conteneur
 @keyframes loader-entrance {
   from {
     opacity: 0;
@@ -111,6 +141,11 @@ $primary-hover: #c92453;
   }
 }
 
+// ==========================================
+// ANIMATION — ROTATION DES ANNEAUX
+// ==========================================
+
+// Rotation complète autour du logo
 @keyframes loader-ring {
   from {
     transform: rotate(0deg);
@@ -120,6 +155,11 @@ $primary-hover: #c92453;
   }
 }
 
+// ==========================================
+// ANIMATION — FLOTTEMENT DU LOGO
+// ==========================================
+
+// Léger agrandissement cyclique pour donner du mouvement
 @keyframes loader-float {
   0%, 100% {
     transform: scale(1);
@@ -129,6 +169,12 @@ $primary-hover: #c92453;
   }
 }
 
+// ==========================================
+// ANIMATION — PULSATION DU HALO
+// ==========================================
+
+// Variation simultanée de l'opacité et de l'échelle
+// Opacity and scale change together to create a breathing glow
 @keyframes loader-glow {
   0%, 100% {
     opacity: .45;
@@ -140,6 +186,11 @@ $primary-hover: #c92453;
   }
 }
 
+// ==========================================
+// ANIMATION — ORBITE DES CERCLES
+// ==========================================
+
+// Rotation continue sans modification de taille
 @keyframes loader-orbit {
   from {
     transform: rotate(0deg) scale(1);
@@ -148,6 +199,10 @@ $primary-hover: #c92453;
     transform: rotate(360deg) scale(1);
   }
 }
+
+// ==========================================
+// RESPONSIVE — PETITS ÉCRANS
+// ==========================================
 
 @media (max-width: 480px) {
   .loader-container {
@@ -168,6 +223,7 @@ $primary-hover: #c92453;
     height: 185px;
   }
 
+  // Réduction des cercles décoratifs sur mobile
   .loader-overlay::before {
     width: 300px;
     height: 300px;
@@ -179,6 +235,12 @@ $primary-hover: #c92453;
   }
 }
 
+// ==========================================
+// ACCESSIBILITÉ — RÉDUCTION DES ANIMATIONS
+// ==========================================
+
+// Respect des préférences système pour limiter les mouvements
+// Disables animations for users requesting reduced motion
 @media (prefers-reduced-motion: reduce) {
   .loader-overlay *,
   .loader-container,
