@@ -1,4 +1,3 @@
-
 import React, { useState } from "react";
 import emailjs from "@emailjs/browser";
 
@@ -73,6 +72,7 @@ ${formData.avis}`
 
   return (
     <section className="avis-section">
+      {/* Bloc Google : enrichi sur ordinateur, compact sur mobile. */}
       <a
         href="https://www.google.com/maps/place/ECSR+-+%C3%89cole+de+Conduite+et+de+S%C3%A9curit%C3%A9+Routi%C3%A8re+RAFA/@45.7404739,-0.663505,17.45z/data=!4m8!3m7!1s0x480103f11b5b3261:0xdaf1d38c5441129f!8m2!3d45.7412407!4d-0.6625389!9m1!1b1!16s%2Fg%2F11t9lm_fbf?entry=ttu&g_ep=EgoyMDI2MTEyMy4wIKXMDSoASAFQAw%3D%3D"
         target="_blank"
@@ -83,25 +83,55 @@ ${formData.avis}`
           <span className="google-review-btn__logo" aria-hidden="true">
             G
           </span>
+
           <span className="google-review-btn__heading">
             Votre avis compte !
             <small>Partagez votre expérience sur Google</small>
           </span>
+
           <span className="google-review-btn__arrow">↗</span>
+        </span>
+
+        <span className="google-review-btn__intro">
+
+          <strong>
+            Quelques mots de votre part peuvent faire toute la différence.
+          </strong>
+
+          Vos retours permettent aussi à ECSR Rafa de valoriser le travail de
+          son équipe et d'améliorer continuellement son accompagnement.
+        </span>
+
+        <span className="google-review-btn__benefits">
+          <span>
+            <strong>Un avis qui compte</strong>
+            Aidez les futurs élèves à choisir leur auto-école.
+          </span>
+
+          <span>
+            <strong>Votre expérience à partager</strong>
+            Faites connaître votre ressenti sur votre formation.
+          </span>
         </span>
 
         <span className="google-review-btn__bottom">
           <span className="google-review-btn__stars">★★★★★</span>
-          <span>Ajouter un avis Google</span>
+          <span>Déposer un avis sur Google</span>
+          <span aria-hidden="true">↗</span>
+        </span>
+
+        <span className="google-review-btn__note">
+          Merci de prendre quelques instants pour partager votre expérience.
         </span>
       </a>
 
-      <div className="avis-separator">
-        <span>OU</span>
+      {/* Séparateur adaptatif : vertical sur ordinateur, horizontal sur mobile. */}
+      <div className="avis-separator" aria-hidden="true">
+        <span />
       </div>
 
       <div className="form-container">
-        <h2>Laisser un avis</h2>
+        <h2>Avis sur le site !</h2>
 
         <form onSubmit={handleSubmit} className="avis-form">
           <div className="name-row">
@@ -130,6 +160,7 @@ ${formData.avis}`
 
           <div className="form-group">
             <label htmlFor="moniteur">Moniteur</label>
+
             <select
               id="moniteur"
               name="moniteur"
@@ -146,12 +177,14 @@ ${formData.avis}`
 
           <div className="form-group">
             <label htmlFor="rating">Note</label>
+
             <div className="stars" role="group" aria-label="Votre note">
               {[5, 4, 3, 2, 1].map((star) => (
                 <button
                   key={star}
                   type="button"
-                  className={`star ${formData.rating >= star ? "filled" : ""}`}
+                  className={`star ${formData.rating >= star ? "filled" : ""
+                    }`}
                   onClick={() => handleRating(star)}
                   aria-label={`${star} étoile${star > 1 ? "s" : ""}`}
                   aria-pressed={formData.rating === star}
@@ -164,6 +197,7 @@ ${formData.avis}`
 
           <div className="form-group">
             <label htmlFor="avis">Votre avis</label>
+
             <textarea
               id="avis"
               name="avis"
@@ -193,6 +227,7 @@ ${formData.avis}`
                       ...prev,
                       autorisation: choice,
                     }));
+
                     setFormMsg("");
                   }}
                 >
@@ -207,7 +242,11 @@ ${formData.avis}`
           </button>
 
           {formMsg && (
-            <p className={isError ? "form-message error" : "form-message success"}>
+            <p
+              className={
+                isError ? "form-message error" : "form-message success"
+              }
+            >
               {formMsg}
             </p>
           )}

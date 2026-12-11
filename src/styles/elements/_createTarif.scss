@@ -1,29 +1,20 @@
 
 @use "../variables" as *;
-@use "../mixins" as *;
 
-// ==========================================
 // SECTION TARIFS
-// ==========================================
-
 .tarif-section {
   position: relative;
-  isolation: isolate;
   display: flex;
   justify-content: center;
   width: 100%;
-  padding: clamp(3.5rem, 7vw, 6rem) clamp(1rem, 3vw, 2rem);
-  overflow: hidden;
+  padding: clamp(3rem, 7vw, 6rem) clamp(1rem, 3vw, 2rem);
+  isolation: isolate;
 
   &::before {
     content: "";
     position: absolute;
     z-index: -1;
-    top: 10%;
-    left: 50%;
-    width: min(850px, 90%);
-    height: 75%;
-    transform: translateX(-50%);
+    inset: 10% 5%;
     border-radius: 50%;
     background: rgba(209, 45, 93, 0.045);
     filter: blur(100px);
@@ -31,128 +22,126 @@
   }
 }
 
-// ==========================================
-// CONTENEUR
-// ==========================================
-
 .tarif-wrapper {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  align-items: stretch;
   width: 100%;
   max-width: 1250px;
   gap: clamp(1.5rem, 3vw, 2.5rem);
 }
 
-// ==========================================
-// COLONNES
-// ==========================================
-
+// CARTES DES CATÉGORIES
 .tarif-column {
-  position: relative;
-  isolation: isolate;
   display: flex;
   flex-direction: column;
   min-width: 0;
-  padding: clamp(1.6rem, 3vw, 2.5rem);
-  overflow: hidden;
+  padding: clamp(1.4rem, 3vw, 2.5rem);
   border: 1px solid rgba(209, 45, 93, 0.12);
   border-radius: 24px;
   background: #fff;
-  box-shadow: 0 15px 45px rgba(54, 24, 36, 0.055), 0 3px 10px rgba(54, 24, 36, 0.025);
-  transition: transform 0.4s ease, box-shadow 0.4s ease, border-color 0.4s ease;
-
-  &::after {
-    content: "";
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 5px;
-    background: linear-gradient(90deg, #b11f4a, #d12d5d, #f18aa8);
-  }
-
-  &::before {
-    content: "";
-    position: absolute;
-    z-index: -1;
-    top: -110px;
-    right: -110px;
-    width: 260px;
-    height: 260px;
-    border-radius: 50%;
-    background: rgba(209, 45, 93, 0.07);
-    filter: blur(55px);
-    transition: transform 0.5s ease;
-    pointer-events: none;
-  }
+  box-shadow: 0 15px 45px rgba(54, 24, 36, 0.055);
+  cursor: pointer;
+  transition: transform 0.25s ease, box-shadow 0.25s ease,
+    border-color 0.25s ease;
 
   &:hover {
-    transform: translateY(-6px);
-    border-color: rgba(209, 45, 93, 0.28);
-    box-shadow: 0 24px 55px rgba(54, 24, 36, 0.09), 0 8px 22px rgba(209, 45, 93, 0.055);
+    transform: translateY(-4px);
+    border-color: rgba(209, 45, 93, 0.3);
+    box-shadow: 0 22px 45px rgba(54, 24, 36, 0.09);
 
-    &::before {
-      transform: scale(1.25);
+    .tarif-column-hint {
+      color: #d12d5d;
     }
   }
+}
+
+// Le lien de découverte reste toujours sous le titre.
+.tarif-column-heading {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.55rem;
+  margin-bottom: 1.5rem;
+  padding-bottom: 1.2rem;
+  border-bottom: 1px solid #f2e5e9;
 
   h3 {
     display: flex;
     align-items: center;
     gap: 0.85rem;
-    margin: 0 0 1.8rem;
-    padding-bottom: 1.3rem;
-    border-bottom: 1px solid #f2e5e9;
+    margin: 0;
     color: #29232a;
-    font-size: clamp(1.35rem, 2vw, 1.7rem);
+    font-size: clamp(1.3rem, 2vw, 1.7rem);
     font-weight: 900;
-    line-height: 1.2;
-    letter-spacing: -0.045em;
 
     &::before {
       content: "";
-      flex: 0 0 9px;
-      width: 9px;
-      height: 30px;
-      border-radius: 10px;
+      width: 8px;
+      height: 28px;
+      border-radius: 8px;
       background: linear-gradient(180deg, #d12d5d, #b11f4a);
-      box-shadow: 0 4px 12px rgba(209, 45, 93, 0.2);
     }
   }
 }
 
-// ==========================================
-// LIGNES DE TARIFS
-// ==========================================
+.tarif-column-hint {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding-left: 1rem;
+  color: #a3979d;
+  font-size: 0.75rem;
+  font-weight: 700;
+  transition: color 0.2s ease;
 
+  span {
+    color: #d12d5d;
+  }
+}
+
+// LIGNES DES PRESTATIONS
 .tarif-row {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 1.2rem;
+  width: 100%;
+  gap: 1rem;
   padding: 1.1rem 0;
+  border: 0;
   border-bottom: 1px solid #f3e9ec;
-  transition: padding 0.3s ease, background 0.3s ease;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: padding 0.2s ease, background 0.2s ease;
 
   &:last-child {
-    border-bottom: none;
+    border-bottom: 0;
   }
 
-  &:hover {
-    padding-right: 0.45rem;
-    padding-left: 0.45rem;
+  &:hover,
+  &:focus-visible {
+    padding-inline: 0.4rem;
+    background: rgba(209, 45, 93, 0.035);
+    outline: none;
 
     .tarif-price {
+      background: #ffe8ef;
       color: #b11f4a;
-      transform: scale(1.04);
+    }
+
+    .tarif-row-hint {
+      opacity: 1;
+      transform: translateX(0);
     }
   }
-}
 
-// ==========================================
-// LIBELLÉS
-// ==========================================
+  &:focus-visible {
+    border-radius: 8px;
+    box-shadow: 0 0 0 2px rgba(209, 45, 93, 0.2);
+  }
+}
 
 .tarif-label {
   display: flex;
@@ -171,183 +160,339 @@
   small {
     color: #91858b;
     font-size: 0.78rem;
-    font-weight: 500;
     line-height: 1.45;
   }
 }
 
-// ==========================================
-// PRIX
-// ==========================================
+// L'indication de détail se place à gauche du prix.
+.tarif-row-action {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  gap: 0.55rem;
+}
+
+.tarif-row-hint {
+  color: #d12d5d;
+  font-size: 0.72rem;
+  font-weight: 750;
+  white-space: nowrap;
+  opacity: 0;
+  transform: translateX(4px);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
 
 .tarif-price {
   display: inline-flex;
-  flex-shrink: 0;
   align-items: center;
   justify-content: center;
-  min-width: 90px;
-  padding: 0.6rem 0.85rem;
+  min-width: 85px;
+  padding: 0.6rem 0.8rem;
   border: 1px solid rgba(209, 45, 93, 0.1);
   border-radius: 10px;
   background: #fff2f6;
   color: #d12d5d;
   font-size: 1rem;
   font-weight: 900;
-  letter-spacing: -0.025em;
   white-space: nowrap;
-  transition: color 0.3s ease, transform 0.3s ease, background 0.3s ease, box-shadow 0.3s ease;
+  transition: background 0.2s ease, color 0.2s ease;
 }
 
-// ==========================================
-// RESPONSIVE
-// ==========================================
+// ARRIÈRE-PLAN TRANSPARENT AUX COULEURS ECSR
+.tarif-focus-overlay {
+  position: fixed;
+  z-index: 99999;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 1rem;
 
-@media (max-width: 1024px) {
-  .tarif-section {
-    padding: 4rem 1.5rem;
+  background:
+    radial-gradient(
+      ellipse at 15% 20%,
+      rgba(209, 45, 93, 0.20),
+      transparent 55%
+    ),
+    radial-gradient(
+      ellipse at 85% 85%,
+      rgba(177, 31, 74, 0.16),
+      transparent 55%
+    ),
+    rgba(24, 16, 21, 0.38);
+
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+
+  animation: focus-fade 0.2s ease;
+}
+
+// FENÊTRE FOCUS
+.tarif-focus-modal {
+  position: relative;
+  width: min(100%, 560px);
+  max-height: 90vh;
+  overflow-y: auto;
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  border-radius: 24px;
+  background: #fff;
+  box-shadow: 0 30px 90px rgba(0, 0, 0, 0.3);
+  animation: focus-enter 0.25s ease;
+}
+
+.tarif-focus-close {
+  position: absolute;
+  z-index: 2;
+  top: 1rem;
+  right: 1rem;
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border: 1px solid #f0e5e9;
+  border-radius: 50%;
+  background: #fff;
+  color: #51434a;
+  font-size: 1.6rem;
+  cursor: pointer;
+  transition: 0.2s ease;
+
+  &:hover {
+    transform: rotate(90deg);
+    background: #fff0f4;
+    color: #d12d5d;
+  }
+}
+
+.tarif-focus-content {
+  padding: clamp(1.6rem, 5vw, 3rem);
+}
+
+.tarif-focus-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-right: 2.5rem;
+}
+
+.tarif-focus-category {
+  padding: 0.45rem 0.8rem;
+  border: 1px solid rgba(209, 45, 93, 0.13);
+  border-radius: 30px;
+  background: #fff3f6;
+  color: #b11f4a;
+  font-size: 0.75rem;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.tarif-focus-counter {
+  color: #a59aa0;
+  font-size: 0.8rem;
+  font-weight: 800;
+}
+
+.tarif-focus-icon {
+  display: grid;
+  place-items: center;
+  width: 54px;
+  height: 54px;
+  margin: 2rem 0 1.2rem;
+  border: 1px solid rgba(209, 45, 93, 0.15);
+  border-radius: 16px;
+  background: #fff0f4;
+  color: #d12d5d;
+  font-size: 1.7rem;
+}
+
+.tarif-focus-content h2 {
+  margin: 0;
+  color: #29232a;
+  font-size: clamp(1.6rem, 4vw, 2.2rem);
+  font-weight: 900;
+  line-height: 1.2;
+}
+
+.tarif-focus-price {
+  margin-top: 1rem;
+  color: #d12d5d;
+  font-size: 2.5rem;
+  font-weight: 950;
+}
+
+.tarif-focus-note {
+  display: inline-block;
+  margin-top: 0.5rem;
+  padding: 0.45rem 0.75rem;
+  border-radius: 8px;
+  background: #f8f5f6;
+  color: #756a70;
+  font-size: 0.82rem;
+}
+
+.tarif-focus-divider {
+  height: 1px;
+  margin: 1.8rem 0;
+  background: linear-gradient(90deg, #d12d5d66, #d12d5d08);
+}
+
+.tarif-focus-description {
+  strong {
+    color: #b11f4a;
+    font-size: 0.76rem;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
   }
 
-  .tarif-wrapper {
-    gap: 1.5rem;
+  p {
+    margin: 0.8rem 0 0;
+    color: #655b61;
+    font-size: 0.96rem;
+    line-height: 1.75;
   }
+}
 
-  .tarif-column {
-    padding: 1.7rem;
+.tarif-focus-link {
+  display: inline-flex;
+  margin-top: 1.4rem;
+  color: #d12d5d;
+  font-weight: 800;
+  text-decoration: none;
+  transition: color 0.2s ease;
 
-    h3 {
-      margin-bottom: 1.3rem;
-      font-size: 1.4rem;
+  &:hover {
+    color: #b11f4a;
+    text-decoration: underline;
+  }
+}
+
+// NAVIGATION ENTRE LES PRESTATIONS
+.tarif-focus-navigation {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 2rem;
+  padding-top: 1.2rem;
+  border-top: 1px solid #f1e8eb;
+
+  button {
+    padding: 0.7rem 1rem;
+    border: 1px solid #eee3e7;
+    border-radius: 10px;
+    background: #fff;
+    color: #5b5056;
+    font-weight: 800;
+    cursor: pointer;
+    transition: 0.2s ease;
+
+    &:hover {
+      border-color: #d12d5d;
+      background: #fff3f6;
+      color: #b11f4a;
+    }
+
+    &:last-child {
+      border-color: #d12d5d;
+      background: #d12d5d;
+      color: #fff;
+
+      &:hover {
+        background: #b11f4a;
+      }
     }
   }
+}
 
-  .tarif-row {
-    gap: 0.8rem;
-    padding: 0.95rem 0;
+// ANIMATIONS
+@keyframes focus-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes focus-enter {
+  from {
+    opacity: 0;
+    transform: translateY(15px) scale(0.98);
   }
-
-  .tarif-label {
-    span { font-size: 0.9rem; }
-    small { font-size: 0.74rem; }
-  }
-
-  .tarif-price {
-    min-width: 78px;
-    padding: 0.55rem 0.7rem;
-    font-size: 0.92rem;
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
   }
 }
 
+// TABLETTES
 @media (max-width: 768px) {
-  .tarif-section {
-    padding: 3.5rem 1.2rem;
-  }
-
   .tarif-wrapper {
     grid-template-columns: 1fr;
     max-width: 560px;
   }
 
-  .tarif-column {
-    padding: 1.8rem;
-    border-radius: 20px;
-
-    h3 {
-      margin-bottom: 1.4rem;
-      font-size: 1.5rem;
-    }
-  }
-
-  .tarif-row {
-    padding: 1rem 0;
-  }
-
-  .tarif-label {
-    span { font-size: 0.95rem; }
-    small { font-size: 0.78rem; }
-  }
-
-  .tarif-price {
-    min-width: 90px;
-    font-size: 1rem;
+  .tarif-row-hint {
+    opacity: 1;
+    transform: none;
   }
 }
 
+// MOBILES
 @media (max-width: 480px) {
   .tarif-section {
     padding: 2.8rem 1rem;
   }
 
-  .tarif-wrapper {
-    gap: 1.2rem;
-  }
-
   .tarif-column {
-    padding: 1.4rem;
+    padding: 1.3rem;
     border-radius: 18px;
-
-    h3 {
-      gap: 0.7rem;
-      margin-bottom: 1.1rem;
-      padding-bottom: 1rem;
-      font-size: 1.3rem;
-
-      &::before {
-        flex-basis: 7px;
-        width: 7px;
-        height: 25px;
-      }
-    }
   }
 
   .tarif-row {
-    gap: 0.6rem;
+    gap: 0.5rem;
     padding: 0.9rem 0;
   }
 
-  .tarif-label {
-    gap: 0.25rem;
-
-    span { font-size: 0.86rem; }
-    small { font-size: 0.71rem; }
-  }
+  .tarif-label span { font-size: 0.86rem; }
+  .tarif-label small { font-size: 0.71rem; }
 
   .tarif-price {
-    min-width: 75px;
-    padding: 0.5rem 0.6rem;
-    border-radius: 8px;
+    min-width: 70px;
+    padding: 0.5rem;
     font-size: 0.88rem;
   }
+
+  .tarif-row-hint {
+    font-size: 0.68rem;
+  }
+
+  .tarif-focus-overlay {
+    padding: 0.7rem;
+  }
+
+  .tarif-focus-modal {
+    max-height: 94vh;
+    border-radius: 20px;
+  }
+
+  .tarif-focus-content {
+    padding: 1.5rem 1.2rem;
+  }
+
+  .tarif-focus-navigation button {
+    padding: 0.65rem;
+    font-size: 0.78rem;
+  }
 }
 
-@media (max-width: 350px) {
-  .tarif-column {
-    padding: 1.15rem;
-
-    h3 { font-size: 1.18rem; }
-  }
-
-  .tarif-row { gap: 0.4rem; }
-
-  .tarif-label {
-    span { font-size: 0.8rem; }
-    small { font-size: 0.67rem; }
-  }
-
-  .tarif-price {
-    min-width: 68px;
-    padding: 0.45rem;
-    font-size: 0.82rem;
-  }
-}
-
-// ==========================================
-// ACCESSIBILITÉ
-// ==========================================
-
+// Respecte les préférences d'accessibilité.
 @media (prefers-reduced-motion: reduce) {
   .tarif-column,
   .tarif-row,
-  .tarif-price {
+  .tarif-price,
+  .tarif-row-hint,
+  .tarif-focus-overlay,
+  .tarif-focus-modal,
+  .tarif-focus-close,
+  .tarif-focus-link,
+  .tarif-focus-navigation button {
+    animation: none !important;
     transition: none !important;
   }
 }

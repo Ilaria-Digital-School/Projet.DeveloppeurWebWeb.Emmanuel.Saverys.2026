@@ -32,8 +32,8 @@ const CertifComp = () => {
             </div>
 
             <div className="google__bottom">
-              <span className="desktop-text">( +200 retours clients sur Google Avis )</span>
-              <span className="mobile-text">(+200 retours ...)</span>
+              <span className="desktop-text">( +230 retours clients sur Google Avis )</span>
+              <span className="mobile-text">(+230 retours ...)</span>
             </div>
           </div>
         </a>

@@ -25,9 +25,7 @@
 .Satisfaction-div {
   width: 100%;
   max-width: 1250px;
-  padding-bottom: 200px;
-  margin: 0 auto;
-  padding-top: 0;
+  margin: 200px auto 120px;
   animation: satisfaction-appear .8s ease both;
 
   > h2 {
@@ -242,6 +240,7 @@
 
 @include respond-to(tablet) {
   .Satisfaction-div {
+     margin-top: 0;
     > h2 {
       margin-bottom: $spacing-lg;
     }
@@ -271,6 +270,7 @@
       margin-bottom: $spacing-lg;
       font-size: 22px;
       text-align: center;
+     
     }
   }
 
@@ -346,20 +346,3 @@
   }
 }
 
-// ==========================================
-// ACCESSIBILITÉ
-// ==========================================
-
-@media (prefers-reduced-motion: reduce) {
-  .Satisfaction-div,
-  .top-infos__block,
-  .top-infos__banner {
-    animation: none;
-  }
-
-  .top-infos__block,
-  .top-infos__banner img,
-  .top-infos__link a {
-    transition: none;
-  }
-}

@@ -8,26 +8,26 @@
 
 .multiChoice-page {
   position: relative;
-  isolation: isolate; // Isole les éléments décoratifs du reste de la page
+  isolation: isolate;
   min-height: 100vh;
   padding: 175px 20px 170px;
   overflow: hidden;
   font-family: Arial, sans-serif;
 
   background:
-    radial-gradient(rgba(209, 45, 93, 0.09) 1px, transparent 1px), // Motif de petits points
-    radial-gradient(ellipse at 5% 5%, rgba(209, 45, 93, 0.15), transparent 32%), // Halo rose supérieur gauche
-    radial-gradient(ellipse at 95% 40%, rgba(129, 88, 201, 0.12), transparent 30%), // Halo violet supérieur droit
-    radial-gradient(ellipse at 50% 100%, rgba(255, 128, 108, 0.13), transparent 38%), // Halo corail inférieur
-    linear-gradient(145deg, #fff3f6, #fff9f3 48%, #f8f2ff); // Fond dégradé principal
+    radial-gradient(rgba(209, 45, 93, 0.09) 1px, transparent 1px),
+    radial-gradient(ellipse at 5% 5%, rgba(209, 45, 93, 0.15), transparent 32%),
+    radial-gradient(ellipse at 95% 40%, rgba(129, 88, 201, 0.12), transparent 30%),
+    radial-gradient(ellipse at 50% 100%, rgba(255, 128, 108, 0.13), transparent 38%),
+    linear-gradient(145deg, #fff3f6, #fff9f3 48%, #f8f2ff);
 
-  background-size: 30px 30px, auto, auto, auto, auto; // Espacement des petits points
+  background-size: 30px 30px, auto, auto, auto, auto;
 
   &::before,
   &::after {
     position: absolute;
     z-index: -1;
-    border-radius: 50%; // Transforme les formes en cercles
+    border-radius: 50%;
     content: "";
     pointer-events: none;
   }
@@ -38,7 +38,7 @@
     width: 450px;
     height: 450px;
     background: rgba(209, 45, 93, 0.12);
-    filter: blur(100px); // Diffuse le cercle pour créer un halo lumineux
+    filter: blur(100px);
   }
 
   &::after {
@@ -71,12 +71,12 @@
     width: 420px;
     height: 420px;
     border: 1px solid rgba(209, 45, 93, 0.1);
-    border-radius: 50%; // Grand cercle décoratif derrière le titre
+    border-radius: 50%;
     content: "";
-    transform: translate(-50%, -50%); // Centre le cercle sur son parent
+    transform: translate(-50%, -50%);
     box-shadow:
-      0 0 0 35px rgba(209, 45, 93, 0.025), // Deuxième cercle extérieur rose
-      0 0 0 75px rgba(129, 88, 201, 0.025); // Troisième cercle extérieur violet
+      0 0 0 35px rgba(209, 45, 93, 0.025),
+      0 0 0 75px rgba(129, 88, 201, 0.025);
     pointer-events: none;
   }
 
@@ -85,14 +85,14 @@
     margin: 0 auto 22px;
     color: #30242b;
     font-family: Georgia, "Times New Roman", serif;
-    font-size: clamp(2rem, 5vw, 3.2rem); // Adapte la taille du titre à l'écran
+    font-size: clamp(2rem, 5vw, 3.2rem);
     font-weight: 700;
     line-height: 1.2;
     letter-spacing: -0.7px;
     background: linear-gradient(120deg, #d12d5d 10%, #b11f4a 55%, #8158c9);
     background-clip: text;
     -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent; // Affiche le dégradé à l'intérieur des lettres
+    -webkit-text-fill-color: transparent;
   }
 
   p {
@@ -139,47 +139,50 @@
     border-radius: 50%;
   }
 
-  // Route sinueuse rose
+  // Première portion de route décorative
   &::before {
     top: 180px;
     left: -95px;
     width: 190px;
     height: 530px;
-    border: 18px solid rgba(209, 45, 93, 0.055); // Épaisseur et couleur de la route
-    border-right-color: transparent; // Efface un côté pour créer une courbe ouverte
-    transform: rotate(15deg); // Incline la route
+    border: 18px solid rgba(209, 45, 93, 0.055);
+    border-right-color: transparent;
+    transform: rotate(15deg);
   }
 
-  // Deuxième portion de route violette
+  // Deuxième portion de route décorative
   &::after {
     top: 380px;
     right: -100px;
     width: 180px;
     height: 380px;
-    border: 15px dashed rgba(129, 88, 201, 0.09); // Bordure en pointillés
+    border: 15px dashed rgba(129, 88, 201, 0.09);
     border-left-color: transparent;
     transform: rotate(-20deg);
   }
 }
 
 // ==========================================
-// CARTES
+// BASE DES CARTES
 // ==========================================
 
 .multiChoice-card {
   position: relative;
-  isolation: isolate; // Permet de gérer les couches des halos internes
+  isolation: isolate;
   overflow: hidden;
   padding: 35px;
   border: 1px solid rgba(209, 45, 93, 0.12);
   border-radius: 24px;
-  background: rgba(255, 255, 255, 0.94); // Fond blanc légèrement transparent
+  background: rgba(255, 255, 255, 0.94);
   box-shadow:
     0 10px 35px rgba(80, 20, 40, 0.055),
     0 2px 8px rgba(209, 45, 93, 0.035);
   text-align: center;
-  backdrop-filter: blur(10px); // Floute le décor visible derrière la carte
-  transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
+  backdrop-filter: blur(10px);
+  transition:
+    transform 0.35s ease,
+    box-shadow 0.35s ease,
+    border-color 0.35s ease;
 
   &::before {
     position: absolute;
@@ -190,14 +193,15 @@
     height: 240px;
     border-radius: 50%;
     background: rgba(209, 45, 93, 0.075);
-    filter: blur(45px); // Transforme le cercle en halo diffus
+    filter: blur(45px);
     content: "";
     pointer-events: none;
     transition: transform 0.4s ease;
   }
 
-  h2, h3 {
-    margin: 0 0 20px;
+  h2,
+  h3 {
+    margin: 0 0 25px;
     color: #b11f4a;
     font-family: Arial, sans-serif;
     font-size: 1.4rem;
@@ -213,13 +217,81 @@
   }
 
   &:hover {
-    transform: translateY(-6px); // Soulève légèrement la carte au survol
+    transform: translateY(-6px);
     border-color: rgba(209, 45, 93, 0.28);
-    box-shadow: 0 20px 48px rgba(80, 20, 40, 0.11), 0 5px 15px rgba(209, 45, 93, 0.06);
+    box-shadow:
+      0 20px 48px rgba(80, 20, 40, 0.11),
+      0 5px 15px rgba(209, 45, 93, 0.06);
 
     &::before {
-      transform: scale(1.25); // Agrandit le halo au survol
+      transform: scale(1.25);
     }
+  }
+}
+
+// ==========================================
+// STRUCTURE COMMUNE DES CARTES
+// ==========================================
+
+// Le titre reste au-dessus de l'image et du texte.
+.multiChoice-card__body {
+  display: grid;
+
+  // L'image occupe environ la moitié de la carte.
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+
+  align-items: center;
+  gap: 35px;
+  text-align: left;
+}
+
+// Zone qui contient l'image
+.multiChoice-card__visual {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  width: 100%;
+  padding: 8px;
+  border-radius: 17px;
+  background: rgba(209, 45, 93, 0.035);
+}
+
+// Image principale : on privilégie la visibilité de toute l'interface.
+// object-fit: contain évite de couper les questions sur les côtés.
+.multiChoice-image {
+  display: block;
+  width: 100%;
+  height: 280px;
+  object-fit: contain;
+  object-position: center;
+  border-radius: 12px;
+  transition:
+    transform 0.4s ease,
+    filter 0.4s ease;
+}
+
+.multiChoice-card:hover .multiChoice-image {
+  transform: scale(1.025);
+  filter: saturate(1.06);
+}
+
+// Zone contenant le texte et le bouton
+.multiChoice-card__info {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  min-width: 0;
+  width: 100%;
+
+  p {
+    width: 100%;
+    margin: 0 0 15px;
+  }
+
+  .multiChoice-btn {
+    margin-top: 24px;
   }
 }
 
@@ -228,14 +300,17 @@
 // ==========================================
 
 .multiChoice-card--primary {
-  position: relative;
   margin-bottom: 40px;
-  padding: 48px 40px;
+  padding: 42px;
   border: 1px solid rgba(209, 45, 93, 0.2);
+
   background:
-    radial-gradient(circle at 100% 0%, rgba(255, 128, 108, 0.13), transparent 38%), // Halo corail dans le coin
+    radial-gradient(circle at 100% 0%, rgba(255, 128, 108, 0.13), transparent 38%),
     linear-gradient(135deg, #fff, #fff1f5 55%, #fff6ee);
-  box-shadow: 0 15px 40px rgba(177, 31, 74, 0.09), 0 0 45px rgba(209, 45, 93, 0.035);
+
+  box-shadow:
+    0 15px 40px rgba(177, 31, 74, 0.09),
+    0 0 45px rgba(209, 45, 93, 0.035);
 
   &::before {
     top: -120px;
@@ -251,22 +326,51 @@
     left: 0;
     width: 100%;
     height: 6px;
-    background: linear-gradient(90deg, #d12d5d, #ff806c, #ffad63, #8158c9); // Bande multicolore supérieure
+    background: linear-gradient(
+      90deg,
+      #d12d5d,
+      #ff806c,
+      #ffad63,
+      #8158c9
+    );
     content: "";
   }
 
   h2 {
-    margin-bottom: 18px;
+    position: relative;
+    margin-bottom: 30px;
     color: #b11f4a;
-    font-size: 1.8rem;
+    font-size: 1.9rem;
+    text-align: center;
   }
 
-  p {
-    max-width: 780px;
-    margin: 0 auto 25px;
-    color: #68535e;
+  .multiChoice-card__body {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    gap: 40px;
+  }
+
+  .multiChoice-card__visual {
+    min-height: 300px;
+  }
+
+  .multiChoice-image {
+    height: 320px;
+  }
+
+  .multiChoice-card__info {
+    p {
+      color: #68535e;
+      font-size: 1rem;
+      line-height: 1.85;
+    }
+  }
+
+  .multiChoice-card__stats {
+    display: block;
+    margin-top: 5px;
+    color: #b11f4a;
     font-size: 1rem;
-    line-height: 1.9;
+    line-height: 1.6;
   }
 }
 
@@ -276,70 +380,123 @@
 
 .multiChoice-bottom {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr)); // Deux colonnes de largeur égale
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 28px;
   align-items: stretch;
 }
 
 .multiChoice-card--quiz {
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  min-height: 360px;
-  padding: 34px 30px;
+  display: block;
+  min-width: 0;
+  min-height: 0;
+  padding: 30px 25px;
   border-top: 5px solid #d12d5d;
 
-  // Identité visuelle du premier quiz
+  // Identité visuelle du quiz académique
   &:nth-child(1) {
     border-top-color: #d12d5d;
 
-    &::before { background: rgba(255, 128, 108, 0.13); }
-    h3 { color: #b11f4a; }
-    .card-content p::before { background: #d12d5d; }
+    &::before {
+      background: rgba(255, 128, 108, 0.13);
+    }
+
+    h3 {
+      color: #b11f4a;
+    }
+
+    .card-content p::before {
+      background: #d12d5d;
+    }
+
+    .multiChoice-card__visual {
+      background: rgba(209, 45, 93, 0.045);
+    }
   }
 
-  // Identité visuelle du deuxième quiz
+  // Identité visuelle du quiz synthèse
   &:nth-child(2) {
     border-top-color: #8158c9;
 
-    &::before { background: rgba(129, 88, 201, 0.14); }
-    h3 { color: #7046b6; }
-    .card-content p::before { background: #8158c9; }
+    &::before {
+      background: rgba(129, 88, 201, 0.14);
+    }
+
+    h3 {
+      color: #7046b6;
+    }
+
+    .card-content p::before {
+      background: #8158c9;
+      box-shadow: 0 0 0 4px rgba(129, 88, 201, 0.09);
+    }
+
+    .multiChoice-card__visual {
+      background: rgba(129, 88, 201, 0.045);
+    }
   }
 
   h3 {
-    min-height: 58px;
-    margin-bottom: 24px;
-    font-size: 1.3rem;
+    min-height: 0;
+    margin: 0 0 25px;
+    font-size: 1.35rem;
+    text-align: center;
+  }
+
+  // Image et texte côte à côte dans chaque carte quiz
+  .multiChoice-card__body {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 20px;
+    align-items: center;
+  }
+
+  .multiChoice-card__visual {
+    min-height: 210px;
+    padding: 6px;
+  }
+
+  .multiChoice-image {
+    height: 230px;
+  }
+
+  .multiChoice-card__info {
+    .multiChoice-btn {
+      width: 100%;
+      padding: 13px 15px;
+      font-size: 0.88rem;
+    }
   }
 
   .card-content {
-    flex: 1; // Occupe l'espace disponible pour aligner les boutons
-    margin-bottom: 25px;
+    width: 100%;
+    margin: 0;
 
     p {
       position: relative;
       margin: 0;
-      padding: 12px 0 12px 24px;
+      padding: 12px 0 12px 20px;
       border-bottom: 1px solid rgba(209, 45, 93, 0.09);
       color: #625761;
-      font-size: 0.93rem;
+      font-size: 0.88rem;
+      line-height: 1.55;
       text-align: left;
 
+      // Petit point coloré devant chaque caractéristique
       &::before {
         position: absolute;
         top: 50%;
         left: 0;
         width: 8px;
         height: 8px;
-        transform: translateY(-50%); // Centre verticalement le point
+        transform: translateY(-50%);
         border-radius: 50%;
         background: #d12d5d;
-        box-shadow: 0 0 0 4px rgba(209, 45, 93, 0.09); // Petit halo autour du point
+        box-shadow: 0 0 0 4px rgba(209, 45, 93, 0.09);
         content: "";
       }
 
-      &:last-child { border-bottom: none; }
+      &:last-child {
+        border-bottom: none;
+      }
     }
   }
 }
@@ -356,7 +513,7 @@
   gap: 10px;
   padding: 14px 27px;
   border: 1px solid transparent;
-  border-radius: 999px; // Forme entièrement arrondie
+  border-radius: 999px;
   background: linear-gradient(120deg, #d12d5d, #b11f4a);
   color: #fff;
   font-size: 0.94rem;
@@ -365,7 +522,11 @@
   text-align: center;
   text-decoration: none;
   box-shadow: 0 7px 20px rgba(209, 45, 93, 0.22);
-  transition: transform 0.3s ease, box-shadow 0.3s ease, background 0.3s ease, color 0.3s ease;
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease,
+    background 0.3s ease,
+    color 0.3s ease;
 
   &:hover {
     transform: translateY(-3px);
@@ -376,10 +537,10 @@
 
   &:focus-visible {
     outline: 3px solid rgba(209, 45, 93, 0.3);
-    outline-offset: 4px; // Éloigne le contour de focus du bouton
+    outline-offset: 4px;
   }
 
-  // Bouton secondaire
+  // Variante secondaire utilisée sur les cartes
   &.secondary {
     border-color: rgba(209, 45, 93, 0.35);
     background: #fff;
@@ -397,12 +558,19 @@
 }
 
 // ==========================================
-// ANIMATION
+// ANIMATION D'APPARITION
 // ==========================================
 
 @keyframes multiChoice-appear {
-  from { opacity: 0; transform: translateY(22px); }
-  to { opacity: 1; transform: translateY(0); }
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 // ==========================================
@@ -410,18 +578,58 @@
 // ==========================================
 
 @media (max-width: 900px) {
-  .multiChoice-page { padding: 60px 20px 80px; }
-  .multiChoice-hero { margin-bottom: 55px; }
-
-  .multiChoice-container {
-    &::before { left: -130px; opacity: 0.6; }
-    &::after { right: -130px; opacity: 0.6; }
+  .multiChoice-page {
+    padding: 100px 20px 80px;
   }
 
-  .multiChoice-bottom { gap: 22px; }
-  .multiChoice-card { padding: 28px 24px; }
-  .multiChoice-card--primary { padding: 38px 28px; }
-  .multiChoice-card--quiz { min-height: 350px; }
+  .multiChoice-hero {
+    margin-bottom: 55px;
+  }
+
+  .multiChoice-container {
+    &::before {
+      left: -130px;
+      opacity: 0.6;
+    }
+
+    &::after {
+      right: -130px;
+      opacity: 0.6;
+    }
+  }
+
+  .multiChoice-card--primary {
+    padding: 35px 28px;
+
+    .multiChoice-card__body {
+      gap: 25px;
+    }
+
+    .multiChoice-image {
+      height: 260px;
+    }
+  }
+
+  .multiChoice-bottom {
+    gap: 22px;
+  }
+
+  .multiChoice-card--quiz {
+    padding: 27px 20px;
+
+    .multiChoice-card__body {
+      grid-template-columns: 1fr;
+      gap: 18px;
+    }
+
+    .multiChoice-card__visual {
+      min-height: 0;
+    }
+
+    .multiChoice-image {
+      height: 230px;
+    }
+  }
 }
 
 // ==========================================
@@ -429,30 +637,52 @@
 // ==========================================
 
 @media (max-width: 600px) {
-  .multiChoice-page { padding: 45px 14px 65px; }
+  .multiChoice-page {
+    padding: 45px 14px 65px;
+  }
 
   .multiChoice-hero {
     margin-bottom: 45px;
     padding: 25px 8px;
 
-    &::before { width: 260px; height: 260px; }
-    h1 { font-size: 2rem; line-height: 1.25; }
+    &::before {
+      width: 260px;
+      height: 260px;
+    }
+
+    h1 {
+      font-size: 2rem;
+      line-height: 1.25;
+    }
 
     p {
       font-size: 0.92rem;
       line-height: 1.75;
-      br { display: none; }
+
+      br {
+        display: none;
+      }
     }
   }
 
   .multiChoice-container {
-    &::before, &::after { opacity: 0.35; }
-    &::before { left: -170px; }
-    &::after { right: -170px; }
+    &::before,
+    &::after {
+      opacity: 0.35;
+    }
+
+    &::before {
+      left: -170px;
+    }
+
+    &::after {
+      right: -170px;
+    }
   }
 
+  // Les deux quiz passent l'un sous l'autre
   .multiChoice-bottom {
-    grid-template-columns: 1fr; // Passe les deux cartes l'une sous l'autre
+    grid-template-columns: 1fr;
     gap: 20px;
   }
 
@@ -460,22 +690,86 @@
     padding: 27px 20px;
     border-radius: 19px;
 
-    h2 { font-size: 1.5rem; }
-    h3 { min-height: auto; font-size: 1.15rem; }
-    p { font-size: 0.9rem; }
-  }
+    h2 {
+      font-size: 1.5rem;
+    }
 
-  .multiChoice-card--primary {
-    margin-bottom: 25px;
-    padding: 35px 20px;
+    h3 {
+      font-size: 1.2rem;
+    }
 
     p {
-      line-height: 1.75;
-      br { display: none; }
+      font-size: 0.9rem;
     }
   }
 
-  .multiChoice-card--quiz { min-height: auto; }
+  // Laboratoire : titre, grande image, puis description
+  .multiChoice-card--primary {
+    margin-bottom: 25px;
+    padding: 30px 20px;
+
+    h2 {
+      margin-bottom: 22px;
+    }
+
+    .multiChoice-card__body {
+      grid-template-columns: 1fr;
+      gap: 22px;
+    }
+
+    .multiChoice-card__visual {
+      min-height: 0;
+    }
+
+    .multiChoice-image {
+      height: auto;
+      max-height: 260px;
+    }
+
+    .multiChoice-card__info {
+      align-items: stretch;
+
+      p {
+        line-height: 1.75;
+      }
+
+      .multiChoice-card__stats {
+        text-align: center;
+      }
+    }
+  }
+
+  // Quiz : image au-dessus du texte sur petit écran
+  .multiChoice-card--quiz {
+    min-height: 0;
+    padding: 27px 20px;
+
+    h3 {
+      margin-bottom: 20px;
+    }
+
+    .multiChoice-card__body {
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+
+    .multiChoice-card__visual {
+      min-height: 0;
+    }
+
+    .multiChoice-image {
+      height: auto;
+      max-height: 260px;
+    }
+
+    .multiChoice-card__info {
+      align-items: stretch;
+    }
+
+    .card-content p {
+      font-size: 0.9rem;
+    }
+  }
 
   .multiChoice-btn {
     width: 100%;
@@ -485,15 +779,16 @@
 }
 
 // ==========================================
-// ACCESSIBILITÉ
+// ACCESSIBILITÉ : ANIMATIONS RÉDUITES
 // ==========================================
 
 @media (prefers-reduced-motion: reduce) {
-  .multiChoice-hero { animation: none; }
-
-  .multiChoice-card,
-  .multiChoice-btn { transition: none; }
-
-  .multiChoice-card:hover,
-  .multiChoice-btn:hover { transform: none; }
+  .multiChoice-page *,
+  .multiChoice-page *::before,
+  .multiChoice-page *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
 }

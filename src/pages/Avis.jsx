@@ -88,16 +88,16 @@ const Avis = () => {
             />
             <AvisCard
               rating={5}
-              comment="Je recommande grandement cette auto-école. Le moniteur est très patient, à l'écoute, il s'adapte en fonction de nos besoins et horaires. Il sait comment nous encourager et nous donner confiance. Chaque heure d'apprentissage à la conduite était un vrai plaisir !"
-              name="Raphael"
-              moniteur="Rabah"
-              photo={FxLogo}
+              comment="J'ai obtenu mon permis de conduire avec la monitrice Ilhem, franchement une crème, en plus d'être professionnelle, sérieuse et rassurante elle est toujours rayonnante et patiente, je suis vraiment heureuse d'avoir passé mon permis avec elle, elle sais toujours être compréhensive et se donner énormément pour ses élèves et ça c'est juste incroyable, ce que je vous garantis c'est que vous pouvez lui faire confiance pour votre permis !"
+              name="Louane"
+              moniteur="Ilhem"
+              photo={Utilisateur}
             />
           
           </div>
         </div>
  <CreateAvisGoogleMap avis={avisMock} />
- 
+   <CreateFormAvis />
         <div className="Satisfaction-div">
           <h2>• Satisfaction Élève</h2>
 
@@ -136,7 +136,7 @@ const Avis = () => {
             }
           />
         </div>
-        <CreateFormAvis />
+      
       </section>
 
      

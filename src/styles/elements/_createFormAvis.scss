@@ -1,4 +1,3 @@
-
 @use "../variables" as *;
 
 $form-primary: #d12d5d;
@@ -7,62 +6,76 @@ $form-light: #ed7193;
 $form-background: #fff4f7;
 $form-text: #414047;
 $form-border: rgba(209, 45, 93, 0.16);
+$form-width: 560px;
 
-// Section
+// SECTION AVIS
 .avis-section {
-  width: 100%;
   display: flex;
   flex-direction: column;
   align-items: center;
+  width: 100%;
   padding: 0 12px;
   box-sizing: border-box;
 }
 
-// Bouton Google
+// BLOC GOOGLE
 .google-review-btn {
   position: relative;
   display: flex;
   flex-direction: column;
-  gap: 14px;
-  width: min(470px, 100%);
+  gap: 16px;
+  width: min($form-width, 100%);
   box-sizing: border-box;
   margin: 25px auto 0;
-  padding: 20px 23px;
+  padding: 22px;
   overflow: hidden;
-  border: 1px solid rgba(66, 133, 244, 0.2);
+  border: 1px solid rgba(66, 133, 244, 0.16);
   border-radius: 18px;
   color: #414141;
-  background: linear-gradient(135deg, #fff, #f4f8ff);
-  box-shadow: 0 7px 24px rgba(66, 133, 244, 0.1);
+  background: linear-gradient(145deg, #fff, #f7f9fd);
+  box-shadow: 0 5px 20px rgba(66, 133, 244, 0.07);
   text-decoration: none;
-  transition: transform 250ms ease, box-shadow 250ms ease, border-color 250ms ease;
   animation: google-float 3.5s ease-in-out infinite;
+  transition: transform 250ms ease, box-shadow 250ms ease, border-color 250ms ease;
 
   &::before {
-    content: "";
     position: absolute;
     top: -100%;
     left: -60%;
     width: 40%;
     height: 300%;
-    background: linear-gradient(90deg, transparent, rgba(66, 133, 244, 0.12), transparent);
+    content: "";
     transform: rotate(25deg);
-    transition: left 650ms ease;
+    background: linear-gradient(90deg, transparent, rgba(66, 133, 244, 0.1), transparent);
     pointer-events: none;
+    transition: left 650ms ease;
   }
 
   &:hover {
-    transform: translateY(-5px);
-    border-color: rgba(66, 133, 244, 0.45);
-    box-shadow: 0 13px 30px rgba(66, 133, 244, 0.17);
+    transform: translateY(-4px);
+    border-color: rgba(66, 133, 244, 0.35);
+    box-shadow: 0 10px 25px rgba(66, 133, 244, 0.12);
 
-    &::before { left: 140%; }
+    &::before {
+      left: 140%;
+    }
 
-    .google-review-btn__logo { transform: rotate(10deg) scale(1.12); }
-    .google-review-btn__arrow { transform: translate(4px, -4px); }
+    .google-review-btn__logo {
+      transform: rotate(8deg) scale(1.08);
+    }
+
+    .google-review-btn__arrow {
+      transform: translate(3px, -3px);
+    }
+
+    .google-review-btn__bottom {
+      box-shadow: 0 5px 13px rgba(66, 133, 244, 0.25);
+    }
   }
 
-  &:active { transform: scale(0.98); }
+  &:active {
+    transform: scale(0.98);
+  }
 
   &:focus-visible {
     outline: 2px solid #4285f4;
@@ -70,7 +83,6 @@ $form-border: rgba(209, 45, 93, 0.16);
   }
 
   &__top {
-    position: relative;
     display: flex;
     align-items: center;
     gap: 14px;
@@ -82,25 +94,13 @@ $form-border: rgba(209, 45, 93, 0.16);
     width: 43px;
     height: 43px;
     place-items: center;
-    border-radius: 13px;
+    border-radius: 12px;
     background: white;
-    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.06);
-    color: #4285f4;
-    font-family: Arial, sans-serif;
-    font-size: 34px;
-    font-weight: 800;
-    line-height: 1;
-    background-image: conic-gradient(
-      from -45deg,
-      #4285f4 0deg 90deg,
-      #34a853 90deg 180deg,
-      #fbbc05 180deg 250deg,
-      #ea4335 250deg 310deg,
-      #4285f4 310deg 360deg
-    );
+    background-image: conic-gradient(from -45deg, #4285f4 0 90deg, #34a853 90deg 180deg, #fbbc05 180deg 250deg, #ea4335 250deg 310deg, #4285f4 310deg);
     background-clip: text;
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
+    font: 800 34px/1 Arial, sans-serif;
     transition: transform 250ms ease;
   }
 
@@ -125,29 +125,73 @@ $form-border: rgba(209, 45, 93, 0.16);
     transition: transform 250ms ease;
   }
 
+  &__intro {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    color: #666;
+    font-size: 14px;
+    line-height: 1.65;
+    margin-top: 40px;
+    strong {
+      color: #333;
+      font-size: 16px;
+      line-height: 1.45;
+    }
+  }
+
+ &__benefits {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 4px;
+
+  span {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 12px 15px;
+    border: 1px solid rgba(66, 133, 244, 0.1);
+    border-radius: 12px;
+    color: #777;
+    background: rgba(66, 133, 244, 0.035);
+    font-size: 12px;
+    line-height: 1.5;
+  }
+
+  strong {
+    color: #3d4149;
+    font-size: 13px;
+    font-weight: 750;
+  }
+}
+
   &__bottom {
     display: flex;
     align-items: center;
     justify-content: center;
     gap: 10px;
-    padding: 11px;
-    border-radius: 11px;
+    margin-top: auto;
+    padding: 12px;
+    border-radius: 10px;
     color: white;
     background: linear-gradient(110deg, #4285f4, #3478df);
-    box-shadow: 0 4px 12px rgba(66, 133, 244, 0.2);
+    box-shadow: 0 3px 10px rgba(66, 133, 244, 0.16);
     font-size: 13px;
     font-weight: 700;
     transition: box-shadow 250ms ease;
-  }
-
-  &:hover &__bottom {
-    box-shadow: 0 6px 17px rgba(66, 133, 244, 0.3);
   }
 
   &__stars {
     color: #ffcf40;
     font-size: 17px;
     letter-spacing: 1px;
+  }
+
+  &__note {
+    color: #888;
+    font-size: 11px;
+    text-align: center;
   }
 }
 
@@ -156,34 +200,30 @@ $form-border: rgba(209, 45, 93, 0.16);
   50% { transform: translateY(-3px); }
 }
 
-// Séparation Google / formulaire
+// SÉPARATEUR
 .avis-separator {
   display: flex;
   align-items: center;
-  gap: 15px;
-  width: min(470px, 100%);
-  margin: 25px auto;
-  color: #999;
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 2px;
+  justify-content: center;
+  width: min($form-width, 100%);
+  margin: 26px auto;
 
-  &::before,
-  &::after {
-    content: "";
-    flex: 1;
+  span {
+    display: block;
+    width: 100%;
     height: 1px;
-    background: linear-gradient(90deg, transparent, $form-border, transparent);
+    border-radius: 10px;
+    background: linear-gradient(90deg, transparent, rgba(209, 45, 93, 0.3), transparent);
   }
 }
 
-// Formulaire
+// FORMULAIRE
 .form-container {
   position: relative;
-  width: min(1050px, 100%);
+  width: min($form-width, 100%);
   box-sizing: border-box;
   margin: 0 auto 100px;
-  padding: clamp(22px, 3vw, 32px);
+  padding: clamp(22px, 3vw, 22px);
   overflow: hidden;
   border: 1px solid $form-border;
   border-radius: $border-radius-lg;
@@ -191,21 +231,19 @@ $form-border: rgba(209, 45, 93, 0.16);
   box-shadow: 0 8px 25px rgba(177, 31, 74, 0.07);
 
   &::before {
-    content: "";
     position: absolute;
     inset: 0 0 auto;
     height: 3px;
+    content: "";
     background: linear-gradient(90deg, $form-dark, $form-primary, $form-light);
   }
 
   h2 {
-    width: 100%;
-    margin: 0 0 $spacing-lg;
     color: $form-dark;
     font-size: clamp(20px, 2.5vw, 24px);
     font-weight: $font-weight-bold;
-    text-align: center;
     line-height: 1.25;
+    text-align: center;
   }
 }
 
@@ -225,7 +263,7 @@ $form-border: rgba(209, 45, 93, 0.16);
   }
 }
 
-// Champs
+// CHAMPS
 .form-group {
   display: flex;
   flex-direction: column;
@@ -238,9 +276,7 @@ $form-border: rgba(209, 45, 93, 0.16);
     font-weight: $font-weight-semibold;
   }
 
-  input,
-  select,
-  textarea {
+  input, select, textarea {
     width: 100%;
     box-sizing: border-box;
     padding: 11px 13px;
@@ -270,7 +306,7 @@ $form-border: rgba(209, 45, 93, 0.16);
   }
 }
 
-// Étoiles
+// ÉTOILES
 .stars {
   display: flex;
   flex-direction: row-reverse;
@@ -294,19 +330,15 @@ $form-border: rgba(209, 45, 93, 0.16);
   cursor: pointer;
   transition: color 180ms ease, transform 180ms ease;
 
-  &.filled,
-  &:hover,
-  &:hover ~ & { color: #f5a018; }
-
+  &.filled, &:hover, &:hover ~ & { color: #f5a018; }
   &:hover { transform: scale(1.15); }
-
   &:focus-visible {
     outline: 2px solid $form-primary;
     outline-offset: 2px;
   }
 }
 
-// Autorisation
+// AUTORISATION
 .publication-choice {
   display: flex;
   gap: $spacing-sm;
@@ -338,11 +370,11 @@ $form-border: rgba(209, 45, 93, 0.16);
   }
 }
 
-// Envoi
+// ENVOI
 .btn-submit {
   width: 100%;
   padding: 12px 18px;
-  border: none;
+  border: 0;
   border-radius: $border-radius-md;
   color: white;
   background: linear-gradient(120deg, $form-dark, $form-primary, $form-light);
@@ -360,6 +392,7 @@ $form-border: rgba(209, 45, 93, 0.16);
   &:active { transform: translateY(0); }
 }
 
+// MESSAGES
 .form-message {
   margin: 0;
   padding: 10px 12px;
@@ -374,7 +407,65 @@ $form-border: rgba(209, 45, 93, 0.16);
   &.success { color: #2e7d32; }
 }
 
-// Responsive
+// RESPONSIVE
+@media (min-width: 1024px) {
+  .avis-section {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 1px minmax(0, 1fr);
+    align-items: stretch;
+    gap: clamp(24px, 3vw, 48px);
+    width: min(1180px, calc(100% - 64px));
+    margin: 45px auto 70px;
+    padding: 0;
+  }
+
+  .google-review-btn {
+    width: 100%;
+    min-height: 100%;
+    margin: 0;
+    padding: clamp(26px, 3vw, 42px);
+    gap: 22px;
+    border-color: rgba(66, 133, 244, 0.13);
+    background: linear-gradient(145deg, #fff, #fafbfe);
+    box-shadow: 0 5px 22px rgba(66, 133, 244, 0.055);
+  }
+
+  .google-review-btn__logo {
+    flex-basis: 52px;
+    width: 52px;
+    height: 52px;
+    font-size: 39px;
+  }
+
+  .google-review-btn__heading { font-size: 20px; }
+  .google-review-btn__heading small { font-size: 12px; }
+  .google-review-btn__intro { font-size: 15px; }
+  .google-review-btn__benefits { gap: 16px; }
+  .google-review-btn__benefits span { font-size: 14px; }
+
+  // Trait vertical discret, sans panneau autour des deux colonnes.
+  .avis-separator {
+    width: 1px;
+    height: 100%;
+    min-height: 100%;
+    margin: 0;
+    background: linear-gradient(180deg, transparent, rgba(209, 45, 93, 0.25) 20%, rgba(209, 45, 93, 0.25) 80%, transparent);
+
+    span {
+      width: 3px;
+      height: 46px;
+      background: linear-gradient(180deg, $form-light, $form-primary, $form-dark);
+      box-shadow: 0 2px 8px rgba(209, 45, 93, 0.14);
+    }
+  }
+
+  .form-container {
+    width: 100%;
+    margin: 0;
+    align-self: stretch;
+  }
+}
+
 @media (max-width: 768px) {
   .form-container { padding: $spacing-lg; }
 }
@@ -395,6 +486,12 @@ $form-border: rgba(209, 45, 93, 0.16);
     &__bottom { font-size: 12px; }
   }
 
+  .google-review-btn__intro,
+  .google-review-btn__benefits,
+  .google-review-btn__note { display: none; }
+
+  .avis-separator { margin: 22px auto; }
+
   .form-container {
     margin-bottom: 80px;
     padding: $spacing-lg $spacing-md;
@@ -406,13 +503,9 @@ $form-border: rgba(209, 45, 93, 0.16);
     }
   }
 
-  .avis-form {
+  .avis-form .name-row {
+    flex-direction: column;
     gap: $spacing-md;
-
-    .name-row {
-      flex-direction: column;
-      gap: $spacing-md;
-    }
   }
 
   .form-group {
@@ -420,9 +513,7 @@ $form-border: rgba(209, 45, 93, 0.16);
 
     label { font-size: 13px; }
 
-    input,
-    select,
-    textarea {
+    input, select, textarea {
       padding: 11px;
       font-size: 13px;
     }
@@ -449,10 +540,9 @@ $form-border: rgba(209, 45, 93, 0.16);
   .publication-choice { flex-direction: column; }
 }
 
+// ACCESSIBILITÉ
 @media (prefers-reduced-motion: reduce) {
-  .avis-section *,
-  .avis-section *::before,
-  .avis-section *::after {
+  .avis-section *, .avis-section *::before, .avis-section *::after {
     animation: none !important;
     transition: none !important;
   }

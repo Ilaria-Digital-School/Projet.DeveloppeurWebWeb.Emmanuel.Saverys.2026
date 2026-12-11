@@ -99,7 +99,7 @@ const Offres = () => {
     canonical: "https://ecsr-rafa.com/services",
   });
 
-  const [typeVehicule, setTypeVehicule] = useState("manuelle"); 
+  const [typeVehicule, setTypeVehicule] = useState("manuelle");
 
   const servicesToShow =
     typeVehicule === "manuelle" ? servicesManuelle : servicesAutomatique;
@@ -125,9 +125,8 @@ const Offres = () => {
         </div>
 
         <div
-          className={`service-group-cards ${
-            typeVehicule === "automatique" ? "slide-right" : "slide-left"
-          }`}
+          className={`service-group-cards ${typeVehicule === "automatique" ? "slide-right" : "slide-left"
+            }`}
         >
           {servicesToShow.map((service, index) => (
             <CreateService
@@ -155,40 +154,63 @@ const Offres = () => {
         leftTitle="Entraînement au code"
         leftItems={[
           {
-            label: "Accès aux Entraînements du Code sur Internet",
+            label: "Accès aux Code sur Internet",
             price: "30€",
             note: "Valide 6 mois",
-          },
-          {
+            description:
+              "Accédez à une plateforme d'entraînement en ligne pour réviser le code de la route à votre rythme. Vous pouvez vous entraîner où vous le souhaitez et progresser grâce aux séries de questions.",
+          }, {
             label: "Prolongation de l’Accès",
             price: "20€",
             note: "Valide 6 mois",
-          },
-          {
-            label: "Stage de Code Intensif",
-            price: "180€",
-            note: "4 jours consécutifs de 14h à 17h",
+            description:
+              "Prolongez votre accès à la plateforme d'entraînement pendant six mois supplémentaires afin de continuer vos révisions.",
           },
           {
             label: "Examen du Code",
             price: "30€",
             note: "Remboursée si l'élève réussit le code du 1er coup !",
+            description:
+              "Frais liés à l'inscription à l'examen théorique du code de la route. Le montant est remboursé si l'élève réussit l'examen dès sa première tentative.",
           },
+          {
+            label: "Stage de Code Intensif",
+            price: "180€",
+            note: "4 jours consécutifs de 14h à 17h",
+            description:
+              "Un stage intensif organisé sur quatre jours consécutifs pour travailler les notions essentielles du code de la route et préparer votre examen.",
+          },
+
         ]}
         rightTitle="Conduite"
         rightItems={[
           {
+            label: "Édition du Permis de Conduire Définitif",
+            price: "30€",
+            description:
+              "Accompagnement administratif pour les démarches liées à l'édition du permis de conduire définitif.",
+          }, {
             label: "Heure de Conduite",
             price: "50€",
+            description:
+              "Une séance individuelle avec un moniteur pour développer vos compétences de conduite, travailler les manœuvres et progresser vers l'autonomie.",
           },
           {
             label: "Frais d’Accompagnement Examen Pratique",
             price: "50€",
+            description:
+              "Frais correspondant à l'accompagnement de l'élève par l'auto-école lors de son examen pratique du permis de conduire.",
           },
+
           {
-            label: "Édition du Permis de Conduire Définitif",
-            price: "30€",
+            label: "Stage post-permis",
+            price: "150€",
+            description:
+              "Stage de sensibilisation permettant de réduire la période probatoire et d'atteindre les 12 points plus rapidement : 2 ans au lieu de 3 ans (conduite classique) ou 1,5 an au lieu de 2 ans (conduite accompagnée).",
+            link: "/contact#stage-post-permis",
           },
+
+
         ]}
       />
     </div>

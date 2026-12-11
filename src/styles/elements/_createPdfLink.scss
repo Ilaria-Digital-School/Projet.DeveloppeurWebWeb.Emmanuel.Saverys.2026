@@ -5,6 +5,74 @@
 // CARTE PDF
 // ==========================================
 
+// ==========================================
+// TITRES DES CATÉGORIES
+// ==========================================
+
+.pdf-category {
+  h2 {
+    position: relative;
+
+    width: fit-content;
+    margin: 2rem auto 1rem;
+    padding-bottom: 1.7rem;
+
+    color: #b11f4a;
+    font-size: 1.8rem;
+    font-weight: $font-weight-bold;
+    text-align: center;
+
+    &::after {
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+
+      width: 42px;
+      height: 3px;
+
+      content: "";
+      transform: translateX(-50%);
+
+      border-radius: 10px;
+      background: linear-gradient(90deg, #d12d5d, #b11f4a);
+
+      transition: width $transition-base;
+    }
+
+    &:hover::after {
+      width: 65px;
+    }
+  }
+
+  .page-pdf-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1.5rem;
+
+    width: 100%;
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 1rem;
+  }
+
+
+// ==========================================
+// RESPONSIVE
+// ==========================================
+
+@media (max-width: 768px) {
+  .pdf-category h2 {
+    font-size: 1.2rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pdf-category h2::after {
+    transition: none;
+  }
+}
+
 .pdf-link-card {
   position: relative;
   isolation: isolate;
@@ -14,8 +82,8 @@
   align-items: center;
   justify-content: center;
 
-  width: 220px;
-  min-height: 280px;
+  width: 200px;
+  min-height: 250px;
   padding: 1.5rem;
 
   overflow: hidden;
@@ -229,4 +297,5 @@
   .pdf-link-card::after {
     transition: none !important;
   }
+}
 }

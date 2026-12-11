@@ -85,13 +85,7 @@ const PagePDF = () => {
       />
 
       <div className="pdf-category">
-        <h2
-          style={{
-            textAlign: "center",
-            margin: "2rem 0 1rem",
-            color: "#c92453",
-          }}
-        >
+        <h2 style={{marginTop: '100px'}}>
           Documents Administratifs :
         </h2>
         <div
@@ -111,13 +105,7 @@ const PagePDF = () => {
       </div>
 
       <div className="pdf-category">
-        <h2
-          style={{
-            textAlign: "center",
-            margin: "2rem 0 1rem",
-            color: "#c92453",
-          }}
-        >
+     <h2>
           Informations Eleves :
         </h2>
         <div
@@ -136,13 +124,7 @@ const PagePDF = () => {
         </div>
       </div>
       <div className="pdf-category">
-        <h2
-          style={{
-            textAlign: "center",
-            margin: "2rem 0 1rem",
-            color: "#c92453",
-          }}
-        >
+       <h2>
           Type de conduite :
         </h2>
         <div
@@ -159,13 +141,7 @@ const PagePDF = () => {
         >
           {renderPDFs(formationPDFs)}
         </div>
-        <h2
-          style={{
-            textAlign: "center",
-            margin: "2rem 0 1rem",
-            color: "#c92453",
-          }}
-        >
+      <h2>
           Aide à l'examen du permis :
         </h2>
         <div
@@ -178,6 +154,7 @@ const PagePDF = () => {
             padding: "1rem",
             maxWidth: "1000px",
             margin: "0 auto",
+            marginBottom: '150px'
           }}
         >
           {renderPDFs(permisPDFs)}

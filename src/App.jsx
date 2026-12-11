@@ -14,7 +14,7 @@ function App() {
   //Permet d'exécuter une action après que React a affiché le composant.
   useEffect(() => {
     // Affiche le Loader pendant 2 secondes.
-    const timer = setTimeout(() => setLoading(false), 2000);
+    const timer = setTimeout(() => setLoading(false), 1500);
     return () => clearTimeout(timer);
   }, []);
 

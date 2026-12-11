@@ -1,255 +1,358 @@
-// ==========================================
-// PAGE LABEL
-// ==========================================
 
+@use "../variables" as *;
+
+// Variables
+$label-primary: #d12d5d;
+$label-dark: #b11f4a;
+$label-text: #29272d;
+$label-muted: #68646c;
+$label-border: #e9e3e7;
+$label-white: #FEFEFE;
+
+// Page
 .label-page {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-
-  padding: clamp(1rem, 2vw, 2rem);
-
-  background-color: white;
-  color: #333;
-  font-family: "Poppins", sans-serif;
-
-  // ----------------------------------------
-  // CONTENU PRINCIPAL
-  // ----------------------------------------
+  width: 100%;
+  min-height: 100vh;
+  padding: 110px 5% 65px;
+  background: #fff;
+  color: $label-text;
+  font-family: Arial, sans-serif;
 
   .label-content {
-    display: flex;
-    flex-direction: column;
-    gap: 2rem;
-
     width: 100%;
     max-width: 1100px;
-    margin-bottom: 3rem;
-  }
-
-  // ----------------------------------------
-  // TITRE
-  // ----------------------------------------
-
-  .label-title {
-    color: #c92453;
-    font-size: clamp(1.8rem, 3vw, 2.5rem);
-    font-weight: 700;
-    text-align: center;
-  }
-
-  // ----------------------------------------
-  // SECTION LABEL
-  // ----------------------------------------
-
-  .label-section {
-    display: flex;
-    flex-direction: row-reverse;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 1.5rem;
-
-    margin-top: 1.8rem;
-    margin-bottom: 1.5rem;
-
-    // Logo
-
-    .label-logo {
-      width: 220px;
-      max-width: 100%;
-      height: auto;
-
-      flex-shrink: 0;
-
-      transition: transform 0.3s ease;
-
-      &:hover {
-        transform: scale(1.05);
-      }
-    }
-
-    // Texte
-
-    .label-text {
-      display: flex;
-      flex: 1;
-      flex-direction: column;
-      gap: 1rem;
-
-      min-width: 250px;
-
-      .label-block {
-        h3 {
-          margin-bottom: 0.3rem;
-
-          color: #d12d5d;
-          font-size: 1.3rem;
-        }
-
-        p {
-          font-size: 1rem;
-          line-height: 1.5;
-        }
-      }
-    }
+    margin: 0 auto;
   }
 }
 
-// ==========================================
-// GROUPE DE SERVICES
-// ==========================================
-
-.service-group {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-
-  margin-top: 4rem;
-  margin-bottom: 3rem;
-
-  // ----------------------------------------
-  // SECTION DES ONGLETS
-  // ----------------------------------------
-
-  .label-tabs-section {
-    width: 100%;
-    max-width: 900px;
-
-    // Barre des onglets
-
-    .label-tab-bar {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 0.6rem;
-
-      margin-top: -20px;
-      margin-bottom: 25px;
-
-      // Boutons
-
-      .label-tab-button {
-        padding: 0.5rem 1rem;
-
-        border: 1px solid #c92453;
-        border-radius: 6px;
-
-        background: #fff;
-        color: #c92453;
-
-        font-size: 0.9rem;
-        cursor: pointer;
-
-        &:hover,
-        &.active {
-          background: #c92453;
-          color: #fff;
-        }
-      }
-    }
-  }
-}
-
-// ==========================================
-// CONTENU DES ONGLETS
-// ==========================================
-
-.label-tab-content {
-  display: flex;
-  flex-direction: row;
-  align-items: center;
-  gap: 2rem;
-
+// Titre
+.label-title {
   max-width: 850px;
-  margin: 0 auto;
-  padding-bottom: 2rem;
+  margin: 50px auto 45px;
+  font-size: clamp(2rem, 3.5vw, 2.8rem);
+  font-weight: 800;
+  line-height: 1.2;
+  text-align: center;
 
-  // ----------------------------------------
-  // IMAGE
-  // ----------------------------------------
+  &::after {
+    content: "";
+    display: block;
+    width: 75px;
+    height: 5px;
+    margin: 20px auto 0;
+    border-radius: 10px;
+    background: $label-primary;
+  }
+}
+
+// Présentation
+.label-section {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  align-items: center;
+  gap: 40px;
+  padding: 32px;
+  margin-bottom: 40px;
+  border-radius: 20px;
+  background: $label-white;
+  animation: label-appear 0.5s ease both;
+
+  .label-logo {
+    width: 100%;
+    max-width: 210px;
+    height: auto;
+    margin: auto;
+    object-fit: contain;
+  }
+
+  .label-text {
+    min-width: 0;
+  }
+}
+
+// Blocs de texte
+.label-block {
+  padding-left: 17px;
+  border-left: 4px solid $label-primary;
+
+  & + .label-block {
+    margin-top: 25px;
+  }
+
+  h3 {
+    margin: 0 0 10px;
+    color: $label-dark;
+    font-size: 1.3rem;
+    font-weight: 800;
+  }
+
+  p {
+    margin: 0;
+    color: $label-muted;
+    font-size: 1rem;
+    line-height: 1.75;
+  }
+}
+
+// Conteneur des onglets
+.service-group {
+  width: 100%;
+  padding: 28px;
+  border-radius: 20px;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.04);
+  scroll-margin-top: 30px;
+  animation: label-appear 0.6s ease both;
+}
+
+.label-tabs-section {
+  width: 100%;
+}
+
+// Navigation
+.label-tab-bar {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 22px;
+}
+
+.label-tab-button {
+  min-height: 58px;
+  padding: 12px;
+  border: 1px solid $label-border;
+  border-radius: 12px;
+  background: $label-white;
+  color: $label-text;
+  font-family: inherit;
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.25s ease;
+
+  &:hover {
+    transform: translateY(-2px);
+    border-color: $label-primary;
+    color: $label-primary;
+  }
+
+  &.active {
+    border-color: $label-primary;
+    background: linear-gradient(135deg, $label-primary, $label-dark);
+    color: #fff;
+    box-shadow: 0 5px 14px rgba($label-primary, 0.2);
+  }
+
+  &:focus-visible {
+    outline: 3px solid rgba($label-primary, 0.3);
+    outline-offset: 3px;
+  }
+}
+
+// Contenu fixe des onglets
+.label-tab-content {
+  display: grid;
+  grid-template-columns: 190px minmax(0, 1fr);
+  align-items: center;
+  gap: 25px;
+  height: 320px;
+  padding: 22px;
+  border-radius: 16px;
+  background: $label-white;
+  animation: label-content 0.3s ease both;
 
   .label-tab-image {
-    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    padding: 12px;
+    border-radius: 13px;
+    background: #fff;
 
     img {
-      width: 180px;
-      height: 180px;
-
+      width: 100%;
+      max-width: 165px;
+      max-height: 165px;
       object-fit: contain;
     }
   }
 
-  // ----------------------------------------
-  // TEXTE
-  // ----------------------------------------
-
   .label-tab-text {
-    text-align: left;
+    min-width: 0;
+    height: 100%;
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding: 5px 12px 5px 0;
+    color: $label-muted;
+    font-size: 1rem;
+    line-height: 1.75;
+    scrollbar-width: thin;
+    scrollbar-color: rgba($label-primary, 0.5) transparent;
 
-    h3 {
-      margin-bottom: 0.5rem;
+    &::-webkit-scrollbar {
+      width: 5px;
+    }
 
-      color: #c92453;
-      font-size: 1.5rem;
+    &::-webkit-scrollbar-thumb {
+      border-radius: 10px;
+      background: rgba($label-primary, 0.5);
     }
 
     p {
-      color: #555;
-      font-size: 1rem;
-      line-height: 1.6;
+      margin: 0 0 15px;
+
+      &:last-child {
+        margin-bottom: 0;
+      }
+    }
+
+    strong {
+      color: $label-dark;
+    }
+
+    a {
+      color: $label-primary;
+      font-weight: 700;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      overflow-wrap: anywhere;
+
+      &:hover {
+        color: $label-dark;
+      }
     }
   }
 }
 
-// ==========================================
-// RESPONSIVE : MOBILE ET TABLETTE
-// ==========================================
+// Transitions d'apparition
+@keyframes label-appear {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
 
-@media (max-width: 768px) {
-  // Page label
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
 
+@keyframes label-content {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+// Tablettes
+@media (max-width: 850px) {
   .label-page {
-    padding: 1rem;
+    padding-top: 85px;
+  }
 
-    .label-section {
-      flex-direction: column;
-      align-items: center;
+  .label-section {
+    grid-template-columns: 170px 1fr;
+    gap: 25px;
+    padding: 25px;
+  }
 
-      text-align: center;
+  .label-tab-content {
+    grid-template-columns: 155px minmax(0, 1fr);
+    gap: 18px;
+  }
+}
 
-      .label-logo {
-        width: 160px;
-        margin: 0 auto;
-      }
+// Mobiles
+@media (max-width: 600px) {
+  .label-page {
+    padding: 65px 15px 35px;
+  }
 
-      .label-text {
-        align-items: center;
-      }
+  .label-title {
+    margin-bottom: 32px;
+    font-size: 1.9rem;
+  }
+
+  .label-section {
+    grid-template-columns: 1fr;
+    gap: 22px;
+    padding: 22px 18px;
+    margin-bottom: 30px;
+
+    .label-logo {
+      max-width: 150px;
     }
   }
 
-  // Contenu des onglets
+  .label-block {
+    h3 {
+      font-size: 1.2rem;
+    }
+
+    p {
+      font-size: 0.95rem;
+    }
+  }
+
+  .service-group {
+    padding: 15px;
+  }
+
+  .label-tab-bar {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 9px;
+  }
+
+  .label-tab-button {
+    min-height: 52px;
+    padding: 9px 6px;
+    font-size: 0.85rem;
+  }
 
   .label-tab-content {
-    flex-direction: column !important;
-    text-align: center;
+    grid-template-columns: 1fr;
+    grid-template-rows: 110px minmax(0, 1fr);
+    height: 370px;
+    gap: 12px;
+    padding: 15px;
 
     .label-tab-image {
+      padding: 5px;
+
       img {
-        width: 140px;
-        height: 140px;
+        max-width: 100px;
+        max-height: 100px;
       }
     }
 
     .label-tab-text {
-      text-align: center;
+      font-size: 0.95rem;
     }
   }
+}
 
-  // Groupe de services
+// Petits mobiles
+@media (max-width: 380px) {
+  .label-tab-bar {
+    grid-template-columns: 1fr;
+  }
 
-  .service-group {
-    margin-top: 1.5rem;
-    margin-bottom: 2rem;
+  .label-tab-content {
+    height: 390px;
+  }
+}
+
+// Accessibilité
+@media (prefers-reduced-motion: reduce) {
+  .label-page *,
+  .label-page *::before,
+  .label-page *::after {
+    animation: none !important;
+    transition: none !important;
   }
 }
