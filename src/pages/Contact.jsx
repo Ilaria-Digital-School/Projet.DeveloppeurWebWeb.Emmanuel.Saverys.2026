@@ -247,18 +247,18 @@ const Contact = () => {
           </>
         }
       />
-      <strong className="faq-category-title">
+      <strong className="faq-category-title" id="faq-administrative">
         Procédure administrative :
       </strong>
 
-    <CreateQuestion
+      <CreateQuestion
         id="inscription-examen"
         defaultOpen={window.location.hash === "#inscription-examen"}
         question={
           <>
-           Comment obtenir votre numéro{"  "}
+            Comment obtenir votre numéro{"  "}
             <strong style={{ color: "#b11f4a" }}>
-               NEPH{" "}
+              NEPH{" "}
             </strong>{" "}
             ?
           </>
@@ -411,7 +411,7 @@ const Contact = () => {
         }
       />
 
-  
+
 
       <CreateQuestion
         id="titre-temporaire"
@@ -487,7 +487,7 @@ const Contact = () => {
           <>
             Comment commander mon{" "}
             <strong style={{ color: "#b11f4a" }}>
-              permis de conduire définitif 
+              permis de conduire définitif
             </strong>{" "}
             ?
           </>}
@@ -1176,8 +1176,13 @@ const Contact = () => {
             <br />• Assurer des déplacements plus sûrs et citoyens par des
             moyens de mobilité responsables
             <br />
+            <br />
             <a href={PostPermis} target="_blank" rel="noopener noreferrer" className="faq-link">
-              Cliquer ici pour ouvrir le PDF
+              Cliquez ici pour consulter le PDF explicatif du stage.
+            </a>
+            <br />
+            <a href="/?annonces=1" target="_blank" rel="noopener noreferrer" className="faq-link">
+              Cliquez ici pour accéder au formulaire et être recontacté lors de la prochaine session.
             </a>
           </>
         }

@@ -37,7 +37,7 @@ Message :
 ${formData.message}`,
     );
 
-    window.location.href = `mailto:saveryse@gmail.com?subject=${subject}&body=${body}`;
+    window.location.href = `mailto:ecsr.rafa@gmail.com?subject=${subject}&body=${body}`;
   };
 
   const handleSubmit = (e) => {

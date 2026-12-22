@@ -1,6 +1,7 @@
+
 @use "../variables" as *;
 
-// VARIABLES DU FORMULAIRE
+// VARIABLES
 $form-primary: #d12d5d;
 $form-dark: #b11f4a;
 $form-light: #ed7193;
@@ -9,7 +10,10 @@ $form-text: #414047;
 $form-border: rgba(209, 45, 93, 0.16);
 $form-width: 560px;
 
+// ======================================================
 // SECTION AVIS
+// ======================================================
+
 .avis-section {
   display: flex;
   flex-direction: column;
@@ -19,7 +23,10 @@ $form-width: 560px;
   box-sizing: border-box;
 }
 
+// ======================================================
 // BLOC GOOGLE
+// ======================================================
+
 .google-review-btn {
   position: relative;
   display: flex;
@@ -42,7 +49,6 @@ $form-width: 560px;
     box-shadow 250ms ease,
     border-color 250ms ease;
 
-  // Reflet lumineux animé au survol
   &::before {
     position: absolute;
     top: -100%;
@@ -61,7 +67,6 @@ $form-width: 560px;
     transition: left 650ms ease;
   }
 
-  // Interactive hover effects
   &:hover {
     transform: translateY(-4px);
     border-color: rgba(66, 133, 244, 0.35);
@@ -88,20 +93,19 @@ $form-width: 560px;
     transform: scale(0.98);
   }
 
-  // Visible keyboard focus
   &:focus-visible {
     outline: 2px solid #4285f4;
     outline-offset: 4px;
   }
 
-  // En-tête du bloc Google
+  // EN-TÊTE
   &__top {
     display: flex;
     align-items: center;
     gap: 14px;
   }
 
-  // Logo Google
+  // LOGO GOOGLE
   &__logo {
     display: grid;
     flex: 0 0 43px;
@@ -121,13 +125,11 @@ $form-width: 560px;
     background-clip: text;
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
-    font:
-      800 34px/1 Arial,
-      sans-serif;
+    font: 800 34px/1 Arial, sans-serif;
     transition: transform 250ms ease;
   }
 
-  // Titre et sous-titre
+  // TITRE
   &__heading {
     display: flex;
     flex: 1;
@@ -143,14 +145,14 @@ $form-width: 560px;
     }
   }
 
-  // Icône de navigation
+  // FLÈCHE
   &__arrow {
     color: #4285f4;
     font-size: 24px;
     transition: transform 250ms ease;
   }
 
-  // Texte de présentation
+  // INTRODUCTION
   &__intro {
     display: flex;
     flex-direction: column;
@@ -167,7 +169,7 @@ $form-width: 560px;
     }
   }
 
-  // Liste des avantages
+  // BLOCS D'INFORMATION GOOGLE
   &__benefits {
     display: flex;
     flex-direction: column;
@@ -194,7 +196,7 @@ $form-width: 560px;
     }
   }
 
-  // Bouton d'action principal
+  // BOUTON GOOGLE
   &__bottom {
     display: flex;
     align-items: center;
@@ -211,14 +213,12 @@ $form-width: 560px;
     transition: box-shadow 250ms ease;
   }
 
-  // Étoiles de notation Google
   &__stars {
     color: #ffcf40;
     font-size: 17px;
     letter-spacing: 1px;
   }
 
-  // Texte complémentaire
   &__note {
     color: #888;
     font-size: 11px;
@@ -226,7 +226,7 @@ $form-width: 560px;
   }
 }
 
-// Animation de flottement du bloc Google
+// ANIMATION GOOGLE
 @keyframes google-float {
   0%,
   100% {
@@ -238,7 +238,10 @@ $form-width: 560px;
   }
 }
 
+// ======================================================
 // SÉPARATEUR
+// ======================================================
+
 .avis-separator {
   display: flex;
   align-items: center;
@@ -260,232 +263,241 @@ $form-width: 560px;
   }
 }
 
-// FORMULAIRE
-.form-container {
+// ======================================================
+// QUESTIONNAIRE DE SATISFACTION
+// ======================================================
+
+.satisfaction-btn {
   position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
   width: min($form-width, 100%);
   box-sizing: border-box;
   margin: 0 auto 100px;
-  padding: clamp(22px, 3vw, 22px);
+  padding: 22px;
   overflow: hidden;
-  border: 1px solid $form-border;
-  border-radius: $border-radius-lg;
-  background: linear-gradient(145deg, #fff, $form-background);
-  box-shadow: 0 8px 25px rgba(177, 31, 74, 0.07);
+  border: 1px solid rgba(177, 31, 74, 0.18);
+  border-radius: 18px;
+  color: #514047;
+  background:
+    radial-gradient(
+      circle at 100% 0%,
+      rgba(209, 45, 93, 0.075),
+      transparent 38%
+    ),
+    linear-gradient(145deg, #fff, #fff3f6);
+  box-shadow: 0 5px 22px rgba(177, 31, 74, 0.075);
+  text-decoration: none;
+  animation: satisfaction-float 4s ease-in-out infinite;
+  transition:
+    transform 250ms ease,
+    box-shadow 250ms ease,
+    border-color 250ms ease;
 
-  // Fine barre décorative supérieure
+  // REFLET LUMINEUX
   &::before {
     position: absolute;
-    inset: 0 0 auto;
-    height: 3px;
+    top: -100%;
+    left: -60%;
+    width: 40%;
+    height: 300%;
     content: "";
-    background: linear-gradient(90deg, $form-dark, $form-primary, $form-light);
-  }
-
-  h2 {
-    color: $form-dark;
-    font-size: clamp(20px, 2.5vw, 24px);
-    font-weight: $font-weight-bold;
-    line-height: 1.25;
-    text-align: center;
-  }
-}
-
-// ORGANISATION DU FORMULAIRE
-.avis-form {
-  display: flex;
-  flex-direction: column;
-  gap: $spacing-md;
-
-  // Champs prénom et nom sur une même ligne
-  .name-row {
-    display: flex;
-    gap: $spacing-md;
-
-    .form-group {
-      flex: 1;
-      min-width: 0;
-    }
-  }
-}
-
-// CHAMPS
-.form-group {
-  display: flex;
-  flex-direction: column;
-  gap: 7px;
-  min-width: 0;
-
-  label {
-    color: $form-text;
-    font-size: $font-size-small;
-    font-weight: $font-weight-semibold;
-  }
-
-  // Shared styles for all form controls
-  input,
-  select,
-  textarea {
-    width: 100%;
-    box-sizing: border-box;
-    padding: 11px 13px;
-    border: 1px solid $form-border;
-    border-radius: $border-radius-md;
-    outline: none;
-    color: $form-text;
-    background: rgba(255, 255, 255, 0.95);
-    font-family: inherit;
-    font-size: 14px;
-    transition:
-      border-color $transition-hover,
-      box-shadow $transition-hover;
-
-    &::placeholder {
-      color: #aaa2a6;
-    }
-
-    &:focus {
-      border-color: $form-primary;
-      box-shadow: 0 0 0 3px rgba(209, 45, 93, 0.08);
-    }
-  }
-
-  select {
-    cursor: pointer;
-  }
-
-  textarea {
-    min-height: 120px;
-    resize: vertical;
-    line-height: 1.6;
-  }
-}
-
-// SÉLECTION DES ÉTOILES
-.stars {
-  display: flex;
-  flex-direction: row-reverse;
-  justify-content: flex-end;
-  align-items: center;
-  gap: 4px;
-  width: fit-content;
-  padding: 7px 10px;
-  border: 1px solid $form-border;
-  border-radius: $border-radius-md;
-  background: white;
-}
-
-// Each star reacts to hover and selection
-.star {
-  padding: 0;
-  border: 0;
-  color: #d8d1d4;
-  background: transparent;
-  font-size: 23px;
-  line-height: 1;
-  cursor: pointer;
-  transition:
-    color 180ms ease,
-    transform 180ms ease;
-
-  // Highlight the hovered star and the preceding stars
-  &.filled,
-  &:hover,
-  &:hover ~ & {
-    color: #f5a018;
+    transform: rotate(25deg);
+    background: linear-gradient(
+      90deg,
+      transparent,
+      rgba(177, 31, 74, 0.09),
+      transparent
+    );
+    pointer-events: none;
+    transition: left 650ms ease;
   }
 
   &:hover {
-    transform: scale(1.15);
+    transform: translateY(-4px);
+    border-color: rgba(177, 31, 74, 0.38);
+    box-shadow: 0 11px 28px rgba(177, 31, 74, 0.14);
+
+    &::before {
+      left: 140%;
+    }
+
+    .satisfaction-btn__logo {
+      transform: rotate(-5deg) scale(1.08);
+    }
+
+    .satisfaction-btn__arrow {
+      transform: translate(3px, -3px);
+    }
+
+    .satisfaction-btn__bottom {
+      box-shadow: 0 5px 15px rgba(177, 31, 74, 0.24);
+    }
+  }
+
+  &:active {
+    transform: scale(0.98);
   }
 
   &:focus-visible {
     outline: 2px solid $form-primary;
-    outline-offset: 2px;
-  }
-}
-
-// CHOIX DE PUBLICATION
-.publication-choice {
-  display: flex;
-  gap: $spacing-sm;
-}
-
-// Boutons de choix d'autorisation
-.choice-btn {
-  flex: 1;
-  min-width: 0;
-  padding: 10px 13px;
-  border: 1px solid $form-border;
-  border-radius: $border-radius-md;
-  color: $form-text;
-  background: white;
-  font-size: $font-size-small;
-  font-weight: $font-weight-semibold;
-  cursor: pointer;
-  transition: all $transition-hover;
-
-  &:hover {
-    border-color: $form-primary;
-    color: $form-primary;
+    outline-offset: 4px;
   }
 
-  // Selected state
-  &.active {
-    border-color: $form-primary;
+  // EN-TÊTE
+  &__top {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  // ICÔNE SANS FOND
+  &__logo {
+    display: grid;
+    flex: 0 0 43px;
+    width: 43px;
+    height: 43px;
+    place-items: center;
+    border: none;
+    border-radius: 0;
+    color: #c41f4e;
+    background: transparent;
+    box-shadow: none;
+    transition: transform 250ms ease;
+
+    svg {
+      display: block;
+      width: 40px;
+      height: 40px;
+    }
+  }
+
+  // TITRE
+  &__heading {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 4px;
+    color: #7f1d3d;
+    font-size: 18px;
+    font-weight: 800;
+    letter-spacing: -0.3px;
+
+    small {
+      color: #927d84;
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0;
+    }
+  }
+
+  // FLÈCHE
+  &__arrow {
+    color: #a52249;
+    font-size: 24px;
+    transition: transform 250ms ease;
+  }
+
+  // INTRODUCTION
+  &__intro {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    margin-top: 40px;
+    color: #79666e;
+    font-size: 14px;
+    line-height: 1.7;
+
+    strong {
+      color: #8e1c40;
+      font-size: 16px;
+      font-weight: 750;
+      line-height: 1.45;
+    }
+  }
+
+  // BLOCS D'INFORMATION DU QUESTIONNAIRE
+  // MÊME DESIGN QUE LES BLOCS GOOGLE,
+  // AVEC LA PALETTE ROUGE BORDEAUX
+  &__benefits {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 4px;
+
+    span {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      padding: 12px 15px;
+      border: 1px solid rgba(177, 31, 74, 0.12);
+      border-radius: 12px;
+      color: #806f75;
+      background: rgba(177, 31, 74, 0.035);
+      font-size: 12px;
+      line-height: 1.5;
+    }
+
+    strong {
+      color: #8e1c40;
+      font-size: 13px;
+      font-weight: 750;
+    }
+  }
+
+  // BOUTON PRINCIPAL
+  &__bottom {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin-top: auto;
+    padding: 13px;
+    border-radius: 11px;
     color: white;
-    background: linear-gradient(120deg, $form-dark, $form-primary, $form-light);
-    box-shadow: 0 3px 10px rgba(209, 45, 93, 0.14);
+    background: linear-gradient(
+      110deg,
+      #861736,
+      #b11f4a 55%,
+      #cc476b
+    );
+    box-shadow: 0 4px 12px rgba(177, 31, 74, 0.16);
+    font-size: 13px;
+    font-weight: 750;
+    letter-spacing: 0.15px;
+    transition: box-shadow 250ms ease;
+  }
+
+  &__icon {
+    font-size: 15px;
+  }
+
+  // PETIT MOT DE FIN
+  &__note {
+    color: #927e85;
+    font-size: 11px;
+    line-height: 1.5;
+    text-align: center;
   }
 }
 
-// BOUTON D'ENVOI
-.btn-submit {
-  width: 100%;
-  padding: 12px 18px;
-  border: 0;
-  border-radius: $border-radius-md;
-  color: white;
-  background: linear-gradient(120deg, $form-dark, $form-primary, $form-light);
-  box-shadow: 0 4px 12px rgba(209, 45, 93, 0.15);
-  font-size: $font-size-small;
-  font-weight: $font-weight-bold;
-  cursor: pointer;
-  transition:
-    transform $transition-hover,
-    box-shadow $transition-hover;
-
-  &:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 7px 16px rgba(209, 45, 93, 0.2);
-  }
-
-  &:active {
+// ANIMATION QUESTIONNAIRE
+@keyframes satisfaction-float {
+  0%,
+  100% {
     transform: translateY(0);
   }
-}
 
-// MESSAGES DE RETOUR
-.form-message {
-  margin: 0;
-  padding: 10px 12px;
-  border: 1px solid $form-border;
-  border-radius: $border-radius-md;
-  background: $form-background;
-  font-size: $font-size-small;
-  line-height: 1.5;
-  text-align: center;
-
-  &.error {
-    color: #c62828;
-  }
-
-  &.success {
-    color: #2e7d32;
+  50% {
+    transform: translateY(-3px);
   }
 }
 
+// ======================================================
 // RESPONSIVE : GRANDS ÉCRANS
+// ======================================================
+
 @media (min-width: 1024px) {
   .avis-section {
     display: grid;
@@ -497,6 +509,7 @@ $form-width: 560px;
     padding: 0;
   }
 
+  // GOOGLE
   .google-review-btn {
     width: 100%;
     min-height: 100%;
@@ -529,13 +542,13 @@ $form-width: 560px;
 
   .google-review-btn__benefits {
     gap: 16px;
+
+    span {
+      font-size: 14px;
+    }
   }
 
-  .google-review-btn__benefits span {
-    font-size: 14px;
-  }
-
-  // Vertical divider between the two desktop columns
+  // SÉPARATEUR
   .avis-separator {
     width: 1px;
     height: 100%;
@@ -562,21 +575,61 @@ $form-width: 560px;
     }
   }
 
-  .form-container {
+  // QUESTIONNAIRE
+  .satisfaction-btn {
     width: 100%;
+    min-height: 100%;
     margin: 0;
-    align-self: stretch;
+    padding: clamp(26px, 3vw, 42px);
+    gap: 22px;
+  }
+
+  .satisfaction-btn__logo {
+    flex-basis: 52px;
+    width: 52px;
+    height: 52px;
+
+    svg {
+      width: 40px;
+      height: 40px;
+    }
+  }
+
+  .satisfaction-btn__heading {
+    font-size: 20px;
+
+    small {
+      font-size: 12px;
+    }
+  }
+
+  .satisfaction-btn__intro {
+    font-size: 15px;
+  }
+
+  .satisfaction-btn__benefits {
+    gap: 16px;
+
+    span {
+      font-size: 14px;
+    }
   }
 }
 
+// ======================================================
 // RESPONSIVE : TABLETTES
+// ======================================================
+
 @media (max-width: 768px) {
-  .form-container {
+  .satisfaction-btn {
     padding: $spacing-lg;
   }
 }
 
+// ======================================================
 // RESPONSIVE : MOBILES
+// ======================================================
+
 @media (max-width: 600px) {
   .google-review-btn {
     padding: 16px;
@@ -598,7 +651,6 @@ $form-width: 560px;
     }
   }
 
-  // Hide secondary information on small screens
   .google-review-btn__intro,
   .google-review-btn__benefits,
   .google-review-btn__note {
@@ -609,57 +661,46 @@ $form-width: 560px;
     margin: 22px auto;
   }
 
-  .form-container {
+  .satisfaction-btn {
     margin-bottom: 80px;
-    padding: $spacing-lg $spacing-md;
-    border-radius: $border-radius-md;
+    padding: 16px;
+    border-radius: 15px;
 
-    h2 {
-      margin-bottom: $spacing-md;
-      font-size: 23px;
-    }
-  }
+    &__logo {
+      flex-basis: 38px;
+      width: 38px;
+      height: 38px;
 
-  // Stack name fields vertically on mobile
-  .avis-form .name-row {
-    flex-direction: column;
-    gap: $spacing-md;
-  }
-
-  .form-group {
-    gap: 6px;
-
-    label {
-      font-size: 13px;
+      svg {
+        width: 23px;
+        height: 23px;
+      }
     }
 
-    input,
-    select,
-    textarea {
-      padding: 11px;
-      font-size: 13px;
+    &__heading {
+      font-size: 15px;
+
+      small {
+        font-size: 10px;
+      }
     }
 
-    textarea {
-      min-height: 110px;
+    &__intro,
+    &__benefits,
+    &__note {
+      display: none;
     }
-  }
 
-  .star {
-    font-size: 21px;
-  }
-
-  .choice-btn {
-    padding: 9px;
-    font-size: 13px;
-  }
-
-  .btn-submit {
-    padding: 12px;
+    &__bottom {
+      font-size: 12px;
+    }
   }
 }
 
+// ======================================================
 // RESPONSIVE : TRÈS PETITS MOBILES
+// ======================================================
+
 @media (max-width: 350px) {
   .google-review-btn {
     padding: 13px;
@@ -682,11 +723,20 @@ $form-width: 560px;
     }
   }
 
-  .form-container {
-    padding: $spacing-md $spacing-sm;
-  }
+  .satisfaction-btn {
+    padding: 13px;
 
-  .publication-choice {
-    flex-direction: column;
+    &__heading {
+      font-size: 13px;
+
+      small {
+        font-size: 9px;
+      }
+    }
+
+    &__bottom {
+      gap: 6px;
+      font-size: 11px;
+    }
   }
 }

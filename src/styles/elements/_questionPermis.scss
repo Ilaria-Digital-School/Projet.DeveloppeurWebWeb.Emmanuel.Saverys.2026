@@ -1,8 +1,21 @@
 // ==========================================
+// TOKENS TRANSPARENTS & FLUIDES (QUIZ CARTE)
+// ==========================================
+
+$card-vivid: #ff3b77;
+$card-vivid-deep: #b11f4a;
+$card-ink: #ffffff;
+$card-line: rgba(#ffffff, 0.25);
+$card-line-hover: rgba(#ffffff, 0.6);
+$card-sheen: rgba(#ffffff, 0.07);
+$card-sheen-hover: rgba(#ffffff, 0.14);
+$card-glow: rgba(255, 59, 119, 0.34);
+$card-ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+// ==========================================
 // BASE
 // ==========================================
 
-// Uniformisation du calcul des dimensions
 *,
 *::before,
 *::after {
@@ -13,22 +26,20 @@
 // ANIMATION D'ENTRÉE
 // ==========================================
 
-// Apparition progressive des éléments avec un déplacement vertical
-// Shared entrance animation for the main quiz components
 .permis-card-wrapper,
 .permis-container > .permis-filters,
 .permis-search,
 .permis-progresss {
   opacity: 0;
-  transform: translateY(-50px);
-  animation: slideDownEntry 0.6s ease forwards;
-  animation-delay: 0.2s;
+  transform: translateY(-24px);
+  animation: slideDownEntry 0.65s $card-ease forwards;
+  animation-delay: 0.14s;
 }
 
 @keyframes slideDownEntry {
   0% {
     opacity: 0;
-    transform: translateY(-50px);
+    transform: translateY(-24px);
   }
 
   100% {
@@ -47,16 +58,15 @@
   align-items: center;
   justify-content: center;
   min-height: 100dvh;
-  padding-top: 4rem;
-  padding-bottom: 4rem;
+  padding: 4.5rem 1.25rem;
   overflow-x: hidden;
   background: linear-gradient(
     135deg,
     #d12d5d 0%,
     #c92453 60%,
-    #b11f4a 100%
+    #971c41 100%
   );
-  color: white;
+  color: $card-ink;
   font-family:
     system-ui,
     -apple-system,
@@ -68,9 +78,11 @@
 // ==========================================
 
 .permis-progresss {
-  margin-bottom: 2rem;
+  margin-bottom: 2.2rem;
   font-size: 1rem;
   font-weight: 600;
+  letter-spacing: 0.02em;
+  text-shadow: 0 2px 14px rgba(18, 4, 9, 0.25);
 }
 
 // ==========================================
@@ -82,28 +94,31 @@
   justify-content: center;
   width: 100%;
   max-width: 100%;
-  perspective: 1400px;
+  perspective: 1500px;
 }
 
-// Conteneur 3D qui gère la rotation des deux faces
-// The preserve-3d property keeps both card faces in 3D space
 .permis-card {
   position: relative;
   width: 100%;
-  max-width: 520px;
-  height: 300px;
+  max-width: 540px;
+  height: 310px;
   transform-style: preserve-3d;
-  transition: transform 0.8s cubic-bezier(0.4, 0.2, 0.2, 1);
+  transition: transform 0.8s $card-ease;
   cursor: pointer;
 
-  // Retourne la carte pour afficher la face arrière
   &.flipped {
     transform: rotateY(180deg);
   }
 
-  // Désactive la transition lorsque le retournement doit être instantané
   &.no-transition {
     transition: none !important;
+  }
+
+  &:hover .permis-card-face {
+    border-color: $card-line-hover;
+    box-shadow:
+      0 24px 60px rgba(18, 4, 9, 0.34),
+      0 0 28px rgba(#ffffff, 0.1);
   }
 }
 
@@ -117,44 +132,50 @@
   display: flex;
   flex-direction: column;
   justify-content: center;
-  padding: 2rem;
-  border-radius: 22px;
-  background: rgba(255, 255, 255, 0.18);
-  backdrop-filter: blur(12px);
-  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.35);
+  padding: 2.2rem;
+  border: 1px solid $card-line;
+  border-radius: 26px;
+  background: rgba(#ffffff, 0.08);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: 0 22px 54px rgba(18, 4, 9, 0.28);
   text-align: center;
-
-  // Masque la face opposée pendant la rotation 3D
   backface-visibility: hidden;
+  transition:
+    border-color 0.28s ease,
+    box-shadow 0.32s $card-ease,
+    background-color 0.28s ease;
 
   h3 {
-    margin-bottom: 1rem;
+    margin: 0 0 1.1rem;
     font-size: 1.4rem;
-    letter-spacing: 1px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
   }
 
   p {
+    margin: 0;
     font-size: 1.1rem;
-    line-height: 1.6;
+    line-height: 1.65;
     word-wrap: break-word;
   }
 
   .hint {
-    margin-top: 1.5rem;
+    margin-top: 1.6rem;
     font-size: 0.85rem;
-    opacity: 0.8;
+    letter-spacing: 0.02em;
+    opacity: 0.78;
   }
 }
 
-// Face visible au départ
 .permis-front {
-  background: rgba(255, 255, 255, 0.16);
+  background: rgba(#ffffff, 0.07);
 }
 
-// Face arrière, orientée à 180 degrés
 .permis-back {
   transform: rotateY(180deg);
-  background: rgba(255, 255, 255, 0.24);
+  border-color: rgba(#ffffff, 0.36);
+  background: rgba(#ffffff, 0.13);
 }
 
 // ==========================================
@@ -163,22 +184,34 @@
 
 .permis-next-btn {
   max-width: 100%;
-  margin-top: 2.5rem;
+  margin-top: 2.75rem;
   padding: 14px 36px;
-  border: none;
-  border-radius: 50px;
-  background: rgba(255, 255, 255, 0.25);
-  color: white;
+  border: 1px solid rgba(#ffffff, 0.85);
+  border-radius: 999px;
+  background: #ffffff;
+  color: $card-vivid-deep;
   font-size: 1rem;
-  font-weight: 600;
+  font-weight: 700;
+  letter-spacing: 0.02em;
   cursor: pointer;
-  transition: all 0.3s ease;
+  box-shadow:
+    0 0 0 2px rgba($card-vivid, 0.45),
+    0 12px 28px rgba(18, 4, 9, 0.28);
+  transition:
+    transform 0.28s $card-ease,
+    box-shadow 0.32s $card-ease,
+    border-color 0.24s ease;
 
-  // Inversion des couleurs et agrandissement au survol
   &:hover {
-    background: white;
-    color: #b11f4a;
-    transform: scale(1.05);
+    transform: translateY(-2px);
+    border-color: $card-ink;
+    box-shadow:
+      0 0 0 3px rgba($card-vivid, 0.62),
+      0 18px 36px rgba(18, 4, 9, 0.36);
+  }
+
+  &:active {
+    transform: translateY(0) scale(0.98);
   }
 }
 
@@ -187,21 +220,50 @@
 // ==========================================
 
 .permis-end {
+  max-width: 520px;
+  padding: 2.5rem 2rem;
+  border: 1px solid $card-line;
+  border-radius: 26px;
+  background: rgba(#ffffff, 0.07);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
   text-align: center;
 
   h1 {
-    margin-bottom: 1rem;
-    font-size: 2.5rem;
+    margin: 0 0 1rem;
+    font-size: 2.4rem;
+    letter-spacing: -0.01em;
+  }
+
+  p {
+    margin: 0;
+    line-height: 1.6;
+    opacity: 0.9;
   }
 
   button {
     max-width: 100%;
     margin-top: 2rem;
     padding: 14px 36px;
-    border: none;
-    border-radius: 50px;
-    font-weight: 600;
+    border: 1px solid rgba(#ffffff, 0.85);
+    border-radius: 999px;
+    background: #ffffff;
+    color: $card-vivid-deep;
+    font-weight: 700;
     cursor: pointer;
+    box-shadow:
+      0 0 0 2px rgba($card-vivid, 0.42),
+      0 10px 24px rgba(18, 4, 9, 0.25);
+    transition:
+      transform 0.26s $card-ease,
+      box-shadow 0.3s $card-ease;
+
+    &:hover {
+      transform: translateY(-2px);
+      box-shadow:
+        0 0 0 3px rgba($card-vivid, 0.6),
+        0 14px 30px rgba(18, 4, 9, 0.32);
+    }
   }
 }
 
@@ -214,21 +276,46 @@
   flex-wrap: wrap;
   justify-content: center;
   gap: 10px;
-  margin-bottom: 1rem;
+  margin-bottom: 1.6rem;
 
   button {
-    padding: 8px 16px;
-    border: none;
-    border-radius: 20px;
-    background: rgba(255, 255, 255, 0.2);
-    color: white;
+    padding: 9px 20px;
+    border: 1px solid $card-line;
+    border-radius: 999px;
+    background: rgba(#ffffff, 0.04);
+    color: $card-ink;
+    font-size: 0.92rem;
     font-weight: 600;
+    letter-spacing: 0.02em;
     cursor: pointer;
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    transition:
+      background-color 0.25s $card-ease,
+      border-color 0.25s $card-ease,
+      color 0.22s ease,
+      box-shadow 0.28s $card-ease,
+      transform 0.22s $card-ease;
 
-    // Mise en évidence du filtre sélectionné
     &.active {
-      background: white;
-      color: #b11f4a;
+      border-color: #ffffff;
+      background: #ffffff;
+      color: $card-vivid-deep;
+      font-weight: 700;
+      box-shadow:
+        0 0 0 2px rgba($card-vivid, 0.42),
+        0 8px 24px rgba(18, 4, 9, 0.25);
+    }
+
+    &:not(.active):hover {
+      transform: translateY(-1px);
+      border-color: $card-line-hover;
+      background: $card-sheen;
+      box-shadow: 0 0 18px rgba(#ffffff, 0.14);
+    }
+
+    &:not(.active):active {
+      transform: scale(0.97);
     }
   }
 }
@@ -241,21 +328,36 @@
   display: block;
   width: 100%;
   max-width: 420px;
-  margin: 0 auto 1rem;
-  padding: 12px 18px;
-  border-top: none;
-  border-bottom: none;
-  border-left: solid 2px #f3f3f3;
-  border-right: solid 2px #f3f3f3;
-  background: transparent;
-  color: #f3f3f3;
-  font-size: 16px;
+  margin: 0 auto 1.75rem;
+  padding: 12px 22px;
+  border: 1px solid $card-line;
+  border-radius: 999px;
+  background: rgba(#ffffff, 0.05);
+  color: $card-ink;
+  font-size: 15px;
   text-align: center;
   outline: none;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  transition:
+    border-color 0.24s ease,
+    background-color 0.24s ease,
+    box-shadow 0.28s $card-ease;
 
   &::placeholder {
-    color: #f3f3f3;
-    opacity: 0.8;
+    color: rgba(#ffffff, 0.75);
+  }
+
+  &:hover {
+    border-color: rgba(#ffffff, 0.42);
+  }
+
+  &:focus {
+    border-color: #ffffff;
+    background: rgba(#ffffff, 0.1);
+    box-shadow:
+      0 0 0 2px rgba($card-vivid, 0.35),
+      0 0 22px $card-glow;
   }
 }
 
@@ -267,21 +369,31 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  margin-top: 1.5rem;
+  margin-top: 2rem;
+  padding: 11px;
+  border: 1px solid $card-line;
+  border-radius: 999px;
+  background: $card-sheen;
   cursor: pointer;
-  transition: transform 0.3s ease;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  transition:
+    transform 0.55s $card-ease,
+    border-color 0.24s ease,
+    background-color 0.24s ease,
+    box-shadow 0.28s $card-ease;
 
-  // Rotation complète de l'icône au survol
   &:hover {
     transform: rotate(360deg);
-    transition: transform 0.6s ease;
-    color: #c92453;
+    border-color: $card-line-hover;
+    background: $card-sheen-hover;
+    box-shadow: 0 0 20px $card-glow;
   }
 
   svg {
-    width: 36px;
-    height: 36px;
-    stroke: white;
+    width: 28px;
+    height: 28px;
+    stroke: $card-ink;
   }
 }
 
@@ -290,13 +402,18 @@
 // ==========================================
 
 @media (max-width: 550px) {
+  .permis-container {
+    padding: 3rem 1rem;
+  }
+
   .permis-card {
-    height: 260px;
-    margin: 10px;
+    height: 270px;
+    margin: 0 6px;
   }
 
   .permis-card-face {
-    padding: 1.2rem;
+    padding: 1.4rem;
+    border-radius: 22px;
 
     h3 {
       font-size: 1.2rem;
@@ -310,7 +427,7 @@
   .permis-next-btn {
     width: 90%;
     max-width: 100%;
-    border: none;
+    margin-top: 2.2rem;
   }
 }
 
@@ -320,12 +437,12 @@
 
 @media (min-width: 768px) {
   .permis-card {
-    max-width: 600px;
-    height: 340px;
+    max-width: 620px;
+    height: 350px;
   }
 
   .permis-card-face {
-    padding: 2.5rem;
+    padding: 2.6rem;
 
     h3 {
       font-size: 1.5rem;

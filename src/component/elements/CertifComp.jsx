@@ -27,7 +27,7 @@ const CertifComp = () => {
           <div className="google">
             <div className="google__top">
               <img src={googleLogo} alt="Logo Google" />
-              <span>4.9 / 5</span>
+              <span>5 / 5</span>
               <span className="stars">★★★★★</span>
             </div>
 

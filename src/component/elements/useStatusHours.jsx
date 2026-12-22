@@ -475,7 +475,7 @@ const UseStatusHours = () => {
           rel="noopener noreferrer"
         />
         <StatusLink
-          href="/login"
+          href="/AuthPage"
           type="login"
           label="Se connecter"
           shortLabel="Connexion"

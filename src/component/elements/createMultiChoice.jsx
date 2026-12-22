@@ -2,8 +2,6 @@
 import React from "react";
 import PdfReg from "/PDF/questions-verifications.pdf";
 import laboImg from "../../assets/labo.png";
-import quizzAca from "../../assets/quizzAca.png";
-import quizzSynth from "../../assets/quizzSynth.png";
 import laboImgStudent from "../../assets/laboImgStudent.png";
 import useDocumentMeta from "../useDocumentMeta";
 
@@ -34,39 +32,6 @@ const CreateMultiChoice = () => {
     },
   ];
 
-  // Méthodes de quiz disponibles.
-  const quizMethods = [
-    {
-      id: "academic",
-      method: "MÉTHODE 01",
-      title: "Quiz Méthode Académique",
-      image: quizzAca,
-      imageAlt: "Aperçu du quiz méthode académique",
-      features: [
-        "100 séries · 3 questions par série",
-        "300 questions et 300 réponses exactes",
-        "Formulation officielle identique",
-        "Apprentissage précis et académique",
-      ],
-      buttonLabel: "Accéder au Quiz Académique",
-      href: "/quiz-academique",
-    },
-    {
-      id: "synthesis",
-      method: "MÉTHODE 02",
-      title: "Quiz Méthode Synthèse",
-      image: quizzSynth,
-      imageAlt: "Aperçu du quiz méthode synthèse",
-      features: [
-        "158 questions optimisées",
-        "142 doublons ou questions similaires supprimés",
-        "Notions identiques couvertes",
-        "Apprentissage rapide et efficace",
-      ],
-      buttonLabel: "Accéder au Quiz Synthèse",
-      href: "/quiz-synthese",
-    },
-  ];
 
   // Référencement de la page.
   useDocumentMeta({
@@ -84,9 +49,8 @@ const CreateMultiChoice = () => {
         <h1>Choisissez votre méthode d’apprentissage</h1>
 
         <p>
-          Nous proposons trois façons de préparer efficacement les questions
-          du permis : un laboratoire d'entraînement et deux formats de quiz
-          adaptés à différents profils d’apprentissage.
+          Nous proposons des façons de préparer efficacement les questions
+          du permis : un laboratoire d'entraînement comprenant différents profils d’apprentissage et un pdf officiel. <br />
           <strong> Totalement gratuit.</strong>
         </p>
 
@@ -180,55 +144,6 @@ const CreateMultiChoice = () => {
             </a>
           </div>
         </section>
-
-        {/* QUIZ ACADÉMIQUE ET QUIZ SYNTHÈSE */}
-        <div className="multiChoice-bottom">
-          {quizMethods.map((quiz) => (
-            // Toute la carte est cliquable.
-            <a
-              key={quiz.id}
-              href={quiz.href}
-              className={`multiChoice-card multiChoice-card--quiz multiChoice-card--${quiz.id}`}
-              aria-label={`Accéder à ${quiz.title}`}
-            >
-              <div className="multiChoice-quiz-header">
-                <span className="multiChoice-section-tag">
-                  {quiz.method}
-                </span>
-
-                <h3>{quiz.title}</h3>
-              </div>
-
-              <div className="multiChoice-card__body">
-                {/* Aperçu visuel du quiz. */}
-                <div className="multiChoice-card__visual">
-                  <img
-                    src={quiz.image}
-                    alt={quiz.imageAlt}
-                    className="multiChoice-image"
-                    loading="lazy"
-                  />
-                </div>
-
-                <div className="multiChoice-card__info">
-                  <div className="card-content">
-                    {quiz.features.map((feature, index) => (
-                      <p key={`${quiz.id}-feature-${index}`}>
-                        {feature}
-                      </p>
-                    ))}
-                  </div>
-
-                  {/* Bouton visuel : la carte entière est déjà cliquable. */}
-                  <span className="multiChoice-btn secondary">
-                    {quiz.buttonLabel}
-                    <span aria-hidden="true"> →</span>
-                  </span>
-                </div>
-              </div>
-            </a>
-          ))}
-        </div>
       </div>
     </main>
   );

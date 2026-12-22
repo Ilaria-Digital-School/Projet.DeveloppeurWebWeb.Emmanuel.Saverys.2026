@@ -1,5 +1,4 @@
 import React from 'react';
-import PropTypes from 'prop-types';
 import { X } from 'lucide-react';
 
 //last -v 
@@ -18,12 +17,6 @@ const CreateMethodes = ({ type, content, onClose }) => {
       </div>
     </div>
   );
-};
-
-CreateMethodes.propTypes = { // Définit les types de propriétés attendues par le composant.
-  type: PropTypes.string.isRequired, 
-  content: PropTypes.string.isRequired,
-  onClose: PropTypes.func, 
 };
 
 export default CreateMethodes;

@@ -1,0 +1,1633 @@
+@use "../variables" as *;
+@use "../mixins" as *;
+
+// ======================================================
+// 1. AUTH PAGE — STRUCTURE GÉNÉRALE
+// ======================================================
+
+.auth-page {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 74px 24px;
+  margin-bottom: -4rem;
+  overflow: hidden;
+  isolation: isolate;
+  background:
+    radial-gradient(ellipse at 12% 18%, rgba($primary-color, 0.13), transparent 32%),
+    radial-gradient(ellipse at 88% 78%, rgba($primary-color-medium, 0.12), transparent 34%),
+    radial-gradient(ellipse at 52% 105%, rgba($primary-color, 0.07), transparent 45%),
+    $surface-color;
+  font-family: $font-primary;
+  color: $text-color;
+
+  &::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    width: 850px;
+    height: 850px;
+    top: -510px;
+    left: -290px;
+    border: 1px solid rgba($primary-color, 0.12);
+    border-radius: 42% 58% 65% 35% / 45% 40% 60% 55%;
+    transform: rotate(-24deg);
+    box-shadow:
+      0 0 0 35px rgba($primary-color, 0.025),
+      0 0 0 85px rgba($primary-color, 0.018);
+  }
+
+  &::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    width: 700px;
+    height: 500px;
+    right: -310px;
+    bottom: -270px;
+    border-radius: 50%;
+    background: linear-gradient(
+      135deg,
+      rgba($primary-color, 0.10),
+      rgba($primary-color-medium, 0.025)
+    );
+    transform: rotate(-25deg);
+  }
+}
+
+// FOND GRAPHIQUE
+
+.auth-background {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background-image: radial-gradient(
+    rgba($primary-color, 0.16) 1px,
+    transparent 1px
+  );
+  background-size: 27px 27px;
+  opacity: 0.28;
+
+  &::before {
+    content: "";
+    position: absolute;
+    width: 650px;
+    height: 650px;
+    top: 8%;
+    right: -340px;
+    border: 35px solid rgba($primary-color, 0.045);
+    border-radius: 48%;
+    transform: rotate(-35deg);
+    box-shadow:
+      0 0 0 2px rgba($primary-color, 0.08),
+      0 0 0 42px rgba($primary-color, 0.025);
+  }
+
+  &::after {
+    content: "";
+    position: absolute;
+    width: 500px;
+    height: 5px;
+    left: -130px;
+    bottom: 17%;
+    background: repeating-linear-gradient(
+      90deg,
+      rgba($primary-color, 0.22) 0 24px,
+      transparent 24px 43px
+    );
+    transform: rotate(-35deg);
+    border-radius: $border-radius-full;
+  }
+}
+
+// ÉLÉMENTS DÉCORATIFS
+
+.auth-decoration {
+  position: absolute;
+  display: block;
+  border: 1px solid rgba($primary-color, 0.15);
+  border-radius: $border-radius-full;
+  pointer-events: none;
+}
+
+.auth-decoration-one {
+  width: 320px;
+  height: 320px;
+  top: 13%;
+  left: -180px;
+  box-shadow:
+    0 0 0 22px rgba($primary-color, 0.025),
+    0 0 0 45px rgba($primary-color, 0.018);
+}
+
+.auth-decoration-two {
+  width: 210px;
+  height: 210px;
+  right: 7%;
+  bottom: 8%;
+  border-color: rgba($primary-color, 0.12);
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 16px;
+    border: 1px dashed rgba($primary-color, 0.2);
+    border-radius: inherit;
+  }
+}
+
+.auth-decoration-three {
+  width: 75px;
+  height: 75px;
+  top: 22%;
+  right: 19%;
+  background: rgba($primary-color, 0.055);
+  border: none;
+  transform: rotate(45deg);
+  border-radius: 18px;
+}
+
+// CONTENEUR PRINCIPAL
+
+.auth-container {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  width: 100%;
+  max-width: 620px;
+  margin: auto;
+  transition: max-width $transition-base;
+
+  // Agrandissement pour le dossier d'inscription auto-école.
+  &:has(.auth-auto-ecole) {
+    max-width: 1120px;
+  }
+}
+
+// RETOUR AU SITE
+
+.auth-back {
+  grid-column: 1;
+  grid-row: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-self: start;
+  gap: 10px;
+  width: fit-content;
+  margin: 0 0 22px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: $text-muted;
+  font-family: $font-primary;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: color $transition-hover, transform $transition-hover;
+
+  svg {
+    font-size: 12px;
+    transition: transform $transition-hover;
+  }
+
+  &:hover {
+    color: $primary-color;
+    transform: translateX(-2px);
+
+    svg {
+      transform: translateX(-3px);
+    }
+  }
+
+  &:focus-visible {
+    outline: 2px solid $primary-color;
+    outline-offset: 4px;
+    border-radius: $border-radius-sm;
+  }
+}
+
+// IDENTITÉ ECSR RAFA
+
+.auth-brand {
+  grid-column: 2;
+  grid-row: 1;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 11px;
+  margin: 0 0 22px;
+}
+
+.auth-brand-icon {
+  position: relative;
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  border-radius: 14px;
+  background: $primary-gradient;
+  color: $text-light;
+  font-size: 20px;
+  box-shadow:
+    0 5px 13px rgba($primary-color, 0.22),
+    inset 0 1px 0 rgba($text-light, 0.25);
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset: -4px;
+    border: 1px solid rgba($primary-color, 0.18);
+    border-radius: 17px;
+  }
+}
+
+.auth-brand-text {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+
+  span {
+    font-size: 18px;
+    font-weight: 800;
+    letter-spacing: 0.3px;
+    white-space: nowrap;
+  }
+
+  small {
+    color: $text-muted;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+    white-space: nowrap;
+  }
+}
+
+// CARTE PRINCIPALE / BOÎTE DE DIALOGUE
+
+.auth-card {
+  position: relative;
+  grid-column: 1 / -1;
+  grid-row: 2;
+  min-width: 0;
+  padding: 43px 46px 32px;
+  background: rgba($text-light, 0.97);
+  border: 1px solid rgba($primary-color, 0.10);
+  border-radius: $border-radius-xl;
+  box-shadow:
+    0 28px 75px rgba($text-color, 0.09),
+    0 6px 20px rgba($text-color, 0.04),
+    inset 0 1px 0 $text-light;
+  transition: padding $transition-base;
+
+  &::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 46px;
+    right: 46px;
+    height: 4px;
+    border-radius: 0 0 $border-radius-full $border-radius-full;
+    background: $primary-gradient;
+  }
+
+  // Carte plus spacieuse pour le dossier auto-école.
+  &:has(.auth-auto-ecole) {
+    padding: 46px 58px 38px;
+  }
+
+  &:has(.auth-auto-ecole)::before {
+    left: 58px;
+    right: 58px;
+  }
+}
+
+// EN-TÊTE
+
+.auth-header {
+  position: relative;
+  margin-bottom: 32px;
+  text-align: center;
+
+  .auth-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    margin-bottom: 16px;
+    color: $primary-color;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2.2px;
+
+    &::before,
+    &::after {
+      content: "";
+      width: 21px;
+      height: 1px;
+      background: rgba($primary-color, 0.45);
+    }
+  }
+
+  h1 {
+    margin: 0;
+    color: $text-color;
+    font-size: clamp(29px, 5vw, 35px);
+    line-height: 1.2;
+    font-weight: 800;
+    letter-spacing: -0.9px;
+
+    span {
+      color: $primary-color;
+    }
+  }
+
+  p {
+    max-width: 430px;
+    margin: 13px auto 0;
+    color: $text-muted;
+    font-size: 14px;
+    line-height: 1.65;
+  }
+}
+
+// ONGLETS
+
+.auth-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 7px;
+  padding: 6px;
+  margin-bottom: 31px;
+  background: $surface-color;
+  border: 1px solid rgba($text-color, 0.035);
+  border-radius: 13px;
+
+  button {
+    min-height: 49px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 15px;
+    border: 1px solid transparent;
+    border-radius: 9px;
+    background: transparent;
+    color: $text-muted;
+    font-family: $font-primary;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    transition:
+      background $transition-hover,
+      color $transition-hover,
+      box-shadow $transition-hover,
+      border-color $transition-hover,
+      transform $transition-hover;
+
+    &.active {
+      background: $text-light;
+      color: $primary-color;
+      border-color: rgba($primary-color, 0.09);
+      box-shadow:
+        0 3px 9px rgba($text-color, 0.055),
+        inset 0 0 0 1px rgba($primary-color, 0.025);
+    }
+
+    &:hover:not(.active) {
+      color: $primary-color;
+      background: rgba($text-light, 0.65);
+    }
+
+    &:active {
+      transform: scale(0.985);
+    }
+
+    &:focus-visible {
+      outline: 2px solid $primary-color;
+      outline-offset: 2px;
+    }
+  }
+}
+
+// FORMULAIRES COMMUNS
+
+.auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  min-width: 0;
+}
+
+.auth-name-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.auth-field {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+
+  label {
+    color: $text-color;
+    font-size: 14px;
+    font-weight: 700;
+  }
+}
+
+// CHAMPS DE SAISIE
+
+.auth-input-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-width: 0;
+
+  input {
+    width: 100%;
+    min-width: 0;
+    height: 53px;
+    padding: 0 47px;
+    border: 1px solid $border-color;
+    border-radius: 10px;
+    outline: none;
+    background: $surface-color;
+    color: $text-color;
+    font-family: $font-primary;
+    font-size: 14px;
+    font-weight: 500;
+    transition:
+      border-color $transition-hover,
+      box-shadow $transition-hover,
+      background $transition-hover;
+
+    &::placeholder {
+      color: $text-muted;
+      font-size: 13px;
+      font-weight: 400;
+    }
+
+    &:hover:not(:focus) {
+      border-color: rgba($text-color, 0.3);
+      background: $text-light;
+    }
+
+    &:focus {
+      border-color: $primary-color;
+      background: $text-light;
+      box-shadow:
+        0 0 0 4px rgba($primary-color, 0.085),
+        0 3px 8px rgba($primary-color, 0.035);
+    }
+  }
+}
+
+.auth-input-icon {
+  position: absolute;
+  left: 17px;
+  z-index: 1;
+  color: $text-muted;
+  font-size: 15px;
+  pointer-events: none;
+  transition: color $transition-hover;
+
+  .auth-input-wrapper:focus-within & {
+    color: $primary-color;
+  }
+}
+
+// MOTS DE PASSE
+
+.auth-password-toggle {
+  position: absolute;
+  right: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px;
+  border: none;
+  background: transparent;
+  color: $text-muted;
+  font-size: 15px;
+  cursor: pointer;
+  transition: color $transition-hover, transform $transition-hover;
+
+  &:hover {
+    color: $primary-color;
+    transform: scale(1.08);
+  }
+
+  &:focus-visible {
+    outline: 2px solid $primary-color;
+    outline-offset: 2px;
+    border-radius: $border-radius-sm;
+  }
+}
+
+.auth-hint {
+  color: $text-muted;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+// ERREURS
+
+.auth-error {
+  padding: 13px 15px;
+  border: 1px solid rgba($error-color, 0.17);
+  border-radius: 9px;
+  background: rgba($error-color, 0.06);
+  color: $error-color;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+// BOUTON PRINCIPAL
+
+.auth-submit {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  min-height: 54px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 13px;
+  margin-top: 3px;
+  padding: 0 24px;
+  border: none;
+  border-radius: 10px;
+  background: $primary-gradient;
+  color: $text-light;
+  font-family: $font-primary;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow:
+    0 7px 18px rgba($primary-color, 0.21),
+    inset 0 1px 0 rgba($text-light, 0.2);
+  transition: transform $transition-hover, box-shadow $transition-hover;
+
+  &::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -110%;
+    width: 70%;
+    height: 100%;
+    background: linear-gradient(
+      110deg,
+      transparent,
+      rgba($text-light, 0.18),
+      transparent
+    );
+    transform: skewX(-20deg);
+    transition: left 550ms ease;
+  }
+
+  span,
+  svg {
+    position: relative;
+    z-index: 1;
+  }
+
+  svg {
+    font-size: 14px;
+    transition: transform $transition-hover;
+  }
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow:
+      0 11px 25px rgba($primary-color, 0.28),
+      inset 0 1px 0 rgba($text-light, 0.2);
+
+    &::before {
+      left: 130%;
+    }
+
+    svg {
+      transform: translateX(4px);
+    }
+  }
+
+  &:active {
+    transform: translateY(0);
+  }
+
+  &:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+    transform: none;
+  }
+
+  &:focus-visible {
+    outline: 3px solid rgba($primary-color, 0.3);
+    outline-offset: 3px;
+  }
+}
+
+// CONDITIONS
+
+.auth-terms {
+  margin: -5px 0 0;
+  color: $text-muted;
+  font-size: 12px;
+  line-height: 1.6;
+  text-align: center;
+}
+
+// SÉCURITÉ
+
+.auth-footer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  margin-top: 29px;
+  padding-top: 21px;
+  border-top: 1px solid $border-color;
+
+  svg {
+    flex-shrink: 0;
+    color: $success-color;
+    font-size: 15px;
+  }
+
+  span {
+    color: $text-muted;
+    font-size: 12px;
+    font-weight: 500;
+  }
+}
+
+// COPYRIGHT
+
+.auth-copyright {
+  grid-column: 1 / -1;
+  grid-row: 3;
+  margin: 25px 0 0;
+  color: $text-muted;
+  font-size: 11px;
+  font-weight: 500;
+  text-align: center;
+}
+
+
+// ======================================================
+// 2. INSCRIPTIONSITE — CHOIX ET INSCRIPTION AU SITE
+// ======================================================
+
+// CHOIX DU TYPE D'INSCRIPTION
+
+.auth-choice {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.auth-choice-card {
+  width: 100%;
+  min-width: 0;
+  display: grid;
+  grid-template-columns: 46px minmax(0, 1fr) 18px;
+  align-items: center;
+  gap: 16px;
+  padding: 20px;
+  border: 1px solid rgba($primary-color, 0.13);
+  border-radius: 14px;
+  background: $text-light;
+  color: $text-color;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    border-color $transition-hover,
+    background $transition-hover,
+    box-shadow $transition-hover,
+    transform $transition-hover;
+
+  &:hover {
+    transform: translateY(-2px);
+    border-color: rgba($primary-color, 0.4);
+    background: rgba($primary-color, 0.025);
+    box-shadow: 0 9px 22px rgba($primary-color, 0.09);
+
+    .auth-choice-icon {
+      background: $primary-gradient;
+      color: $text-light;
+      transform: scale(1.05);
+    }
+
+    .auth-choice-arrow {
+      color: $primary-color;
+      transform: translateX(4px);
+    }
+  }
+
+  &:focus-visible {
+    outline: 3px solid rgba($primary-color, 0.25);
+    outline-offset: 3px;
+  }
+
+  h3 {
+    margin: 0 0 7px;
+    font-size: 15px;
+    font-weight: 800;
+  }
+
+  p {
+    margin: 0;
+    color: $text-muted;
+    font-size: 12px;
+    line-height: 1.6;
+  }
+}
+
+.auth-choice-icon {
+  width: 46px;
+  height: 46px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 13px;
+  border-radius: 12px;
+  background: rgba($primary-color, 0.09);
+  color: $primary-color;
+  font-size: 20px;
+  transition:
+    background $transition-hover,
+    color $transition-hover,
+    transform $transition-hover;
+}
+
+.auth-choice-arrow {
+  color: $text-muted;
+  font-size: 14px;
+  transition: color $transition-hover, transform $transition-hover;
+}
+
+// RETOUR AUX CHOIX
+
+.auth-form > .auth-back {
+  margin: 0 0 3px;
+  font-size: 12px;
+}
+
+
+// ======================================================
+// 3. INSCRIPTIONAUTOECOLE — DOSSIER ET DOCUMENTS
+// ======================================================
+
+// FORMULAIRE SPÉCIFIQUE
+
+.auth-auto-ecole {
+  width: 100%;
+  gap: 28px;
+
+  .auth-form-intro {
+    padding: 20px 22px;
+    border: 1px solid rgba($primary-color, 0.12);
+    border-radius: 12px;
+    background: linear-gradient(
+      135deg,
+      rgba($primary-color, 0.07),
+      rgba($text-light, 0.95)
+    );
+
+    h2 {
+      margin: 0 0 8px;
+      color: $text-color;
+      font-size: 19px;
+      font-weight: 800;
+      line-height: 1.35;
+    }
+
+    p {
+      margin: 0;
+      color: $text-muted;
+      font-size: 13px;
+      line-height: 1.6;
+    }
+  }
+
+  // Le formulaire utilise toute la largeur de la boîte de dialogue.
+  .auth-name-row {
+    gap: 20px;
+  }
+
+  > .auth-submit {
+    margin-top: 0;
+  }
+}
+
+// SECTIONS DU DOSSIER
+
+.auth-form-section {
+  display: flex;
+  flex-direction: column;
+  gap: 19px;
+  min-width: 0;
+  padding: 25px;
+  border: 1px solid rgba($primary-color, 0.10);
+  border-radius: 14px;
+  background: $text-light;
+
+  h3 {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0;
+    padding-bottom: 15px;
+    border-bottom: 1px solid $border-color;
+    color: $text-color;
+    font-size: 16px;
+    font-weight: 800;
+
+    &::before {
+      content: "";
+      width: 4px;
+      height: 20px;
+      flex-shrink: 0;
+      border-radius: 4px;
+      background: $primary-gradient;
+    }
+  }
+
+  > p {
+    margin: 0;
+    color: $text-muted;
+    font-size: 13px;
+    line-height: 1.6;
+  }
+
+  .auth-name-row {
+    gap: 18px;
+  }
+
+  .auth-field {
+    gap: 9px;
+  }
+
+  .auth-field > input:not([type="checkbox"]):not([type="radio"]):not([type="file"]) {
+    width: 100%;
+    min-width: 0;
+    height: 50px;
+    padding: 0 15px;
+    border: 1px solid $border-color;
+    border-radius: 9px;
+    outline: none;
+    background: $surface-color;
+    color: $text-color;
+    font-family: $font-primary;
+    font-size: 14px;
+    transition:
+      border-color $transition-hover,
+      box-shadow $transition-hover,
+      background $transition-hover;
+
+    &:focus {
+      border-color: $primary-color;
+      background: $text-light;
+      box-shadow: 0 0 0 4px rgba($primary-color, 0.08);
+    }
+
+    &::placeholder {
+      color: $text-muted;
+    }
+  }
+}
+
+// GRILLE DES DOCUMENTS
+
+.auth-documents-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  min-width: 0;
+}
+
+// DOCUMENTS À FOURNIR
+
+.auth-document-field {
+  min-width: 0;
+  padding: 17px;
+  border: 1px solid rgba($primary-color, 0.10);
+  border-radius: 11px;
+  background: rgba($primary-color, 0.025);
+  transition:
+    border-color $transition-hover,
+    background $transition-hover;
+
+  &:hover {
+    border-color: rgba($primary-color, 0.25);
+    background: rgba($primary-color, 0.045);
+  }
+
+  label {
+    display: block;
+    margin-bottom: 10px;
+    color: $text-color;
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.5;
+  }
+
+  label span {
+    color: $primary-color;
+  }
+
+  .auth-hint {
+    display: block;
+    margin-top: 8px;
+    font-size: 11px;
+  }
+
+  .auth-input-wrapper {
+    min-width: 0;
+
+    input[type="file"] {
+      display: block;
+      width: 100%;
+      min-width: 0;
+      min-height: 46px;
+      height: auto;
+      padding: 10px;
+      border: 1px dashed rgba($primary-color, 0.35);
+      border-radius: 8px;
+      background: $text-light;
+      color: $text-muted;
+      font-family: $font-primary;
+      font-size: 12px;
+      cursor: pointer;
+
+      &::file-selector-button {
+        margin-right: 10px;
+        padding: 8px 11px;
+        border: none;
+        border-radius: 6px;
+        background: rgba($primary-color, 0.10);
+        color: $primary-color;
+        font-family: $font-primary;
+        font-size: 11px;
+        font-weight: 700;
+        cursor: pointer;
+        transition:
+          background $transition-hover,
+          color $transition-hover;
+      }
+
+      &::file-selector-button:hover {
+        background: $primary-color;
+        color: $text-light;
+      }
+
+      &:focus {
+        outline: 2px solid rgba($primary-color, 0.2);
+        outline-offset: 2px;
+      }
+    }
+
+    .auth-input-icon {
+      display: none;
+    }
+  }
+}
+
+// CASES À COCHER ET OPTIONS DE RÈGLEMENT
+
+.auth-checkbox {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 14px;
+  border: 1px solid rgba($primary-color, 0.10);
+  border-radius: 9px;
+  background: rgba($primary-color, 0.025);
+  color: $text-color;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.6;
+  cursor: pointer;
+  transition:
+    border-color $transition-hover,
+    background $transition-hover;
+
+  &:hover {
+    border-color: rgba($primary-color, 0.35);
+    background: rgba($primary-color, 0.055);
+  }
+
+  input {
+    width: 17px;
+    height: 17px;
+    flex-shrink: 0;
+    margin: 2px 0 0;
+    accent-color: $primary-color;
+    cursor: pointer;
+  }
+}
+
+.auth-payment-options {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+// INFORMATION COMPLÉMENTAIRE
+
+.auth-info {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 15px;
+  border: 1px solid rgba($primary-color, 0.13);
+  border-radius: 9px;
+  background: rgba($primary-color, 0.07);
+  color: $text-color;
+  font-size: 12px;
+  line-height: 1.6;
+
+  svg {
+    flex-shrink: 0;
+    margin-top: 2px;
+    color: $primary-color;
+    font-size: 16px;
+  }
+}
+
+// ======================================================
+// PROTECTION DES DONNÉES - RGPD
+// ======================================================
+
+.auth-rgpd-section {
+  gap: 14px;
+
+  h3 {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+
+    svg {
+      color: #d12d5d;
+      font-size: 17px;
+    }
+  }
+}
+
+.auth-rgpd-checkbox {
+  padding: 13px 15px;
+  border: 1px solid #eee9ed;
+  border-radius: 10px;
+  background: #fff;
+  align-items: flex-start;
+  gap: 11px;
+
+  input {
+    flex-shrink: 0;
+    margin-top: 3px;
+    accent-color: #d12d5d;
+    cursor: pointer;
+  }
+
+  span {
+    font-size: 13px;
+    line-height: 1.6;
+    color: #29232a;
+
+    strong {
+      color: #d12d5d;
+    }
+  }
+
+  &:hover {
+    border-color: rgba(209, 45, 93, 0.4);
+  }
+}
+
+// Bouton En savoir plus
+.auth-rgpd-more {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  gap: 8px;
+  padding: 5px 0;
+  border: none;
+  background: transparent;
+  color: #d12d5d;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: color 0.2s ease;
+
+  &:hover {
+    color: #b11f4a;
+  }
+
+  svg {
+    font-size: 13px;
+  }
+
+  .is-open {
+    transform: rotate(180deg);
+  }
+
+  svg:last-child {
+    transition: transform 0.2s ease;
+  }
+}
+
+// Informations complémentaires
+.auth-rgpd-details {
+  padding: 14px 16px;
+  border-left: 3px solid #d12d5d;
+  border-radius: 0 9px 9px 0;
+  background: #fff2f6;
+
+  p {
+    margin: 0 0 10px;
+    color: #625962;
+    font-size: 12px;
+    line-height: 1.7;
+
+    &:last-of-type {
+      margin-bottom: 12px;
+    }
+  }
+
+  a {
+    display: inline-block;
+    color: #d12d5d;
+    font-size: 12px;
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+
+    &:hover {
+      color: #b11f4a;
+    }
+  }
+}
+
+// Responsive
+@media (max-width: 576px) {
+  .auth-rgpd-checkbox {
+    padding: 11px 12px;
+
+    span {
+      font-size: 12px;
+    }
+  }
+
+  .auth-rgpd-details {
+    padding: 12px;
+  }
+}
+// ======================================================
+// 4. RESPONSIVE — TABLETTES
+// ======================================================
+
+@media (max-width: 900px) {
+  .auth-container {
+    max-width: 680px;
+
+    &:has(.auth-auto-ecole) {
+      max-width: 760px;
+    }
+  }
+
+  .auth-card:has(.auth-auto-ecole) {
+    padding: 38px 35px 32px;
+
+    &::before {
+      left: 35px;
+      right: 35px;
+    }
+  }
+
+  .auth-form-section {
+    padding: 21px;
+  }
+
+  .auth-documents-grid {
+    gap: 13px;
+  }
+
+  .auth-document-field {
+    padding: 14px;
+  }
+}
+
+
+// ======================================================
+// 5. RESPONSIVE — PETITS ÉCRANS
+// ======================================================
+
+@media (max-width: 600px) {
+  .auth-page {
+    align-items: flex-start;
+    padding: 55px 20px;
+  }
+
+  .auth-container,
+  .auth-container:has(.auth-auto-ecole) {
+    max-width: 500px;
+  }
+
+  .auth-card {
+    padding: 35px 30px 27px;
+
+    &::before {
+      left: 30px;
+      right: 30px;
+    }
+  }
+
+  .auth-card:has(.auth-auto-ecole) {
+    padding: 30px 23px 26px;
+
+    &::before {
+      left: 23px;
+      right: 23px;
+    }
+  }
+
+  .auth-header {
+    margin-bottom: 27px;
+
+    h1 {
+      font-size: 30px;
+    }
+
+    p {
+      font-size: 13px;
+    }
+  }
+
+  .auth-tabs {
+    margin-bottom: 27px;
+
+    button {
+      min-height: 46px;
+      font-size: 14px;
+    }
+  }
+
+  .auth-form {
+    gap: 19px;
+  }
+
+  .auth-field label {
+    font-size: 13px;
+  }
+
+  .auth-input-wrapper input {
+    height: 50px;
+    font-size: 13px;
+  }
+
+  .auth-submit {
+    min-height: 51px;
+    font-size: 14px;
+  }
+
+  // FORMULAIRE AUTO-ÉCOLE
+
+  .auth-auto-ecole {
+    gap: 21px;
+
+    .auth-form-intro {
+      padding: 16px;
+
+      h2 {
+        font-size: 17px;
+      }
+
+      p {
+        font-size: 12px;
+      }
+    }
+  }
+
+  .auth-form-section {
+    padding: 17px;
+    gap: 15px;
+
+    h3 {
+      font-size: 14px;
+    }
+  }
+
+  .auth-documents-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .auth-document-field {
+    padding: 14px;
+  }
+
+  .auth-checkbox {
+    padding: 12px;
+    font-size: 12px;
+  }
+
+  .auth-info {
+    padding: 13px;
+    font-size: 11px;
+  }
+}
+
+
+// ======================================================
+// 6. RESPONSIVE — MOBILES
+// ======================================================
+
+@media (max-width: 420px) {
+  .auth-page {
+    padding: 45px 14px;
+  }
+
+  .auth-container,
+  .auth-container:has(.auth-auto-ecole) {
+    grid-template-columns: 1fr auto;
+  }
+
+  .auth-back {
+    gap: 7px;
+    margin-bottom: 18px;
+    font-size: 11px;
+  }
+
+  .auth-brand {
+    gap: 8px;
+    margin-bottom: 18px;
+  }
+
+  .auth-brand-icon {
+    width: 35px;
+    height: 35px;
+    border-radius: 11px;
+    font-size: 16px;
+  }
+
+  .auth-brand-text {
+    span {
+      font-size: 14px;
+    }
+
+    small {
+      font-size: 9px;
+    }
+  }
+
+  .auth-card,
+  .auth-card:has(.auth-auto-ecole) {
+    padding: 27px 17px 22px;
+    border-radius: 19px;
+
+    &::before {
+      left: 17px;
+      right: 17px;
+    }
+  }
+
+  .auth-header {
+    margin-bottom: 23px;
+
+    .auth-eyebrow {
+      font-size: 10px;
+      letter-spacing: 1.8px;
+    }
+
+    h1 {
+      font-size: 26px;
+    }
+
+    p {
+      font-size: 12px;
+    }
+  }
+
+  .auth-tabs {
+    padding: 5px;
+    gap: 5px;
+    margin-bottom: 24px;
+
+    button {
+      min-height: 44px;
+      padding: 8px;
+      font-size: 13px;
+    }
+  }
+
+  .auth-form {
+    gap: 17px;
+  }
+
+  .auth-name-row {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+
+  .auth-field {
+    gap: 8px;
+
+    label {
+      font-size: 13px;
+    }
+  }
+
+  .auth-input-wrapper input {
+    height: 48px;
+    padding: 0 42px;
+    font-size: 13px;
+  }
+
+  .auth-input-icon {
+    left: 14px;
+    font-size: 14px;
+  }
+
+  .auth-password-toggle {
+    right: 12px;
+  }
+
+  .auth-submit {
+    min-height: 49px;
+    font-size: 13px;
+  }
+
+  .auth-footer {
+    margin-top: 23px;
+    padding-top: 17px;
+
+    span {
+      font-size: 10px;
+    }
+  }
+
+  .auth-copyright {
+    margin-top: 20px;
+    font-size: 10px;
+  }
+
+  // CHOIX D'INSCRIPTION
+
+  .auth-choice {
+    gap: 11px;
+  }
+
+  .auth-choice-card {
+    grid-template-columns: 38px minmax(0, 1fr) 14px;
+    gap: 11px;
+    padding: 15px;
+
+    h3 {
+      font-size: 13px;
+    }
+
+    p {
+      font-size: 11px;
+    }
+  }
+
+  .auth-choice-icon {
+    width: 38px;
+    height: 38px;
+    padding: 11px;
+    font-size: 16px;
+  }
+
+  // FORMULAIRE AUTO-ÉCOLE
+
+  .auth-auto-ecole {
+    gap: 17px;
+  }
+
+  .auth-form-section {
+    padding: 13px;
+    gap: 13px;
+    border-radius: 11px;
+
+    h3 {
+      font-size: 13px;
+    }
+
+    .auth-name-row {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .auth-document-field {
+    padding: 11px;
+
+    label {
+      font-size: 12px;
+    }
+
+    .auth-input-wrapper input[type="file"] {
+      padding: 9px;
+      font-size: 10px;
+
+      &::file-selector-button {
+        margin-right: 6px;
+        padding: 7px;
+        font-size: 10px;
+      }
+    }
+  }
+
+  .auth-checkbox {
+    padding: 10px;
+    font-size: 11px;
+  }
+
+  .auth-info {
+    padding: 11px;
+    font-size: 10px;
+  }
+}
+
+
+// ======================================================
+// 7. RESPONSIVE — TRÈS PETITS ÉCRANS
+// ======================================================
+
+@media (max-width: 350px) {
+  .auth-page {
+    padding-right: 10px;
+    padding-left: 10px;
+  }
+
+  .auth-back {
+    font-size: 10px;
+  }
+
+  .auth-brand {
+    gap: 6px;
+  }
+
+  .auth-brand-icon {
+    width: 31px;
+    height: 31px;
+  }
+
+  .auth-brand-text {
+    span {
+      font-size: 12px;
+    }
+
+    small {
+      font-size: 8px;
+    }
+  }
+
+  .auth-card,
+  .auth-card:has(.auth-auto-ecole) {
+    padding: 24px 13px 19px;
+  }
+
+  .auth-header h1 {
+    font-size: 24px;
+  }
+
+  .auth-document-field {
+    padding: 9px;
+
+    .auth-input-wrapper input[type="file"] {
+      font-size: 9px;
+
+      &::file-selector-button {
+        font-size: 9px;
+      }
+    }
+  }
+}
+
+
+// ======================================================
+// 8. ACCESSIBILITÉ — MOUVEMENTS RÉDUITS
+// ======================================================
+
+@media (prefers-reduced-motion: reduce) {
+  .auth-page *,
+  .auth-page *::before,
+  .auth-page *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

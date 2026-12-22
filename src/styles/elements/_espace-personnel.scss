@@ -1,0 +1,1381 @@
+
+@use "../variables" as *;
+
+// ======================================================
+// ESPACE PERSONNEL — PALETTE
+// ======================================================
+
+$personnel-primary: #d12d5d;
+$personnel-dark: #b11f4a;
+$personnel-light: #fff2f6;
+$personnel-ink: #29232a;
+$personnel-muted: #85808a;
+$personnel-border: #eee9ed;
+$personnel-background: #f8f7f9;
+$personnel-green: #18845a;
+
+$personnel-radius-sm: 9px;
+$personnel-radius-md: 14px;
+$personnel-radius-lg: 17px;
+
+$personnel-shadow: 0 8px 25px rgba(41, 35, 42, 0.045);
+$personnel-shadow-hover: 0 12px 30px rgba(41, 35, 42, 0.08);
+
+// ======================================================
+// BASE
+// ======================================================
+
+.espace-personnel {
+  width: 100%;
+  min-height: 100vh;
+  padding: 45px 24px 35px;
+  box-sizing: border-box;
+  background: $personnel-background;
+  color: $personnel-ink;
+  font-family: Arial, sans-serif;
+
+  * {
+    box-sizing: border-box;
+  }
+
+  button,
+  input,
+  select,
+  textarea {
+    font: inherit;
+  }
+
+  button {
+    cursor: pointer;
+  }
+
+  button:disabled {
+    cursor: not-allowed;
+  }
+
+  a {
+    color: $personnel-primary;
+  }
+
+  :focus-visible {
+    outline: 3px solid rgba(209, 45, 93, 0.35);
+    outline-offset: 3px;
+  }
+}
+
+.personnel-container {
+  width: 100%;
+  max-width: 1150px;
+  margin: 0 auto;
+}
+
+// ======================================================
+// HEADER
+// ======================================================
+
+.personnel-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 25px;
+  margin-bottom: 32px;
+
+  h1 {
+    margin: 10px 0;
+    font-size: clamp(27px, 4vw, 38px);
+    font-weight: 800;
+    line-height: 1.2;
+  }
+
+  p {
+    max-width: 620px;
+    margin: 0;
+    color: $personnel-muted;
+    font-size: 14px;
+    line-height: 1.7;
+  }
+}
+
+.personnel-eyebrow {
+  display: block;
+  color: $personnel-primary;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+
+.personnel-profile {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+  padding: 12px 17px;
+  border: 1px solid $personnel-border;
+  border-radius: $personnel-radius-md;
+  background: #fff;
+  box-shadow: $personnel-shadow;
+
+  strong,
+  span {
+    display: block;
+  }
+
+  strong {
+    font-size: 13px;
+  }
+
+  span {
+    margin-top: 5px;
+    color: $personnel-muted;
+    font-size: 11px;
+  }
+}
+
+.personnel-avatar {
+  display: grid;
+  width: 43px;
+  height: 43px;
+  flex-shrink: 0;
+  place-items: center;
+  border-radius: 12px;
+  background: $personnel-light;
+  color: $personnel-primary;
+  font-size: 18px;
+  font-weight: 800;
+}
+
+// ======================================================
+// NAVIGATION
+// ======================================================
+
+.personnel-navigation {
+  display: flex;
+  gap: 7px;
+  margin-bottom: 25px;
+  padding: 8px;
+  overflow-x: auto;
+  border: 1px solid $personnel-border;
+  border-radius: $personnel-radius-md;
+  background: #fff;
+  scrollbar-width: thin;
+
+  button {
+    flex-shrink: 0;
+    padding: 12px 18px;
+    border: 0;
+    border-radius: $personnel-radius-sm;
+    background: transparent;
+    color: $personnel-muted;
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+    transition:
+      color 0.2s ease,
+      background 0.2s ease,
+      transform 0.2s ease;
+
+    &:hover {
+      background: $personnel-light;
+      color: $personnel-primary;
+    }
+
+    &.active {
+      background: $personnel-primary;
+      color: #fff;
+    }
+
+    &:active {
+      transform: scale(0.98);
+    }
+  }
+}
+
+// ======================================================
+// MESSAGES
+// ======================================================
+
+.personnel-message {
+  margin-bottom: 20px;
+  padding: 14px 17px;
+  border: 1px solid #f3d9e2;
+  border-radius: 10px;
+  background: $personnel-light;
+  color: $personnel-dark;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.6;
+}
+
+.personnel-message.error,
+.personnel-error {
+  border-color: #f0caca;
+  background: #fff1f1;
+  color: #a52e2e;
+}
+
+.personnel-message.success {
+  border-color: #cce9d9;
+  background: #effaf3;
+  color: $personnel-green;
+}
+
+// ======================================================
+// WELCOME
+// ======================================================
+
+.personnel-welcome {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 25px;
+  margin-bottom: 20px;
+  padding: 32px;
+  border: 1px solid #f4dce4;
+  border-radius: $personnel-radius-lg;
+  background: linear-gradient(120deg, #fff, #fff0f5);
+
+  h2 {
+    margin: 9px 0;
+    font-size: 24px;
+    font-weight: 800;
+  }
+
+  p {
+    margin: 0;
+    color: $personnel-muted;
+    font-size: 13px;
+    line-height: 1.7;
+  }
+}
+
+.personnel-welcome-progress {
+  min-width: 135px;
+  padding: 15px;
+  border-radius: $personnel-radius-md;
+  background: #fff;
+  text-align: center;
+  box-shadow: $personnel-shadow;
+
+  strong,
+  span {
+    display: block;
+  }
+
+  strong {
+    color: $personnel-primary;
+    font-size: 32px;
+  }
+
+  span {
+    margin-top: 5px;
+    color: $personnel-muted;
+    font-size: 10px;
+  }
+}
+
+// ======================================================
+// STATISTIQUES
+// ======================================================
+
+.personnel-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 15px;
+  margin-bottom: 22px;
+}
+
+.personnel-stat {
+  padding: 22px;
+  border: 1px solid $personnel-border;
+  border-radius: $personnel-radius-md;
+  background: #fff;
+  box-shadow: $personnel-shadow;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: $personnel-shadow-hover;
+  }
+
+  > span {
+    color: $personnel-muted;
+    font-size: 12px;
+    font-weight: 600;
+  }
+
+  strong {
+    display: block;
+    margin: 12px 0 6px;
+    font-size: 31px;
+  }
+
+  small {
+    color: $personnel-muted;
+    font-size: 11px;
+  }
+
+  .personnel-stat-name {
+    font-size: 20px;
+  }
+}
+
+// ======================================================
+// SECTIONS
+// ======================================================
+
+.personnel-section {
+  margin-bottom: 22px;
+  padding: 25px;
+  border: 1px solid $personnel-border;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: $personnel-shadow;
+}
+
+.personnel-section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 22px;
+
+  h2 {
+    margin: 7px 0 0;
+    font-size: 20px;
+    font-weight: 800;
+    line-height: 1.3;
+  }
+}
+
+// ======================================================
+// PROCHAINE LEÇON
+// ======================================================
+
+.personnel-next-lesson {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 20px;
+  border: 1px solid $personnel-border;
+  border-radius: 13px;
+  background: #fdfcfd;
+}
+
+.personnel-date-block {
+  display: flex;
+  width: 62px;
+  height: 67px;
+  flex-shrink: 0;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  border-radius: 11px;
+  background: $personnel-light;
+  color: $personnel-primary;
+
+  strong {
+    font-size: 25px;
+  }
+
+  span {
+    font-size: 10px;
+    font-weight: 800;
+    text-transform: uppercase;
+  }
+}
+
+.personnel-lesson-details {
+  flex: 1;
+  min-width: 0;
+
+  strong,
+  span {
+    display: block;
+  }
+
+  strong {
+    margin-bottom: 6px;
+    font-size: 14px;
+  }
+
+  span {
+    margin-top: 4px;
+    color: $personnel-muted;
+    font-size: 11px;
+    line-height: 1.5;
+  }
+}
+
+.personnel-lesson-status {
+  flex-shrink: 0;
+  padding: 8px 11px;
+  border-radius: 30px;
+  background: #eaf7f0;
+  color: $personnel-green;
+  font-size: 10px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+// ======================================================
+// ANNULATION DE LEÇON
+// ======================================================
+
+.personnel-cancel-area {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 16px;
+}
+
+.personnel-cancel-button {
+  padding: 11px 16px;
+  border: 1px solid #f0d1db;
+  border-radius: 9px;
+  background: #fff;
+  color: $personnel-primary;
+  font-size: 12px;
+  font-weight: 700;
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease,
+    transform 0.2s ease;
+
+  &:hover:not(:disabled) {
+    border-color: $personnel-primary;
+    background: $personnel-light;
+  }
+
+  &:active:not(:disabled) {
+    transform: scale(0.98);
+  }
+
+  &:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+}
+
+.personnel-cancel-pending {
+  color: #a56a13;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+// ======================================================
+// ROULETTE — CONTENEUR
+// ======================================================
+
+.personnel-roulette {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 25px;
+  overflow: hidden;
+  margin-bottom: 22px;
+  padding: 30px;
+  border: 1px solid #f3d9e2;
+  border-radius: $personnel-radius-lg;
+  background: linear-gradient(125deg, #fff0f5, #fff 75%);
+
+  h2 {
+    margin: 10px 0;
+    font-size: clamp(20px, 3vw, 25px);
+    font-weight: 800;
+  }
+
+  p {
+    max-width: 550px;
+    color: $personnel-muted;
+    font-size: 13px;
+    line-height: 1.7;
+  }
+}
+
+.personnel-roulette-info {
+  margin: 15px 0;
+  color: $personnel-dark;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.6;
+}
+
+.personnel-roulette-button {
+  padding: 13px 21px;
+  border: 0;
+  border-radius: 9px;
+  background: $personnel-primary;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 800;
+  transition:
+    background 0.2s ease,
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+
+  &:hover:not(:disabled) {
+    transform: translateY(-2px);
+    background: $personnel-dark;
+    box-shadow: 0 5px 15px rgba(209, 45, 93, 0.2);
+  }
+
+  &:active:not(:disabled) {
+    transform: translateY(0);
+  }
+
+  &:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
+}
+
+// ======================================================
+// ROULETTE — ZONE VISUELLE
+// ======================================================
+
+.personnel-roulette-visual {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+// Roue circulaire.
+// Le JSX peut accueillir plusieurs segments alternés.
+// L'animation est déclenchée avec la classe .spinning.
+
+.personnel-wheel {
+  position: relative;
+  display: flex;
+  width: 150px;
+  height: 150px;
+  flex-shrink: 0;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  border: 7px solid #fff;
+  border-radius: 50%;
+  background: conic-gradient(
+    $personnel-primary 0deg 90deg,
+    #fff 90deg 180deg,
+    $personnel-dark 180deg 270deg,
+    #fff2f6 270deg 360deg
+  );
+  color: #fff;
+  box-shadow:
+    0 8px 25px rgba(209, 45, 93, 0.2),
+    inset 0 0 0 2px rgba(255, 255, 255, 0.25);
+
+  span {
+    position: relative;
+    z-index: 2;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 1px;
+  }
+
+  strong {
+    position: relative;
+    z-index: 2;
+    margin: 2px 0;
+    font-size: 39px;
+  }
+}
+
+// Segments de la roue :
+// Les éléments peuvent être positionnés et animés
+// indépendamment selon le JSX.
+
+.personnel-wheel-segment {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding-top: 17px;
+  border-radius: 50%;
+  color: #fff;
+  font-size: 10px;
+  font-weight: 900;
+  text-align: center;
+  text-transform: uppercase;
+  pointer-events: none;
+
+  &:nth-child(even) {
+    color: $personnel-dark;
+  }
+}
+
+// Élément central de la roulette.
+
+.personnel-wheel-center {
+  position: absolute;
+  z-index: 3;
+  top: 50%;
+  left: 50%;
+  display: flex;
+  width: 45px;
+  height: 45px;
+  justify-content: center;
+  align-items: center;
+  transform: translate(-50%, -50%);
+  border: 4px solid #fff;
+  border-radius: 50%;
+  background: $personnel-dark;
+  color: #fff;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.15);
+  font-size: 11px;
+  font-weight: 900;
+}
+
+// Indicateur supérieur de la roulette.
+
+.personnel-wheel-pointer {
+  position: relative;
+  z-index: 5;
+  width: 0;
+  height: 0;
+  margin-bottom: -7px;
+  border-top: 0;
+  border-right: 10px solid transparent;
+  border-bottom: 17px solid $personnel-dark;
+  border-left: 10px solid transparent;
+  filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.15));
+}
+
+.personnel-wheel-caption {
+  color: $personnel-muted;
+  font-size: 10px;
+  text-align: center;
+}
+
+// ======================================================
+// ANIMATION DE LA ROULETTE
+// ======================================================
+
+// La classe .spinning est ajoutée par React
+// pendant la requête de tirage.
+
+.personnel-wheel.spinning {
+  animation: personnel-wheel-spin 0.65s linear infinite;
+  will-change: transform;
+}
+
+@keyframes personnel-wheel-spin {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+// Animation de chargement facultative pour le bouton.
+
+.personnel-roulette-button:disabled {
+  transform: none;
+  box-shadow: none;
+}
+
+// ======================================================
+// RÉSULTAT DE LA ROULETTE
+// ======================================================
+
+.personnel-roulette-result {
+  grid-column: 1 / -1;
+  padding: 14px;
+  border: 1px solid #f3d9e2;
+  border-radius: 10px;
+  background: #fff;
+  color: $personnel-dark;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.6;
+  animation: personnel-result-appear 0.3s ease both;
+
+  &.success {
+    border-color: #cce9d9;
+    background: #effaf3;
+    color: $personnel-green;
+  }
+
+  &.error {
+    border-color: #f0caca;
+    background: #fff1f1;
+    color: #a52e2e;
+  }
+}
+
+@keyframes personnel-result-appear {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+// ======================================================
+// PROGRESSION GLOBALE
+// ======================================================
+
+.personnel-progress-line {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+
+  > div {
+    flex: 1;
+    height: 10px;
+    overflow: hidden;
+    border-radius: 20px;
+    background: #f0edf0;
+  }
+
+  > div span {
+    display: block;
+    height: 100%;
+    border-radius: inherit;
+    background: linear-gradient(
+      90deg,
+      $personnel-primary,
+      #ed7193
+    );
+    transition: width 0.5s ease;
+  }
+
+  strong {
+    color: $personnel-primary;
+    font-size: 14px;
+  }
+}
+
+.personnel-text-button {
+  padding: 5px;
+  border: 0;
+  background: transparent;
+  color: $personnel-primary;
+  font-size: 12px;
+  font-weight: 700;
+
+  &:hover {
+    color: $personnel-dark;
+    text-decoration: underline;
+  }
+}
+
+// ======================================================
+// COMPÉTENCES
+// ======================================================
+
+.personnel-skills {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.personnel-skill {
+  > div:first-child {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 10px;
+    font-size: 12px;
+  }
+
+  strong {
+    font-weight: 700;
+  }
+
+  > div:first-child span {
+    flex-shrink: 0;
+    color: $personnel-primary;
+    font-weight: 800;
+  }
+}
+
+.personnel-skill-bar {
+  height: 8px;
+  overflow: hidden;
+  border-radius: 20px;
+  background: #f0edf0;
+
+  span {
+    display: block;
+    height: 100%;
+    border-radius: inherit;
+    background: linear-gradient(
+      90deg,
+      $personnel-primary,
+      #ed7193
+    );
+    transition: width 0.5s ease;
+  }
+}
+
+// ======================================================
+// INFORMATIONS COMPLÉMENTAIRES
+// ======================================================
+
+.personnel-disclaimer {
+  margin-top: 25px;
+  color: $personnel-muted;
+  font-size: 11px;
+  line-height: 1.7;
+}
+
+// ======================================================
+// HEURES DE CONDUITE
+// ======================================================
+
+.personnel-hours-summary {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 15px;
+  margin-bottom: 20px;
+
+  > div {
+    padding: 20px;
+    border: 1px solid #f3d9e2;
+    border-radius: 12px;
+    background: $personnel-light;
+  }
+
+  span,
+  strong {
+    display: block;
+  }
+
+  span {
+    color: $personnel-muted;
+    font-size: 12px;
+  }
+
+  strong {
+    margin-top: 10px;
+    color: $personnel-primary;
+    font-size: 28px;
+  }
+}
+
+// ======================================================
+// SERVICES
+// ======================================================
+
+.personnel-services {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 15px;
+
+  article {
+    padding: 20px;
+    border: 1px solid $personnel-border;
+    border-radius: 12px;
+    background: #fff;
+    transition:
+      transform 0.2s ease,
+      box-shadow 0.2s ease,
+      border-color 0.2s ease;
+
+    &:hover {
+      transform: translateY(-3px);
+      border-color: #f0cbd7;
+      box-shadow: $personnel-shadow-hover;
+    }
+  }
+
+  strong {
+    font-size: 14px;
+  }
+
+  p {
+    min-height: 55px;
+    color: $personnel-muted;
+    font-size: 12px;
+    line-height: 1.6;
+  }
+
+  span,
+  a {
+    font-size: 11px;
+    font-weight: 700;
+  }
+
+  span {
+    color: $personnel-muted;
+  }
+
+  a {
+    color: $personnel-primary;
+    text-decoration: none;
+    transition: color 0.2s ease;
+
+    &:hover {
+      color: $personnel-dark;
+      text-decoration: underline;
+    }
+  }
+}
+
+// ======================================================
+// FOOTER
+// ======================================================
+
+.personnel-footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  padding: 20px 3px;
+  color: $personnel-muted;
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+// ======================================================
+// MODALE — FOND
+// ======================================================
+
+.personnel-modal-overlay {
+  position: fixed;
+  z-index: 9999;
+  inset: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow-y: auto;
+  padding: 20px;
+  background: rgba(25, 20, 25, 0.55);
+  backdrop-filter: blur(5px);
+  animation: personnel-overlay-appear 0.2s ease both;
+}
+
+@keyframes personnel-overlay-appear {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+// ======================================================
+// MODALE — CONTENU
+// ======================================================
+
+.personnel-modal {
+  width: 100%;
+  max-width: 480px;
+  max-height: calc(100vh - 40px);
+  overflow-y: auto;
+  padding: 30px;
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  border-radius: $personnel-radius-lg;
+  background: #fff;
+  box-shadow: 0 15px 60px rgba(0, 0, 0, 0.15);
+  animation: personnel-modal-appear 0.25s ease both;
+
+  h2 {
+    margin: 12px 0;
+    font-size: 22px;
+    font-weight: 800;
+    line-height: 1.3;
+  }
+
+  p {
+    color: $personnel-muted;
+    font-size: 13px;
+    line-height: 1.7;
+  }
+}
+
+@keyframes personnel-modal-appear {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.98);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+// ======================================================
+// MODALE — AVERTISSEMENT
+// ======================================================
+
+.personnel-modal-warning {
+  margin: 15px 0;
+  padding: 12px;
+  border: 1px solid #f3dfb9;
+  border-radius: 9px;
+  background: #fff5e3;
+  color: #986312 !important;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+// ======================================================
+// FORMULAIRE D'ANNULATION
+// ======================================================
+
+.personnel-cancel-form {
+  display: flex;
+  flex-direction: column;
+  gap: 17px;
+  margin-top: 20px;
+}
+
+.personnel-form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+
+  label {
+    color: $personnel-ink;
+    font-size: 12px;
+    font-weight: 700;
+  }
+
+  input,
+  select,
+  textarea {
+    width: 100%;
+    min-width: 0;
+    padding: 12px 13px;
+    border: 1px solid $personnel-border;
+    border-radius: 9px;
+    outline: none;
+    background: #fdfcfd;
+    color: $personnel-ink;
+    font-size: 13px;
+    transition:
+      border-color 0.2s ease,
+      box-shadow 0.2s ease,
+      background 0.2s ease;
+
+    &::placeholder {
+      color: #aaa4ad;
+    }
+
+    &:focus {
+      border-color: $personnel-primary;
+      background: #fff;
+      box-shadow: 0 0 0 3px rgba(209, 45, 93, 0.09);
+    }
+
+    &:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+  }
+
+  textarea {
+    min-height: 105px;
+    resize: vertical;
+    line-height: 1.6;
+  }
+
+  select {
+    cursor: pointer;
+  }
+}
+
+.personnel-form-hint {
+  color: $personnel-muted;
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+.personnel-form-error {
+  padding: 11px 13px;
+  border: 1px solid #f0caca;
+  border-radius: 9px;
+  background: #fff1f1;
+  color: #a52e2e;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+// ======================================================
+// BOUTONS DE MODALE
+// ======================================================
+
+.personnel-modal-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 22px;
+
+  button {
+    flex: 1;
+    min-width: 0;
+    padding: 12px;
+    border-radius: 9px;
+    font-size: 11px;
+    font-weight: 700;
+    transition:
+      background 0.2s ease,
+      color 0.2s ease,
+      border-color 0.2s ease,
+      transform 0.2s ease;
+
+    &:active:not(:disabled) {
+      transform: scale(0.98);
+    }
+
+    &:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+  }
+}
+
+.personnel-modal-secondary {
+  border: 1px solid $personnel-border;
+  background: #fff;
+  color: $personnel-ink;
+
+  &:hover:not(:disabled) {
+    background: $personnel-background;
+  }
+}
+
+.personnel-modal-primary {
+  border: 1px solid $personnel-primary;
+  background: $personnel-primary;
+  color: #fff;
+
+  &:hover:not(:disabled) {
+    border-color: $personnel-dark;
+    background: $personnel-dark;
+  }
+}
+
+// ======================================================
+// RESPONSIVE — TABLETTES
+// ======================================================
+
+@media (max-width: 850px) {
+  .personnel-services {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .personnel-roulette {
+    gap: 18px;
+    padding: 25px;
+  }
+
+  .personnel-wheel {
+    width: 135px;
+    height: 135px;
+  }
+}
+
+// ======================================================
+// RESPONSIVE — MOBILES
+// ======================================================
+
+@media (max-width: 650px) {
+  .espace-personnel {
+    padding: 28px 14px;
+  }
+
+  .personnel-header {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 17px;
+  }
+
+  .personnel-header h1 {
+    font-size: 28px;
+  }
+
+  .personnel-profile {
+    width: 100%;
+  }
+
+  .personnel-navigation {
+    margin-right: -2px;
+    margin-left: -2px;
+
+    button {
+      padding: 11px 13px;
+      font-size: 11px;
+    }
+  }
+
+  .personnel-welcome {
+    align-items: flex-start;
+    flex-direction: column;
+    padding: 22px;
+
+    h2 {
+      font-size: 21px;
+    }
+  }
+
+  .personnel-welcome-progress {
+    width: 100%;
+  }
+
+  .personnel-stats {
+    grid-template-columns: 1fr;
+    gap: 11px;
+  }
+
+  .personnel-stat {
+    padding: 18px;
+
+    strong {
+      margin: 8px 0 5px;
+      font-size: 27px;
+    }
+  }
+
+  .personnel-section {
+    padding: 18px;
+  }
+
+  .personnel-section-heading {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 10px;
+
+    h2 {
+      font-size: 18px;
+    }
+  }
+
+  .personnel-next-lesson {
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 13px;
+    padding: 15px;
+  }
+
+  .personnel-lesson-details {
+    flex-basis: calc(100% - 80px);
+  }
+
+  .personnel-lesson-status {
+    margin-left: 75px;
+  }
+
+  .personnel-cancel-area {
+    justify-content: flex-start;
+  }
+
+  .personnel-roulette {
+    grid-template-columns: 1fr;
+    gap: 20px;
+    padding: 22px;
+  }
+
+  .personnel-roulette-visual {
+    padding: 10px 0;
+  }
+
+  .personnel-wheel {
+    width: 145px;
+    height: 145px;
+  }
+
+  .personnel-roulette-result {
+    grid-column: 1;
+  }
+
+  .personnel-hours-summary {
+    grid-template-columns: 1fr;
+  }
+
+  .personnel-services {
+    grid-template-columns: 1fr;
+  }
+
+  .personnel-services p {
+    min-height: auto;
+  }
+
+  .personnel-footer {
+    flex-direction: column;
+    gap: 7px;
+  }
+
+  .personnel-modal-overlay {
+    align-items: flex-end;
+    padding: 12px;
+  }
+
+  .personnel-modal {
+    max-width: 100%;
+    max-height: calc(100dvh - 24px);
+    padding: 22px;
+    border-radius: 16px;
+  }
+
+  .personnel-modal-actions {
+    flex-direction: column-reverse;
+
+    button {
+      width: 100%;
+      min-height: 44px;
+    }
+  }
+}
+
+// ======================================================
+// PETITS ÉCRANS
+// ======================================================
+
+@media (max-width: 380px) {
+  .espace-personnel {
+    padding-right: 10px;
+    padding-left: 10px;
+  }
+
+  .personnel-section {
+    padding: 15px;
+  }
+
+  .personnel-roulette {
+    padding: 18px;
+  }
+
+  .personnel-wheel {
+    width: 125px;
+    height: 125px;
+  }
+
+  .personnel-modal {
+    padding: 18px;
+  }
+}
+
+// ======================================================
+// ACCESSIBILITÉ — MOUVEMENTS RÉDUITS
+// ======================================================
+
+@media (prefers-reduced-motion: reduce) {
+  .espace-personnel *,
+  .espace-personnel *::before,
+  .espace-personnel *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .personnel-wheel.spinning {
+    animation: none;
+    transform: none;
+  }
+}

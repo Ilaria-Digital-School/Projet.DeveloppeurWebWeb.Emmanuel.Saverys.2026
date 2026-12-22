@@ -1,5 +1,19 @@
-
 @use "../variables" as *;
+
+// ==========================================
+// PALETTE & TOKENS LOCAUX
+// ==========================================
+
+$tarif-accent: #d12d5d;
+$tarif-accent-dark: #b11f4a;
+$tarif-accent-soft: #fff2f6;
+$tarif-accent-tint: rgba(209, 45, 93, 0.04);
+$tarif-ink: #241d24;
+$tarif-body: #584e54;
+$tarif-muted: #8c7f86;
+$tarif-border: #f1e6ea;
+$tarif-surface: #ffffff;
+$tarif-surface-subtle: #faf6f7;
 
 // ==========================================
 // SECTION TARIFS
@@ -13,15 +27,15 @@
   padding: clamp(3rem, 7vw, 6rem) clamp(1rem, 3vw, 2rem);
   isolation: isolate;
 
-  // Soft decorative glow placed behind the section content.
+  // Halo décoratif discret derrière la grille.
   &::before {
     content: "";
     position: absolute;
     z-index: -1;
-    inset: 10% 5%;
+    inset: 10% 6%;
     border-radius: 50%;
-    background: rgba(209, 45, 93, 0.045);
-    filter: blur(100px);
+    background: rgba($tarif-accent, 0.045);
+    filter: blur(110px);
     pointer-events: none;
   }
 }
@@ -33,6 +47,7 @@
 .tarif-wrapper {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
   width: 100%;
   max-width: 1250px;
   gap: clamp(1.5rem, 3vw, 2.5rem);
@@ -46,21 +61,24 @@
   display: flex;
   flex-direction: column;
   min-width: 0;
-  padding: clamp(1.4rem, 3vw, 2.5rem);
-  border: 1px solid rgba(209, 45, 93, 0.12);
-  border-radius: 24px;
-  background: #fff;
-  box-shadow: 0 15px 45px rgba(54, 24, 36, 0.055);
+  padding: clamp(1.5rem, 3vw, 2.5rem);
+  border: 1px solid rgba($tarif-accent, 0.12);
+  border-radius: 26px;
+  background: $tarif-surface;
+  box-shadow: 0 18px 48px rgba(42, 18, 28, 0.055);
   cursor: pointer;
-  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+  transition:
+    transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.25s ease,
+    border-color 0.25s ease;
 
   &:hover {
     transform: translateY(-4px);
-    border-color: rgba(209, 45, 93, 0.3);
-    box-shadow: 0 22px 45px rgba(54, 24, 36, 0.09);
+    border-color: rgba($tarif-accent, 0.28);
+    box-shadow: 0 24px 54px rgba(42, 18, 28, 0.09);
 
     .tarif-column-hint {
-      color: #d12d5d;
+      color: $tarif-accent;
     }
   }
 }
@@ -69,31 +87,32 @@
 // EN-TÊTE DES CATÉGORIES
 // ==========================================
 
-// Keeps the discovery link directly below the category title.
 .tarif-column-heading {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
   gap: 0.55rem;
-  margin-bottom: 1.5rem;
-  padding-bottom: 1.2rem;
-  border-bottom: 1px solid #f2e5e9;
+  margin-bottom: 1.4rem;
+  padding-bottom: 1.25rem;
+  border-bottom: 1px solid $tarif-border;
 
   h3 {
     display: flex;
     align-items: center;
     gap: 0.85rem;
     margin: 0;
-    color: #29232a;
-    font-size: clamp(1.3rem, 2vw, 1.7rem);
+    color: $tarif-ink;
+    font-size: clamp(1.35rem, 2vw, 1.72rem);
     font-weight: 900;
+    letter-spacing: -0.015em;
 
     &::before {
       content: "";
+      flex-shrink: 0;
       width: 8px;
       height: 28px;
-      border-radius: 8px;
-      background: linear-gradient(180deg, #d12d5d, #b11f4a);
+      border-radius: 999px;
+      background: linear-gradient(180deg, $tarif-accent, $tarif-accent-dark);
     }
   }
 }
@@ -105,15 +124,17 @@
 .tarif-column-hint {
   display: inline-flex;
   align-items: center;
-  gap: 0.4rem;
-  padding-left: 1rem;
-  color: #a3979d;
-  font-size: 0.75rem;
+  gap: 0.35rem;
+  padding-left: 1.05rem;
+  color: #9e9198;
+  font-size: 0.76rem;
   font-weight: 700;
+  letter-spacing: 0.01em;
   transition: color 0.2s ease;
 
   span {
-    color: #d12d5d;
+    color: $tarif-accent;
+    transition: transform 0.2s ease;
   }
 }
 
@@ -127,15 +148,18 @@
   justify-content: space-between;
   width: 100%;
   gap: 1rem;
-  padding: 1.1rem 0;
+  padding: 1.15rem 0.2rem;
   border: 0;
-  border-bottom: 1px solid #f3e9ec;
+  border-bottom: 1px solid #f4ebee;
+  border-radius: 12px;
   background: transparent;
   color: inherit;
   font: inherit;
   text-align: left;
   cursor: pointer;
-  transition: padding 0.2s ease, background 0.2s ease;
+  transition:
+    padding 0.2s ease,
+    background-color 0.2s ease;
 
   &:last-child {
     border-bottom: 0;
@@ -143,13 +167,14 @@
 
   &:hover,
   &:focus-visible {
-    padding-inline: 0.4rem;
-    background: rgba(209, 45, 93, 0.035);
+    padding-inline: 0.65rem;
+    background: $tarif-accent-tint;
     outline: none;
 
     .tarif-price {
-      background: #ffe8ef;
-      color: #b11f4a;
+      border-color: rgba($tarif-accent, 0.22);
+      background: #ffe7ef;
+      color: $tarif-accent-dark;
     }
 
     .tarif-row-hint {
@@ -158,10 +183,8 @@
     }
   }
 
-  // Custom focus indicator for keyboard navigation.
   &:focus-visible {
-    border-radius: 8px;
-    box-shadow: 0 0 0 2px rgba(209, 45, 93, 0.2);
+    box-shadow: 0 0 0 2px rgba($tarif-accent, 0.24);
   }
 }
 
@@ -177,15 +200,15 @@
   gap: 0.35rem;
 
   span {
-    color: #332b31;
-    font-size: 0.96rem;
+    color: #2f272e;
+    font-size: 0.98rem;
     font-weight: 750;
     line-height: 1.4;
   }
 
   small {
-    color: #91858b;
-    font-size: 0.78rem;
+    color: $tarif-muted;
+    font-size: 0.8rem;
     line-height: 1.45;
   }
 }
@@ -194,22 +217,23 @@
 // ACTION ET INDICATION DE DÉTAIL
 // ==========================================
 
-// Places the discovery hint immediately before the price.
 .tarif-row-action {
   display: flex;
   align-items: center;
   flex-shrink: 0;
-  gap: 0.55rem;
+  gap: 0.65rem;
 }
 
 .tarif-row-hint {
-  color: #d12d5d;
-  font-size: 0.72rem;
+  color: $tarif-accent;
+  font-size: 0.74rem;
   font-weight: 750;
   white-space: nowrap;
   opacity: 0;
   transform: translateX(4px);
-  transition: opacity 0.2s ease, transform 0.2s ease;
+  transition:
+    opacity 0.2s ease,
+    transform 0.2s ease;
 }
 
 // ==========================================
@@ -220,16 +244,20 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-width: 85px;
-  padding: 0.6rem 0.8rem;
-  border: 1px solid rgba(209, 45, 93, 0.1);
-  border-radius: 10px;
-  background: #fff2f6;
-  color: #d12d5d;
+  min-width: 86px;
+  padding: 0.62rem 0.85rem;
+  border: 1px solid rgba($tarif-accent, 0.12);
+  border-radius: 12px;
+  background: $tarif-accent-soft;
+  color: $tarif-accent;
   font-size: 1rem;
   font-weight: 900;
+  font-variant-numeric: tabular-nums;
   white-space: nowrap;
-  transition: background 0.2s ease, color 0.2s ease;
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease;
 }
 
 // ==========================================
@@ -242,37 +270,30 @@
   inset: 0;
   display: grid;
   place-items: center;
-  padding: 1rem;
-
-  // Layered gradients create the ECSR pink atmosphere behind the modal.
-  background:
-    radial-gradient(ellipse at 15% 20%, rgba(209, 45, 93, 0.20), transparent 55%),
-    radial-gradient(ellipse at 85% 85%, rgba(177, 31, 74, 0.16), transparent 55%),
-    rgba(24, 16, 21, 0.38);
-
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-
-  // The overlay fades in independently from the modal.
-  animation: focus-fade 0.2s ease;
+  padding: clamp(1rem, 3vw, 2.5rem);
+  background: rgba(22, 15, 20, 0.48);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  animation: tarif-focus-fade 0.22s ease;
 }
 
 // ==========================================
-// FENÊTRE FOCUS
+// FENÊTRE FOCUS (TAILLE STABLE & ÉPURÉE)
 // ==========================================
 
 .tarif-focus-modal {
   position: relative;
-  width: min(100%, 560px);
-  max-height: 90vh;
-  overflow-y: auto;
-  border: 1px solid rgba(255, 255, 255, 0.8);
-  border-radius: 24px;
-  background: #fff;
-  box-shadow: 0 30px 90px rgba(0, 0, 0, 0.3);
-
-  // Modal enters with a slight upward movement and scale adjustment.
-  animation: focus-enter 0.25s ease;
+  display: flex;
+  flex-direction: column;
+  width: min(100%, 720px);
+  height: min(86vh, 660px);
+  max-height: 92dvh;
+  overflow: hidden;
+  border: 1px solid rgba($tarif-accent, 0.1);
+  border-radius: 32px;
+  background: $tarif-surface;
+  box-shadow: 0 36px 90px rgba(26, 14, 20, 0.26);
+  animation: tarif-focus-enter 0.28s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 // ==========================================
@@ -281,34 +302,49 @@
 
 .tarif-focus-close {
   position: absolute;
-  z-index: 2;
-  top: 1rem;
-  right: 1rem;
+  z-index: 3;
+  top: 1.75rem;
+  right: 1.75rem;
   display: grid;
   place-items: center;
-  width: 38px;
-  height: 38px;
-  border: 1px solid #f0e5e9;
+  width: 44px;
+  height: 44px;
+  border: 0;
   border-radius: 50%;
-  background: #fff;
-  color: #51434a;
-  font-size: 1.6rem;
+  background: $tarif-surface-subtle;
+  color: #4f4249;
+  font-size: 1.55rem;
+  line-height: 1;
   cursor: pointer;
-  transition: 0.2s ease;
+  transition:
+    transform 0.25s ease,
+    background-color 0.2s ease,
+    color 0.2s ease;
 
-  &:hover {
+  &:hover,
+  &:focus-visible {
     transform: rotate(90deg);
-    background: #fff0f4;
-    color: #d12d5d;
+    background: #ffeaf0;
+    color: $tarif-accent;
+    outline: none;
+  }
+
+  &:focus-visible {
+    box-shadow: 0 0 0 2px rgba($tarif-accent, 0.25);
   }
 }
 
 // ==========================================
-// CONTENU DE LA FENÊTRE
+// CONTENU DE LA FENÊTRE (BOUTONS EN BAS)
 // ==========================================
 
 .tarif-focus-content {
-  padding: clamp(1.6rem, 5vw, 3rem);
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+  overflow-y: auto;
+  padding: clamp(2rem, 4.5vw, 3.5rem);
 }
 
 // ==========================================
@@ -318,135 +354,127 @@
 .tarif-focus-top {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-  padding-right: 2.5rem;
+  gap: 0.9rem;
+  padding-right: 3.5rem;
 }
 
-// ==========================================
-// CATÉGORIE
-// ==========================================
-
 .tarif-focus-category {
-  padding: 0.45rem 0.8rem;
-  border: 1px solid rgba(209, 45, 93, 0.13);
-  border-radius: 30px;
-  background: #fff3f6;
-  color: #b11f4a;
-  font-size: 0.75rem;
+  color: $tarif-accent;
+  font-size: 0.82rem;
   font-weight: 800;
+  letter-spacing: 0.09em;
   text-transform: uppercase;
 }
 
-// ==========================================
-// COMPTEUR DE PRESTATIONS
-// ==========================================
-
 .tarif-focus-counter {
-  color: #a59aa0;
-  font-size: 0.8rem;
-  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  color: #ada2a8;
+  font-size: 0.82rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+
+  &::before {
+    content: "";
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: #dfd2d7;
+  }
 }
 
 // ==========================================
-// ICÔNE DE PRESTATION
+// BLOC TITRE + PRIX + NOTE COLLÉE AU PRIX
 // ==========================================
 
-.tarif-focus-icon {
-  display: grid;
-  place-items: center;
-  width: 54px;
-  height: 54px;
-  margin: 2rem 0 1.2rem;
-  border: 1px solid rgba(209, 45, 93, 0.15);
-  border-radius: 16px;
-  background: #fff0f4;
-  color: #d12d5d;
-  font-size: 1.7rem;
+.tarif-focus-header-block {
+  margin-top: 1.4rem;
+
+  h2 {
+    margin: 0;
+    color: $tarif-ink;
+    font-size: clamp(1.85rem, 3.8vw, 2.55rem);
+    font-weight: 900;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+  }
 }
-
-// ==========================================
-// TITRE DE LA PRESTATION
-// ==========================================
-
-.tarif-focus-content h2 {
-  margin: 0;
-  color: #29232a;
-  font-size: clamp(1.6rem, 4vw, 2.2rem);
-  font-weight: 900;
-  line-height: 1.2;
-}
-
-// ==========================================
-// PRIX DÉTAILLÉ
-// ==========================================
 
 .tarif-focus-price {
   margin-top: 1rem;
-  color: #d12d5d;
-  font-size: 2.5rem;
+  margin-bottom: 2rem;
+  color: $tarif-accent;
+  font-size: clamp(2.7rem, 4.8vw, .4rem);
   font-weight: 950;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.03em;
+  line-height: 1;
 }
 
-// ==========================================
-// INFORMATIONS COMPLÉMENTAIRES
-// ==========================================
-
+// Espacement court et direct sous le prix (ex: "Valide 6 mois").
 .tarif-focus-note {
-  display: inline-block;
-  margin-top: 0.5rem;
-  padding: 0.45rem 0.75rem;
-  border-radius: 8px;
-  background: #f8f5f6;
-  color: #756a70;
-  font-size: 0.82rem;
+  display: block;
+  margin-top: 0.35rem;
+  color: $tarif-muted;
+  font-size: 0.92rem;
+  font-weight: 600;
+  line-height: 1.35;
 }
 
 // ==========================================
-// SÉPARATEUR VISUEL
+// ZONE DÉFILANTE (SÉPARATEUR + DESCRIPTION + LIEN)
 // ==========================================
+
+.tarif-focus-body {
+  min-height: 0;
+  overflow-y: auto;
+  padding-right: 0.4rem;
+  scrollbar-gutter: stable;
+}
 
 .tarif-focus-divider {
   height: 1px;
-  margin: 1.8rem 0;
-  background: linear-gradient(90deg, #d12d5d66, #d12d5d08);
+  margin: 1.75rem 0;
+  background: $tarif-border;
 }
-
-// ==========================================
-// DESCRIPTION DE LA PRESTATION
-// ==========================================
 
 .tarif-focus-description {
   strong {
-    color: #b11f4a;
-    font-size: 0.76rem;
-    letter-spacing: 0.07em;
+    display: block;
+    color: #9b8e95;
+    font-size: 0.78rem;
+    font-weight: 800;
+    letter-spacing: 0.09em;
     text-transform: uppercase;
   }
 
   p {
-    margin: 0.8rem 0 0;
-    color: #655b61;
-    font-size: 0.96rem;
-    line-height: 1.75;
+    margin: 0.75rem 0 0;
+    color: $tarif-body;
+    font-size: 1.05rem;
+    line-height: 1.8;
   }
 }
 
-// ==========================================
-// LIEN COMPLÉMENTAIRE
-// ==========================================
-
 .tarif-focus-link {
   display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
   margin-top: 1.4rem;
-  color: #d12d5d;
+  color: $tarif-accent;
+  font-size: 0.98rem;
   font-weight: 800;
   text-decoration: none;
-  transition: color 0.2s ease;
+  transition:
+    color 0.2s ease,
+    transform 0.2s ease;
 
-  &:hover {
-    color: #b11f4a;
-    text-decoration: underline;
+  &:hover,
+  &:focus-visible {
+    color: $tarif-accent-dark;
+    transform: translateX(3px);
+    outline: none;
   }
 }
 
@@ -456,36 +484,48 @@
 
 .tarif-focus-navigation {
   display: flex;
+  align-items: center;
   justify-content: space-between;
   gap: 1rem;
-  margin-top: 2rem;
-  padding-top: 1.2rem;
-  border-top: 1px solid #f1e8eb;
+  // Reste toujours collée tout en bas de la fenêtre focus.
+  margin-top: auto;
+  padding-top: 1.35rem;
+  border-top: 1px solid $tarif-border;
 
   button {
-    padding: 0.7rem 1rem;
-    border: 1px solid #eee3e7;
-    border-radius: 10px;
-    background: #fff;
-    color: #5b5056;
+    padding: 0.85rem 1.45rem;
+    border: 0;
+    border-radius: 14px;
+    background: $tarif-surface-subtle;
+    color: #554950;
+    font-size: 0.9rem;
     font-weight: 800;
     cursor: pointer;
-    transition: 0.2s ease;
+    transition:
+      background-color 0.2s ease,
+      color 0.2s ease,
+      transform 0.2s ease;
 
-    &:hover {
-      border-color: #d12d5d;
-      background: #fff3f6;
-      color: #b11f4a;
+    &:hover,
+    &:focus-visible {
+      background: #ffeaf0;
+      color: $tarif-accent;
+      outline: none;
     }
 
-    // The last button represents the primary navigation action.
-    &:last-child {
-      border-color: #d12d5d;
-      background: #d12d5d;
-      color: #fff;
+    &:focus-visible {
+      box-shadow: 0 0 0 2px rgba($tarif-accent, 0.22);
+    }
 
-      &:hover {
-        background: #b11f4a;
+    &:last-child {
+      background: $tarif-accent;
+      color: $tarif-surface;
+
+      &:hover,
+      &:focus-visible {
+        background: $tarif-accent-dark;
+        color: $tarif-surface;
+        transform: translateY(-1px);
       }
     }
   }
@@ -495,8 +535,7 @@
 // ANIMATIONS
 // ==========================================
 
-// Fades the background overlay in.
-@keyframes focus-fade {
+@keyframes tarif-focus-fade {
   from {
     opacity: 0;
   }
@@ -506,16 +545,30 @@
   }
 }
 
-// Fades in the modal while moving it upward and scaling it slightly.
-@keyframes focus-enter {
+@keyframes tarif-focus-enter {
   from {
     opacity: 0;
-    transform: translateY(15px) scale(0.98);
+    transform: translateY(14px) scale(0.985);
   }
 
   to {
     opacity: 1;
     transform: translateY(0) scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tarif-column,
+  .tarif-row,
+  .tarif-price,
+  .tarif-row-hint,
+  .tarif-focus-overlay,
+  .tarif-focus-modal,
+  .tarif-focus-close,
+  .tarif-focus-link,
+  .tarif-focus-navigation button {
+    animation: none !important;
+    transition: none !important;
   }
 }
 
@@ -526,13 +579,16 @@
 @media (max-width: 768px) {
   .tarif-wrapper {
     grid-template-columns: 1fr;
-    max-width: 560px;
+    max-width: 580px;
   }
 
-  // Keeps discovery hints visible without hover on touch devices.
   .tarif-row-hint {
     opacity: 1;
     transform: none;
+  }
+
+  .tarif-focus-modal {
+    height: min(88vh, 640px);
   }
 }
 
@@ -546,48 +602,80 @@
   }
 
   .tarif-column {
-    padding: 1.3rem;
-    border-radius: 18px;
-  }
-
-  .tarif-row {
-    gap: 0.5rem;
-    padding: 0.9rem 0;
-  }
-
-  .tarif-label span {
-    font-size: 0.86rem;
-  }
-
-  .tarif-label small {
-    font-size: 0.71rem;
-  }
-
-  .tarif-price {
-    min-width: 70px;
-    padding: 0.5rem;
-    font-size: 0.88rem;
-  }
-
-  .tarif-row-hint {
-    font-size: 0.68rem;
-  }
-
-  .tarif-focus-overlay {
-    padding: 0.7rem;
-  }
-
-  .tarif-focus-modal {
-    max-height: 94vh;
+    padding: 1.35rem;
     border-radius: 20px;
   }
 
-  .tarif-focus-content {
-    padding: 1.5rem 1.2rem;
+  .tarif-row {
+    gap: 0.6rem;
+    padding: 0.95rem 0.15rem;
   }
 
-  .tarif-focus-navigation button {
-    padding: 0.65rem;
-    font-size: 0.78rem;
+  .tarif-label span {
+    font-size: 0.88rem;
+  }
+
+  .tarif-label small {
+    font-size: 0.73rem;
+  }
+
+  .tarif-price {
+    min-width: 72px;
+    padding: 0.52rem 0.65rem;
+    font-size: 0.9rem;
+  }
+
+  .tarif-row-hint {
+    font-size: 0.7rem;
+  }
+
+  .tarif-focus-overlay {
+    padding: 0.85rem;
+  }
+
+  .tarif-focus-modal {
+    width: 100%;
+    height: min(90dvh, 620px);
+    max-height: 92dvh;
+    border-radius: 24px;
+  }
+
+  .tarif-focus-close {
+    top: 1.25rem;
+    right: 1.25rem;
+    width: 38px;
+    height: 38px;
+  }
+
+  .tarif-focus-content {
+    padding: 1.65rem 1.35rem;
+  }
+
+  .tarif-focus-top {
+    padding-right: 2.75rem;
+  }
+
+  .tarif-focus-note {
+    margin-top: 0.3rem;
+    font-size: 0.86rem;
+  }
+
+  .tarif-focus-divider {
+    margin: 1.35rem 0;
+  }
+
+  .tarif-focus-description p {
+    font-size: 0.96rem;
+    line-height: 1.72;
+  }
+
+  .tarif-focus-navigation {
+    margin-top: auto;
+    padding-top: 1.1rem;
+
+    button {
+      padding: 0.75rem 1rem;
+      font-size: 0.84rem;
+    }
   }
 }

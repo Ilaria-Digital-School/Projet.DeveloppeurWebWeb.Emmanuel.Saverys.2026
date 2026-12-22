@@ -9,8 +9,10 @@ import facadeImg from "../assets/faceVoiture.png";
 import quizImg from "../assets/quizAcc.png";
 import questionImg from "../assets/question-preRep.png";
 import avisImg from "../assets/Avis.png";
+import handicapAide from "../assets/handicapAide.jpeg";
+import annonce from "../assets/annonce.jpeg";
 import offreImg from "../assets/offreSlide.png";
-import engagementImg from "../assets/engagementSlide.png";
+import engagementImg from "../assets/label.png";
 import AvantageSlide from "../assets/AvantageSlide.png";
 import keyImg from "../assets/key-g174a91332_1920-a9f6f4b8-1920w-Cgmi9X5r.webp";
 import CreateLocation from "../component/elements/createLocation";
@@ -41,44 +43,10 @@ const Accueil = () => {
           },
           {
             image: facadeImg,
-            title: "Nos offres de formation",
+            title: "Accueil & salle de code",
             text: (
               <>
-                Découvrez nos formules pour préparer votre permis de conduire,
-                que ce soit en boîte manuelle ou automatique : formation
-                traditionnelle, conduite supervisée ou conduite accompagnée.
-                <br />
-                <a
-                  href="/services"
-                  style={{ color: "#ff64ec", textDecoration: "underline" }}
-                >
-                  consultez notre page Services
-                </a>
-                .
-              </>
-            ),
-          },
-          {
-            image: facadeImg,
-            title: (
-              <>
-                Découvre les différents types de conduite{" "}
-                <a
-                  style={{ color: "#ff64ec", textDecoration: "underline" }}
-                  target="_blank"
-                  href="/contact#services"
-                >
-                  ici
-                </a>{" "}
-                !
-              </>
-            ),
-            text: (
-              <>
-                Apprends les différences entre la conduite tarditionnelle, la
-                conduite accompagnée et la conduite supervisée. Découvre leurs
-                avantages pour gagner de l’expérience, conduire plus sereinement
-                et augmenter tes chances de réussir le permis.
+                Nous vous accueillons dans notre auto-école et dans notre salle de code pour apprendre et réviser le code de la route à votre rythme.
               </>
             ),
           },
@@ -119,6 +87,9 @@ const Accueil = () => {
           </>
         }
       />
+
+
+
       <CreateSideInfos
         side="right"
         title="NOS SERVICES"

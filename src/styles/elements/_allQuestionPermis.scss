@@ -2,17 +2,297 @@
 @use "../mixins" as *;
 
 // ==========================================
+// TOKENS TRANSPARENTS & FLUIDES
+// ==========================================
+
+$quiz-vivid: #ff3b77;
+$quiz-vivid-deep: #b11f4a;
+$quiz-ink-pure: #ffffff;
+$quiz-ink-soft: rgba(#ffffff, 0.85);
+$quiz-line: rgba(#ffffff, 0.24);
+$quiz-line-hover: rgba(#ffffff, 0.58);
+$quiz-sheen: rgba(#ffffff, 0.07);
+$quiz-sheen-hover: rgba(#ffffff, 0.14);
+$quiz-glow: rgba(255, 59, 119, 0.34);
+$quiz-ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+// ==========================================
+// HEADER DU QUIZ
+// ==========================================
+
+.quiz-header {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 30px;
+  padding: 20px 28px;
+  border-block: 1px solid $quiz-line;
+  background: transparent;
+
+  &-left {
+    position: absolute;
+    left: 28px;
+    display: flex;
+    align-items: center;
+  }
+
+  .quiz-back {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px;
+    border: 1px solid $quiz-line;
+    border-radius: $border-radius-full;
+    background: $quiz-sheen;
+    color: $quiz-ink-pure;
+    cursor: pointer;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    transition:
+      transform 0.28s $quiz-ease,
+      border-color 0.24s ease,
+      background-color 0.24s ease,
+      box-shadow 0.28s ease;
+
+    &:hover {
+      transform: translateX(-3px);
+      border-color: $quiz-line-hover;
+      background: $quiz-sheen-hover;
+      box-shadow: 0 0 20px $quiz-glow;
+    }
+
+    &:active {
+      transform: translateX(-1px) scale(0.96);
+    }
+
+    @include focus-visible;
+  }
+
+  &-center {
+    display: flex;
+    justify-content: center;
+  }
+
+  // Filtres transparents à contours fluides.
+  .permis-filters {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 0;
+    border: none;
+    background: transparent;
+
+    button {
+      padding: 9px 22px;
+      border: 1px solid $quiz-line;
+      border-radius: $border-radius-full;
+      background: rgba(#ffffff, 0.04);
+      color: $quiz-ink-pure;
+      font-size: 14px;
+      font-weight: $font-weight-medium;
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+      cursor: pointer;
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      transition:
+        background-color 0.26s $quiz-ease,
+        border-color 0.26s $quiz-ease,
+        color 0.24s ease,
+        box-shadow 0.3s $quiz-ease,
+        transform 0.24s $quiz-ease;
+
+      &.active {
+        border-color: $background-color;
+        background: $background-color;
+        color: $quiz-vivid-deep;
+        font-weight: $font-weight-bold;
+        box-shadow:
+          0 0 0 2px rgba($quiz-vivid, 0.42),
+          0 10px 26px rgba(18, 4, 9, 0.25);
+      }
+
+      &:not(.active):hover {
+        transform: translateY(-1px);
+        border-color: $quiz-line-hover;
+        background: $quiz-sheen;
+        box-shadow: 0 0 18px rgba(#ffffff, 0.14);
+      }
+
+      &:not(.active):active {
+        transform: scale(0.97);
+      }
+
+      @include focus-visible;
+    }
+  }
+
+  &-right {
+    position: absolute;
+    right: 28px;
+    display: flex;
+    align-items: center;
+
+    h3 {
+      margin: 0;
+      color: $quiz-ink-pure;
+      font-size: 16px;
+      font-weight: $font-weight-semibold;
+      letter-spacing: 0.04em;
+      text-shadow: 0 2px 14px rgba(18, 4, 9, 0.25);
+    }
+  }
+}
+
+// ==========================================
+// MINI NAVIGATION DU QUIZ
+// ==========================================
+
+.quiz-mini-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 34px;
+  padding: 18px 28px;
+  border-block: 1px solid $quiz-line;
+  background: transparent;
+
+  &__left {
+    display: flex;
+    align-items: center;
+
+    .quiz-mini-nav__back {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px;
+      border: 1px solid $quiz-line;
+      border-radius: $border-radius-full;
+      background: $quiz-sheen;
+      color: $quiz-ink-pure;
+      cursor: pointer;
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      transition:
+        transform 0.28s $quiz-ease,
+        border-color 0.24s ease,
+        background-color 0.24s ease,
+        box-shadow 0.28s ease;
+
+      &:hover {
+        transform: translateX(-3px);
+        border-color: $quiz-line-hover;
+        background: $quiz-sheen-hover;
+        box-shadow: 0 0 20px $quiz-glow;
+      }
+
+      &:active {
+        transform: translateX(-1px) scale(0.96);
+      }
+
+      @include focus-visible;
+    }
+  }
+
+  &__center {
+    display: flex;
+    flex: 1;
+    justify-content: center;
+    padding-inline: 16px;
+
+    .quiz-toggle {
+      position: relative;
+      display: inline-grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 4px;
+      padding: 4px;
+      border: 1px solid $quiz-line;
+      border-radius: $border-radius-full;
+      background: rgba(#ffffff, 0.05);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      transition: border-color 0.25s ease;
+
+      &:hover {
+        border-color: $quiz-line-hover;
+      }
+
+      button {
+        position: relative;
+        z-index: 2;
+        padding: 9px 24px;
+        border: none;
+        border-radius: $border-radius-full;
+        background: transparent;
+        color: $quiz-ink-pure;
+        font-size: 14px;
+        font-weight: $font-weight-medium;
+        letter-spacing: 0.02em;
+        white-space: nowrap;
+        cursor: pointer;
+        transition:
+          color 0.24s ease,
+          transform 0.22s $quiz-ease;
+
+        &.active {
+          color: $quiz-vivid-deep;
+          font-weight: $font-weight-bold;
+        }
+
+        &:not(.active):hover {
+          color: $quiz-ink-pure;
+          text-shadow: 0 0 14px rgba(#ffffff, 0.45);
+        }
+
+        &:active {
+          transform: scale(0.97);
+        }
+
+        @include focus-visible;
+      }
+
+      .quiz-toggle__slider {
+        position: absolute;
+        z-index: 1;
+        top: 4px;
+        bottom: 4px;
+        left: 4px;
+        width: calc(50% - 6px);
+        border-radius: $border-radius-full;
+        background: $background-color;
+        box-shadow:
+          0 0 0 2px rgba($quiz-vivid, 0.42),
+          0 8px 24px rgba(18, 4, 9, 0.26);
+        transition: transform 0.34s $quiz-ease;
+      }
+
+      &.random .quiz-toggle__slider {
+        transform: translateX(calc(100% + 8px));
+      }
+    }
+  }
+
+  &__right {
+    display: flex;
+    align-items: center;
+  }
+}
+
+// ==========================================
 // PROGRESSION DU QUIZ
 // ==========================================
 
 .permis-progress {
-  margin: 0 0 $spacing-lg;
-  color: $text-light;
+  margin: 0 0 30px;
+  padding: 10px 22px;
+  color: $quiz-ink-pure;
   font-size: 17px;
   font-weight: $font-weight-semibold;
+  letter-spacing: 0.02em;
   text-align: center;
-  // Smoothly fades the progress indicator when its state changes.
-  transition: opacity $transition-base;
+  text-shadow: 0 2px 14px rgba(18, 4, 9, 0.25);
+  transition: opacity 0.25s ease;
 }
 
 // ==========================================
@@ -20,7 +300,9 @@
 // ==========================================
 
 input[type="number"] {
-  // Remove browser-specific number controls on WebKit browsers.
+  appearance: textfield;
+  -moz-appearance: textfield;
+
   &::-webkit-outer-spin-button,
   &::-webkit-inner-spin-button {
     -webkit-appearance: none;
@@ -36,8 +318,8 @@ input[type="number"] {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: $spacing-lg;
-  margin-top: 40px;
+  gap: 30px;
+  margin-top: 48px;
 }
 
 // ==========================================
@@ -45,24 +327,46 @@ input[type="number"] {
 // ==========================================
 
 .permis-arrows {
-  display: flex;
+  display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 25px;
-  padding: 22px 25px;
+  gap: 28px;
+  margin: 30px auto;
+  padding: 10px 22px;
+  border: 1px solid $quiz-line;
   border-radius: $border-radius-full;
-  cursor: pointer;
+  background: rgba(#ffffff, 0.05);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  transition:
+    border-color 0.26s ease,
+    box-shadow 0.3s $quiz-ease;
+
+  &:hover {
+    border-color: rgba(#ffffff, 0.38);
+  }
 
   svg {
+    padding: 6px;
+    border: 1px solid transparent;
+    border-radius: $border-radius-full;
+    color: $quiz-ink-pure;
     cursor: pointer;
-    // Separate transitions allow smooth movement and transparency changes.
     transition:
-      transform $transition-hover,
-      opacity $transition-hover;
+      transform 0.26s $quiz-ease,
+      border-color 0.24s ease,
+      background-color 0.24s ease,
+      box-shadow 0.28s $quiz-ease;
 
     &:hover {
-      transform: scale(1.1);
-      opacity: 0.85;
+      transform: scale(1.12);
+      border-color: $quiz-line-hover;
+      background: $quiz-sheen;
+      box-shadow: 0 0 18px $quiz-glow;
+    }
+
+    &:active {
+      transform: scale(0.95);
     }
 
     @include focus-visible;
@@ -79,15 +383,15 @@ input[type="number"] {
 // ==========================================
 
 .arrow-icon {
-  color: #1e293b;
+  color: $quiz-ink-pure;
   cursor: pointer;
   transition:
-    transform $transition-hover,
-    color $transition-hover;
+    transform 0.26s $quiz-ease,
+    color 0.22s ease;
 
   &:hover {
-    transform: scale(1.2);
-    color: #2563eb;
+    transform: scale(1.18);
+    color: $quiz-ink-soft;
   }
 
   @include focus-visible;
@@ -98,10 +402,12 @@ input[type="number"] {
 // ==========================================
 
 .serial-counter {
-  min-width: 60px;
-  color: $text-light;
+  min-width: 68px;
+  color: $quiz-ink-pure;
   font-size: 19px;
-  font-weight: $font-weight-semibold;
+  font-weight: $font-weight-bold;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.03em;
   text-align: center;
 }
 
@@ -111,224 +417,37 @@ input[type="number"] {
 
 .permis-next-btn {
   display: block;
-  margin: 30px auto 0;
-  padding: 12px 30px;
-  border: none;
+  margin: 34px auto 0;
+  padding: 14px 36px;
+  border: 1px solid rgba(#ffffff, 0.85);
   border-radius: $border-radius-full;
   background-color: $background-color;
-  color: #b11f4a;
-  font-weight: $font-weight-semibold;
+  color: $quiz-vivid-deep;
+  font-size: 15px;
+  font-weight: $font-weight-bold;
+  letter-spacing: 0.02em;
   cursor: pointer;
+  box-shadow:
+    0 0 0 2px rgba($quiz-vivid, 0.45),
+    0 12px 28px rgba(18, 4, 9, 0.28);
   transition:
-    transform $transition-base,
-    box-shadow $transition-base;
+    transform 0.28s $quiz-ease,
+    box-shadow 0.32s $quiz-ease,
+    border-color 0.24s ease;
 
   &:hover {
-    // Lifts the button slightly to create a visual interaction cue.
     transform: translateY(-2px);
-    box-shadow: $shadow-lg;
+    border-color: $quiz-ink-pure;
+    box-shadow:
+      0 0 0 3px rgba($quiz-vivid, 0.62),
+      0 18px 36px rgba(18, 4, 9, 0.36);
+  }
+
+  &:active {
+    transform: translateY(0) scale(0.98);
   }
 
   @include focus-visible;
-}
-
-// ==========================================
-// HEADER DU QUIZ
-// ==========================================
-
-.quiz-header {
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 18px 20px;
-  border-block: 1px solid rgba($text-light, 0.4);
-  background: transparent;
-
-  // Partie gauche : positionnement indépendant du contenu central.
-  &-left {
-    position: absolute;
-    left: 20px;
-    display: flex;
-    align-items: center;
-  }
-
-  // Bouton de retour avec déplacement horizontal au survol.
-  .quiz-back {
-    color: $text-light;
-    cursor: pointer;
-    transition:
-      transform $transition-hover,
-      opacity $transition-hover;
-
-    &:hover {
-      transform: translateX(-4px);
-      opacity: 0.8;
-    }
-
-    @include focus-visible;
-  }
-
-  // Centre : conserve l'alignement du groupe de filtres.
-  &-center {
-    display: flex;
-    justify-content: center;
-  }
-
-  // Filtres : boutons regroupés dans un conteneur arrondi.
-  .permis-filters {
-    display: flex;
-    gap: 0;
-    padding: $spacing-2xs;
-    overflow: hidden;
-    background: rgba($text-light, 0.15);
-    border-radius: $border-radius-full;
-
-    button {
-      padding: $spacing-sm 22px;
-      border: none;
-      border-radius: $border-radius-full;
-      background: transparent;
-      color: $text-light;
-      font-weight: $font-weight-medium;
-      cursor: pointer;
-      transition:
-        background-color $transition-base,
-        color $transition-base;
-
-      // L'état actif se distingue par un fond clair et une couleur contrastée.
-      &.active {
-        background: $background-color;
-        color: #b11f4a;
-        font-weight: $font-weight-semibold;
-      }
-
-      // Hover applies only to inactive filters to preserve the active state.
-      &:not(.active):hover {
-        background: rgba($text-light, 0.2);
-      }
-
-      @include focus-visible;
-    }
-  }
-
-  // Partie droite : titre aligné indépendamment du centre.
-  &-right {
-    position: absolute;
-    right: 20px;
-    display: flex;
-    align-items: center;
-
-    h3 {
-      margin: 0;
-      color: $text-light;
-      font-size: 18px;
-      font-weight: $font-weight-semibold;
-      letter-spacing: 0.5px;
-    }
-  }
-}
-
-// ==========================================
-// MINI NAVIGATION DU QUIZ
-// ==========================================
-
-.quiz-mini-nav {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-bottom: 20px;
-  padding: $spacing-md 20px;
-  border-block: 1px solid rgba($text-light, 0.4);
-  background: transparent;
-
-  // Gauche : regroupe le bouton de retour.
-  &__left {
-    display: flex;
-    align-items: center;
-
-    .quiz-mini-nav__back {
-      color: $text-light;
-      cursor: pointer;
-      transition:
-        transform $transition-hover,
-        opacity $transition-hover;
-
-      &:hover {
-        transform: translateX(-3px);
-        opacity: 0.8;
-      }
-
-      @include focus-visible;
-    }
-  }
-
-  // Centre : occupe l'espace disponible pour maintenir le toggle centré.
-  &__center {
-    display: flex;
-    flex: 1;
-    justify-content: center;
-    padding-inline: 10px;
-
-    .quiz-toggle {
-      position: relative;
-      display: flex;
-      overflow: hidden;
-      background: rgba($text-light, 0.15);
-      border-radius: $border-radius-full;
-
-      button {
-        position: relative;
-        z-index: 1;
-        padding: $spacing-sm 20px;
-        border: none;
-        border-radius: $border-radius-full;
-        background: transparent;
-        color: $text-light;
-        font-weight: $font-weight-medium;
-        cursor: pointer;
-        transition:
-          background-color $transition-base,
-          color $transition-base;
-
-        // Selected option: highlighted background and stronger typography.
-        &.active {
-          background: $background-color;
-          color: #b11f4a;
-          font-weight: $font-weight-semibold;
-        }
-
-        &:not(.active):hover {
-          background: rgba($text-light, 0.2);
-        }
-
-        @include focus-visible;
-      }
-
-      // Curseur visuel : élément positionné derrière les boutons du toggle.
-      .quiz-toggle__slider {
-        position: absolute;
-        width: 50%;
-        border-radius: $border-radius-full;
-
-        // Anime le déplacement du curseur entre les deux options.
-        transition:
-          transform $transition-base,
-          left $transition-base;
-
-        // When the random state is active, moves the slider to the right.
-        .random & {
-          left: 50%;
-        }
-      }
-    }
-  }
-
-  // Droite : conserve l'alignement vertical du contenu.
-  &__right {
-    display: flex;
-    align-items: center;
-  }
 }
 
 // ==========================================
@@ -338,9 +457,10 @@ input[type="number"] {
 @include respond-to(tablet) {
   .quiz-header {
     flex-direction: column;
-    gap: $spacing-md;
+    gap: 18px;
+    margin-bottom: 26px;
+    padding: 18px 16px;
 
-    // Les éléments quittent leur position absolue pour suivre le flux vertical.
     &-left,
     &-right {
       position: static;
@@ -351,35 +471,37 @@ input[type="number"] {
     }
 
     .permis-filters {
-      width: 100%;
-      max-width: 320px;
-      border-radius: $border-radius-sm;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      max-width: 100%;
 
       button {
-        flex: 1;
-        border-radius: 2px;
-        text-align: center;
+        padding: 8px 16px;
+        font-size: 13px;
       }
     }
   }
 
   .quiz-mini-nav {
     flex-direction: column;
-    gap: $spacing-md;
+    gap: 18px;
+    margin-bottom: 26px;
+    padding: 16px;
 
     &__center {
       width: 100%;
+      padding-inline: 0;
 
       .quiz-toggle {
         width: 100%;
+        max-width: 400px;
 
         button {
-          flex: 1;
+          padding: 9px 14px;
+          font-size: 13px;
           text-align: center;
-        }
-
-        .quiz-toggle__slider {
-          width: 50%;
         }
       }
     }
@@ -387,5 +509,11 @@ input[type="number"] {
     &__right h3 {
       font-size: $font-size-base;
     }
+  }
+
+  .permis-arrows {
+    gap: 18px;
+    margin: 24px auto 30px;
+    padding: 8px 16px;
   }
 }

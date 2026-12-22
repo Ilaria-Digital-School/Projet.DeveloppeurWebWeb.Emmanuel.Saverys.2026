@@ -1,3 +1,4 @@
+
 @use "../variables" as *;
 @use "../mixins" as *;
 
@@ -22,7 +23,7 @@ $avis-width: 1550px;
 
 .avis-container-GM {
   position: relative;
-  isolation: isolate; // Creates a separate stacking context for background effects.
+  isolation: isolate;
   width: 100%;
   margin-top: 130px;
   padding: $spacing-2xl $spacing-lg;
@@ -30,7 +31,6 @@ $avis-width: 1550px;
   overflow: hidden;
   color: $avis-text;
 
-  // Decorative blurred light effects behind the content.
   &::before,
   &::after {
     content: "";
@@ -97,7 +97,6 @@ $avis-width: 1550px;
     font-weight: $font-weight-bold;
     animation: avis-title-shine 7s linear infinite;
 
-    // Centered gradient underline.
     &::after {
       content: "";
       position: absolute;
@@ -153,7 +152,6 @@ $avis-width: 1550px;
   box-shadow: 0 12px 35px rgba(177, 31, 74, 0.08);
   text-align: center;
 
-  // Inner border creates a subtle framed appearance.
   &::before {
     content: "";
     position: absolute;
@@ -294,7 +292,6 @@ $avis-width: 1550px;
     }
   }
 
-  // Oversized quotation mark used as a background decoration.
   &::before {
     content: "“";
     position: absolute;
@@ -307,7 +304,6 @@ $avis-width: 1550px;
     pointer-events: none;
   }
 
-  // Bottom accent expands on hover.
   &::after {
     content: "";
     position: absolute;
@@ -321,7 +317,6 @@ $avis-width: 1550px;
     transition: transform 350ms ease;
   }
 
-  // INFORMATIONS AUTEUR
   &__top {
     position: relative;
     z-index: 1;
@@ -352,7 +347,6 @@ $avis-width: 1550px;
     }
   }
 
-  // AVATAR
   &__avatar {
     display: grid;
     flex: 0 0 52px;
@@ -367,7 +361,6 @@ $avis-width: 1550px;
     font-weight: $font-weight-bold;
   }
 
-  // ÉTOILES
   &__stars {
     position: relative;
     z-index: 1;
@@ -378,7 +371,6 @@ $avis-width: 1550px;
     letter-spacing: 3px;
   }
 
-  // TEXTE COMPLET DE L'AVIS
   &__text {
     position: relative;
     z-index: 1;
@@ -405,7 +397,6 @@ $avis-width: 1550px;
     }
   }
 
-  // DATE
   small {
     position: relative;
     z-index: 1;
@@ -493,7 +484,6 @@ $avis-width: 1550px;
     }
   }
 
-  // BOUTONS
   button {
     position: absolute;
     display: grid;
@@ -514,7 +504,6 @@ $avis-width: 1550px;
     }
   }
 
-  // FLÈCHES
   &__arrow {
     top: 50%;
     width: 46px;
@@ -531,7 +520,6 @@ $avis-width: 1550px;
     }
   }
 
-  // FERMETURE
   &__close {
     top: 20px;
     right: 25px;
@@ -549,14 +537,12 @@ $avis-width: 1550px;
 // ANIMATIONS
 // ==========================================
 
-// Background light slowly moves and scales to create a soft glow.
 @keyframes avis-glow {
   to {
     transform: translate(50px, 35px) scale(1.15);
   }
 }
 
-// Gradient travels across the title.
 @keyframes avis-title-shine {
   to {
     background-position: 200% center;
@@ -569,7 +555,6 @@ $avis-width: 1550px;
   }
 }
 
-// Subtle brightness variation on the rating stars.
 @keyframes avis-stars {
   0%,
   100% {
@@ -581,7 +566,6 @@ $avis-width: 1550px;
   }
 }
 
-// ANIMATION DESKTOP : GLISSEMENT VERS LA GAUCHE
 @keyframes avis-slide-left {
   from {
     opacity: 0;
@@ -594,7 +578,6 @@ $avis-width: 1550px;
   }
 }
 
-// ANIMATION D'APPARITION
 @keyframes avis-card-in {
   from {
     opacity: 0;
@@ -657,6 +640,180 @@ $avis-width: 1550px;
 }
 
 // ==========================================
+// TABLETTE INTERMÉDIAIRE
+// ==========================================
+
+@media (min-width: 701px) and (max-width: 900px) {
+  .avis-content-GM {
+    grid-template-columns: 210px minmax(0, 1fr);
+    gap: 16px;
+  }
+
+  .avis-list-GM {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .avis-card-GM {
+    padding: 19px;
+
+    &__top {
+      gap: 10px;
+      margin-bottom: 16px;
+
+      h3 {
+        font-size: 15px;
+      }
+
+      p {
+        font-size: 12px;
+      }
+    }
+
+    &__avatar {
+      flex-basis: 42px;
+      width: 42px;
+      height: 42px;
+      font-size: 15px;
+    }
+
+    &__stars {
+      font-size: 17px;
+      letter-spacing: 2px;
+    }
+
+    &__text {
+      font-size: 14px;
+      line-height: 1.7;
+    }
+
+    small {
+      font-size: 11px;
+    }
+  }
+}
+
+// ==========================================
+// PETITE TABLETTE
+// ==========================================
+
+@media (min-width: 601px) and (max-width: 700px) {
+  .avis-content-GM {
+    grid-template-columns: minmax(0, 1fr);
+    gap: $spacing-lg;
+  }
+
+  .avis-summary-GM {
+    display: grid;
+    grid-template-columns: 55px minmax(0, 1fr) auto;
+    grid-template-areas:
+      "google label score"
+      "google stars score"
+      "count count count"
+      "link link link";
+    align-items: center;
+    justify-items: start;
+    gap: 8px 14px;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 18px 24px;
+    text-align: left;
+
+    &__google {
+      grid-area: google;
+      width: 48px;
+      height: 48px;
+      margin: 0;
+      font-size: 36px;
+    }
+
+    &__label {
+      grid-area: label;
+      align-self: end;
+      margin: 0;
+      font-size: 14px;
+    }
+
+    strong {
+      grid-area: score;
+      justify-self: end;
+      font-size: 48px;
+    }
+
+    &__stars {
+      grid-area: stars;
+      align-self: start;
+      margin: 0;
+      font-size: 18px;
+      letter-spacing: 2px;
+    }
+
+    &__count {
+      grid-area: count;
+      justify-self: center;
+      margin: 5px 0;
+      font-size: 12px;
+    }
+
+    a {
+      grid-area: link;
+      justify-self: stretch;
+      width: 100%;
+      box-sizing: border-box;
+      margin-top: 4px;
+      padding: 11px 14px;
+      font-size: 12px;
+    }
+  }
+
+  .avis-list-GM {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+
+  .avis-card-GM {
+    height: 320px;
+    min-height: 320px;
+    padding: 20px;
+
+    &__top {
+      gap: 10px;
+      margin-bottom: 15px;
+
+      h3 {
+        font-size: 15px;
+      }
+
+      p {
+        font-size: 12px;
+      }
+    }
+
+    &__avatar {
+      flex-basis: 42px;
+      width: 42px;
+      height: 42px;
+      font-size: 15px;
+    }
+
+    &__stars {
+      margin-bottom: 14px;
+      font-size: 17px;
+      letter-spacing: 2px;
+    }
+
+    &__text {
+      font-size: 14px;
+      line-height: 1.7;
+    }
+
+    small {
+      font-size: 11px;
+    }
+  }
+}
+
+// ==========================================
 // PETITS ÉCRANS
 // ==========================================
 
@@ -686,7 +843,6 @@ $avis-width: 1550px;
     width: 100%;
   }
 
-  // RÉSUMÉ GOOGLE : GRILLE MOBILE
   .avis-summary-GM {
     display: grid;
     grid-template-columns: 48px minmax(0, 1fr) auto;
@@ -761,7 +917,6 @@ $avis-width: 1550px;
     }
   }
 
-  // CARTES MOBILE
   .avis-list-GM {
     grid-template-columns: minmax(0, 1fr);
     gap: 20px;
@@ -773,7 +928,6 @@ $avis-width: 1550px;
     min-height: 320px;
     padding: 25px;
 
-    // Mobile entrance uses a soft fade combined with a slight zoom.
     animation: avis-mobile-in 550ms cubic-bezier(0.2, 0.7, 0.3, 1) both;
 
     &__top {
@@ -816,7 +970,6 @@ $avis-width: 1550px;
     margin-top: $spacing-lg;
   }
 
-  // MODALE MOBILE
   .avis-modal {
     padding: $spacing-md;
 
@@ -833,7 +986,6 @@ $avis-width: 1550px;
       animation: none;
     }
 
-    // Navigation arrows are repositioned below the modal content.
     &__arrow {
       top: auto;
       bottom: 18px;

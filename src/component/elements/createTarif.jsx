@@ -10,7 +10,19 @@ const CreateTarif = ({ leftTitle, leftItems = [], rightTitle, rightItems = [] })
     ...leftItems.map((item) => ({ ...item, category: leftTitle })),
     ...rightItems.map((item) => ({ ...item, category: rightTitle })),
   ];
+  
+  // Bloque le scroll lorsque le mode focus est ouvert.
+  useEffect(() => {
+    if (selectedIndex === null) return;
 
+    const previousOverflow = document.body.style.overflow;
+
+    document.body.style.overflow = "hidden";
+
+    return () => {
+      document.body.style.overflow = previousOverflow;
+    };
+  }, [selectedIndex]);
   const selected = selectedIndex !== null ? services[selectedIndex] : null;
 
   // Ouvre une prestation.
@@ -132,7 +144,6 @@ const CreateTarif = ({ leftTitle, leftItems = [], rightTitle, rightItems = [] })
                   </span>
                 </div>
 
-                <div className="tarif-focus-icon">✦</div>
 
                 <h2 id="tarif-focus-title">{selected.label}</h2>
                 <div className="tarif-focus-price">{selected.price}</div>
@@ -158,7 +169,7 @@ const CreateTarif = ({ leftTitle, leftItems = [], rightTitle, rightItems = [] })
                     target="_blank"
                     rel="noopener noreferrer"
                   >
-                    En savoir plus ↗
+                    Accéder au formulaire et être recontacté lors de la prochaine session. ↗
                   </a>
                 )}
 

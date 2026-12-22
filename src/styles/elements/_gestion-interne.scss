@@ -1,0 +1,2136 @@
+
+@use "../variables" as *;
+@use "../mixins" as *;
+
+// ======================================================
+// GESTION INTERNE - ECSR RAFA
+// ======================================================
+
+// PALETTE
+$gestion-primary: #d12d5d;
+$gestion-dark: #b11f4a;
+$gestion-light: #fff2f6;
+$gestion-tint: #fff8fa;
+
+$gestion-ink: #29232a;
+$gestion-muted: #85808a;
+$gestion-border: #eee9ed;
+$gestion-background: #f8f7f9;
+$gestion-white: #ffffff;
+
+$gestion-green: #18845a;
+$gestion-green-bg: #eaf7f0;
+
+$gestion-orange: #a56a13;
+$gestion-orange-bg: #fff5e3;
+
+$gestion-red: #c83d4d;
+$gestion-red-bg: #fff0f1;
+
+// ======================================================
+// BASE
+// ======================================================
+
+.gestion-interne {
+  width: 100%;
+  min-height: 100vh;
+  padding: 45px 24px 35px;
+  background: $gestion-background;
+  color: $gestion-ink;
+  font-family: Arial, sans-serif;
+  box-sizing: border-box;
+
+  * {
+    box-sizing: border-box;
+  }
+
+  button,
+  input,
+  select,
+  textarea {
+    font: inherit;
+  }
+
+  button {
+    cursor: pointer;
+  }
+
+  button:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    outline: 3px solid rgba(209, 45, 93, 0.22);
+    outline-offset: 2px;
+  }
+}
+
+.gestion-container {
+  width: 100%;
+  max-width: 1300px;
+  margin: 0 auto;
+}
+
+// ======================================================
+// HEADER
+// ======================================================
+
+.gestion-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 25px;
+  margin-bottom: 32px;
+}
+
+.gestion-header-text {
+  min-width: 0;
+
+  h1 {
+    margin: 10px 0;
+    font-size: clamp(27px, 4vw, 38px);
+    font-weight: 800;
+    letter-spacing: -0.8px;
+  }
+
+  p {
+    max-width: 680px;
+    margin: 0;
+    color: $gestion-muted;
+    font-size: 13px;
+    line-height: 1.8;
+  }
+}
+
+.gestion-eyebrow {
+  display: block;
+  color: $gestion-primary;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.6px;
+  text-transform: uppercase;
+}
+
+.gestion-header-user {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 17px;
+  background: $gestion-white;
+  border: 1px solid $gestion-border;
+  border-radius: 13px;
+  flex-shrink: 0;
+
+  strong,
+  span {
+    display: block;
+  }
+
+  strong {
+    font-size: 12px;
+  }
+
+  span {
+    margin-top: 5px;
+    color: $gestion-muted;
+    font-size: 10px;
+  }
+}
+
+.gestion-avatar {
+  display: grid;
+  place-items: center;
+  width: 43px;
+  height: 43px;
+  border-radius: 12px;
+  background: $gestion-light;
+  color: $gestion-primary;
+  font-size: 17px;
+  font-weight: 800;
+}
+
+// ======================================================
+// NAVIGATION
+// ======================================================
+
+.gestion-navigation {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 8px;
+  margin-bottom: 27px;
+  background: $gestion-white;
+  border: 1px solid $gestion-border;
+  border-radius: 13px;
+  overflow-x: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #e8c5d0 transparent;
+
+  button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 42px;
+    padding: 10px 14px;
+    border: 0;
+    border-radius: 9px;
+    background: transparent;
+    color: $gestion-muted;
+    font-size: 11px;
+    font-weight: 700;
+    white-space: nowrap;
+    transition: background 0.2s, color 0.2s;
+
+    &:hover {
+      background: $gestion-light;
+      color: $gestion-primary;
+    }
+
+    &.active {
+      background: $gestion-primary;
+      color: white;
+    }
+  }
+}
+
+.gestion-tab-icon {
+  font-size: 16px;
+  line-height: 1;
+}
+
+.gestion-nav-count {
+  display: grid;
+  place-items: center;
+  min-width: 19px;
+  height: 19px;
+  padding: 0 5px;
+  border-radius: 20px;
+  background: rgba(209, 45, 93, 0.1);
+  color: $gestion-primary;
+  font-size: 10px;
+}
+
+.gestion-navigation button.active .gestion-nav-count {
+  background: white;
+  color: $gestion-primary;
+}
+
+// ======================================================
+// NOTIFICATIONS
+// ======================================================
+
+.gestion-message {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 18px;
+  margin-bottom: 20px;
+  border: 1px solid #f1d4de;
+  border-radius: 10px;
+  background: $gestion-light;
+  color: $gestion-dark;
+  font-size: 12px;
+  font-weight: 700;
+  animation: gestion-message-in 0.25s ease;
+
+  span {
+    display: grid;
+    place-items: center;
+    width: 21px;
+    height: 21px;
+    border-radius: 50%;
+    background: $gestion-primary;
+    color: white;
+  }
+
+  &.success {
+    border-color: #c9e8d7;
+    background: $gestion-green-bg;
+    color: $gestion-green;
+
+    span {
+      background: $gestion-green;
+    }
+  }
+
+  &.error {
+    border-color: #f1d5d9;
+    background: $gestion-red-bg;
+    color: $gestion-red;
+
+    span {
+      background: $gestion-red;
+    }
+  }
+}
+
+@keyframes gestion-message-in {
+  from {
+    opacity: 0;
+    transform: translateY(-5px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+// ======================================================
+// ACCUEIL / TABLEAU DE BORD
+// ======================================================
+
+.gestion-welcome {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 26px 28px;
+  margin-bottom: 22px;
+  border: 1px solid #f3dbe3;
+  border-radius: 15px;
+  background: linear-gradient(115deg, #fff 0%, #fff4f7 100%);
+
+  h2 {
+    margin: 9px 0;
+    font-size: 22px;
+    font-weight: 800;
+  }
+
+  p {
+    margin: 0;
+    color: $gestion-muted;
+    font-size: 12px;
+    line-height: 1.7;
+  }
+}
+
+.gestion-version {
+  padding: 8px 11px;
+  border: 1px solid #f1d4de;
+  border-radius: 30px;
+  background: white;
+  color: $gestion-primary;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.7px;
+  white-space: nowrap;
+}
+
+// ======================================================
+// STATISTIQUES
+// ======================================================
+
+.gestion-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 15px;
+  margin-bottom: 23px;
+}
+
+.gestion-stat-card {
+  min-width: 0;
+  padding: 22px;
+  background: $gestion-white;
+  border: 1px solid $gestion-border;
+  border-radius: 13px;
+  transition: transform 0.2s, box-shadow 0.2s;
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(45, 25, 35, 0.04);
+  }
+
+  > span {
+    display: block;
+    color: $gestion-muted;
+    font-size: 11px;
+    font-weight: 600;
+  }
+
+  strong {
+    display: block;
+    margin: 12px 0 6px;
+    color: $gestion-ink;
+    font-size: 31px;
+    font-weight: 800;
+  }
+
+  small {
+    color: $gestion-muted;
+    font-size: 10px;
+  }
+}
+
+.gestion-stat-alert strong {
+  color: $gestion-primary;
+}
+
+// ======================================================
+// ACTIONS RAPIDES
+// ======================================================
+
+.gestion-quick-actions {
+  padding: 24px;
+  margin-bottom: 22px;
+  background: white;
+  border: 1px solid $gestion-border;
+  border-radius: 15px;
+}
+
+.gestion-quick-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+
+  button {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    min-width: 0;
+    padding: 19px;
+    border: 1px solid $gestion-border;
+    border-radius: 11px;
+    background: #fdfcfd;
+    text-align: left;
+    transition: border-color 0.2s, background 0.2s, transform 0.2s;
+
+    &:hover {
+      border-color: #e9b9c9;
+      background: $gestion-tint;
+      transform: translateY(-2px);
+    }
+
+    > span {
+      display: grid;
+      place-items: center;
+      width: 35px;
+      height: 35px;
+      border-radius: 10px;
+      background: $gestion-light;
+      color: $gestion-primary;
+      font-size: 18px;
+    }
+
+    strong {
+      font-size: 12px;
+    }
+
+    small {
+      color: $gestion-muted;
+      font-size: 10px;
+    }
+  }
+}
+
+// ======================================================
+// SECTIONS GÉNÉRALES
+// ======================================================
+
+.gestion-section {
+  min-width: 0;
+  padding: 25px;
+  margin-bottom: 22px;
+  background: $gestion-white;
+  border: 1px solid $gestion-border;
+  border-radius: 15px;
+}
+
+.gestion-section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 23px;
+
+  h2 {
+    margin: 8px 0 0;
+    font-size: 20px;
+    font-weight: 800;
+    letter-spacing: -0.3px;
+  }
+
+  p {
+    max-width: 650px;
+    margin: 7px 0 0;
+    color: $gestion-muted;
+    font-size: 11px;
+    line-height: 1.7;
+  }
+}
+
+.gestion-total {
+  color: $gestion-muted;
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.gestion-text-button {
+  padding: 8px 0;
+  border: 0;
+  background: transparent;
+  color: $gestion-primary;
+  font-size: 11px;
+  font-weight: 800;
+
+  &:hover {
+    color: $gestion-dark;
+    text-decoration: underline;
+  }
+}
+
+.gestion-empty {
+  padding: 30px 15px;
+  color: $gestion-muted;
+  font-size: 12px;
+  text-align: center;
+}
+
+// ======================================================
+// BOUTONS
+// ======================================================
+
+.gestion-primary-button,
+.gestion-secondary-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 10px 17px;
+  border-radius: 9px;
+  font-size: 11px;
+  font-weight: 800;
+  transition: background 0.2s, border-color 0.2s, transform 0.2s;
+
+  &:active {
+    transform: scale(0.98);
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}
+
+.gestion-primary-button {
+  border: 1px solid $gestion-primary;
+  background: $gestion-primary;
+  color: white;
+
+  &:hover:not(:disabled) {
+    border-color: $gestion-dark;
+    background: $gestion-dark;
+  }
+}
+
+.gestion-secondary-button {
+  border: 1px solid $gestion-border;
+  background: white;
+  color: $gestion-ink;
+
+  &:hover {
+    background: $gestion-background;
+  }
+}
+
+// ======================================================
+// STATUTS
+// ======================================================
+
+.gestion-status {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 7px 10px;
+  border-radius: 30px;
+  font-size: 9px;
+  font-weight: 800;
+  white-space: nowrap;
+
+  &.success {
+    color: $gestion-green;
+    background: $gestion-green-bg;
+  }
+
+  &.pending {
+    color: $gestion-orange;
+    background: $gestion-orange-bg;
+  }
+
+  &.danger {
+    color: $gestion-red;
+    background: $gestion-red-bg;
+  }
+}
+
+.gestion-category {
+  display: inline-flex;
+  align-items: center;
+  padding: 7px 10px;
+  border-radius: 30px;
+  background: $gestion-light;
+  color: $gestion-primary;
+  font-size: 9px;
+  font-weight: 800;
+}
+
+// ======================================================
+// TABLEAUX
+// ======================================================
+
+.gestion-table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #e6c6d0 transparent;
+}
+
+.gestion-table {
+  width: 100%;
+  min-width: 760px;
+  border-collapse: collapse;
+  text-align: left;
+
+  th {
+    padding: 14px 13px;
+    background: #faf9fa;
+    color: $gestion-muted;
+    font-size: 10px;
+    font-weight: 800;
+    white-space: nowrap;
+  }
+
+  td {
+    padding: 15px 13px;
+    border-bottom: 1px solid $gestion-border;
+    color: $gestion-ink;
+    font-size: 11px;
+    white-space: nowrap;
+  }
+
+  tbody tr {
+    transition: background 0.15s;
+
+    &:hover {
+      background: #fdfbfc;
+    }
+
+    &:last-child td {
+      border-bottom: 0;
+    }
+  }
+}
+
+.gestion-role {
+  display: inline-block;
+  padding: 6px 9px;
+  border-radius: 7px;
+  background: $gestion-light;
+  color: $gestion-dark;
+  font-size: 9px;
+  font-weight: 800;
+}
+
+.gestion-table-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+
+  button {
+    padding: 7px 9px;
+    border: 1px solid $gestion-border;
+    border-radius: 7px;
+    background: white;
+    color: $gestion-ink;
+    font-size: 9px;
+    font-weight: 700;
+    transition: 0.2s;
+
+    &:hover {
+      border-color: #e5b7c6;
+      color: $gestion-primary;
+    }
+
+    &.danger {
+      border-color: #f1d5d9;
+      background: $gestion-red-bg;
+      color: $gestion-red;
+
+      &:hover {
+        background: $gestion-red;
+        color: white;
+      }
+    }
+  }
+}
+
+// ======================================================
+// BARRES D'OUTILS
+// ======================================================
+
+.gestion-toolbar,
+.gestion-user-tools {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+
+  input,
+  select {
+    min-height: 40px;
+    padding: 10px 13px;
+    border: 1px solid $gestion-border;
+    border-radius: 9px;
+    background: white;
+    color: $gestion-ink;
+    font-size: 11px;
+
+    &:focus {
+      border-color: $gestion-primary;
+      outline: none;
+    }
+  }
+
+  input {
+    width: 100%;
+    max-width: 420px;
+  }
+
+  select {
+    min-width: 175px;
+  }
+}
+
+// ======================================================
+// ANNONCES
+// ======================================================
+
+.gestion-announcement-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.gestion-announcement-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 15px 0;
+  border-bottom: 1px solid $gestion-border;
+
+  &:last-child {
+    border-bottom: 0;
+  }
+}
+
+.gestion-announcement-icon {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  flex-shrink: 0;
+  border-radius: 10px;
+  background: $gestion-light;
+  color: $gestion-primary;
+  font-size: 19px;
+}
+
+.gestion-announcement-info {
+  flex: 1;
+  min-width: 0;
+
+  strong,
+  span {
+    display: block;
+  }
+
+  strong {
+    font-size: 12px;
+  }
+
+  span {
+    margin-top: 5px;
+    color: $gestion-muted;
+    font-size: 10px;
+  }
+}
+
+.gestion-announcement-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 15px;
+}
+
+.gestion-announcement-card {
+  min-width: 0;
+  padding: 20px;
+  border: 1px solid $gestion-border;
+  border-radius: 12px;
+  background: #fdfcfd;
+  transition: border-color 0.2s, transform 0.2s;
+
+  &:hover {
+    border-color: #e6b9c8;
+    transform: translateY(-2px);
+  }
+
+  h3 {
+    margin: 17px 0 7px;
+    font-size: 17px;
+    font-weight: 800;
+  }
+
+  h4 {
+    margin: 0;
+    color: $gestion-primary;
+    font-size: 12px;
+    font-weight: 700;
+  }
+
+  p {
+    margin: 12px 0;
+    color: $gestion-muted;
+    font-size: 11px;
+    line-height: 1.7;
+  }
+}
+
+.gestion-announcement-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.gestion-announcement-preview {
+  padding: 10px 12px;
+  margin: 15px 0;
+  border-radius: 8px;
+  background: white;
+  color: $gestion-muted;
+  font-size: 10px;
+
+  strong {
+    color: $gestion-primary;
+  }
+}
+
+.gestion-card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  padding-top: 13px;
+  border-top: 1px solid $gestion-border;
+
+  button {
+    padding: 8px 11px;
+    border: 1px solid $gestion-border;
+    border-radius: 7px;
+    background: white;
+    color: $gestion-ink;
+    font-size: 9px;
+    font-weight: 800;
+
+    &:hover {
+      border-color: $gestion-primary;
+      color: $gestion-primary;
+    }
+
+    &.danger {
+      border-color: #f1d5d9;
+      color: $gestion-red;
+
+      &:hover {
+        background: $gestion-red;
+        color: white;
+      }
+    }
+  }
+}
+
+// ======================================================
+// QUESTIONNAIRES DE SATISFACTION
+// ======================================================
+
+.gestion-document-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.gestion-document {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  min-width: 0;
+  padding: 15px;
+  border: 1px solid $gestion-border;
+  border-radius: 11px;
+  transition: background 0.2s;
+
+  &:hover {
+    background: #fdfbfc;
+  }
+}
+
+.gestion-pdf-icon {
+  display: grid;
+  place-items: center;
+  width: 43px;
+  height: 48px;
+  flex-shrink: 0;
+  border-radius: 8px;
+  background: $gestion-red-bg;
+  color: $gestion-red;
+  font-size: 10px;
+  font-weight: 900;
+}
+
+.gestion-document-info {
+  flex: 1;
+  min-width: 0;
+
+  strong,
+  span {
+    display: block;
+    overflow-wrap: anywhere;
+  }
+
+  strong {
+    font-size: 11px;
+  }
+
+  span {
+    margin-top: 6px;
+    color: $gestion-muted;
+    font-size: 10px;
+  }
+}
+
+.gestion-document-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+
+  button {
+    padding: 8px 10px;
+    border: 1px solid $gestion-border;
+    border-radius: 7px;
+    background: white;
+    color: $gestion-ink;
+    font-size: 9px;
+    font-weight: 700;
+
+    &:hover {
+      border-color: $gestion-primary;
+      color: $gestion-primary;
+    }
+
+    &.danger {
+      color: $gestion-red;
+      border-color: #f1d5d9;
+    }
+  }
+}
+
+.gestion-anonymous-notice {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 15px 17px;
+  margin-bottom: 18px;
+  border: 1px solid #dcece3;
+  border-radius: 10px;
+  background: $gestion-green-bg;
+
+  > span {
+    color: $gestion-green;
+    font-size: 18px;
+  }
+
+  strong {
+    display: block;
+    color: $gestion-green;
+    font-size: 11px;
+  }
+
+  p {
+    margin: 6px 0 0;
+    color: $gestion-muted;
+    font-size: 10px;
+    line-height: 1.6;
+  }
+}
+
+// ======================================================
+// UTILISATEURS
+// ======================================================
+
+.gestion-information {
+  padding: 16px 18px;
+  margin-top: 22px;
+  border: 1px solid #f1d9e1;
+  border-radius: 10px;
+  background: $gestion-tint;
+
+  strong {
+    display: block;
+    color: $gestion-dark;
+    font-size: 11px;
+  }
+
+  p {
+    margin: 7px 0 0;
+    color: $gestion-muted;
+    font-size: 10px;
+    line-height: 1.7;
+  }
+}
+
+// ======================================================
+// INSCRIPTIONS À L'AUTO-ÉCOLE
+// ======================================================
+
+.gestion-registration-intro {
+  padding: 18px;
+  margin-bottom: 20px;
+  border: 1px solid #f1d9e1;
+  border-radius: 11px;
+  background: $gestion-tint;
+
+  strong {
+    display: block;
+    color: $gestion-dark;
+    font-size: 12px;
+  }
+
+  p {
+    margin: 8px 0 0;
+    color: $gestion-muted;
+    font-size: 11px;
+    line-height: 1.7;
+  }
+}
+
+.gestion-registration-card {
+  padding: 20px;
+  margin-bottom: 15px;
+  border: 1px solid $gestion-border;
+  border-radius: 12px;
+  background: #fdfcfd;
+
+  h3 {
+    margin: 0 0 15px;
+    font-size: 14px;
+  }
+}
+
+.gestion-registration-fields {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 18px;
+  border: 1px solid #f0dce3;
+  border-radius: 11px;
+  background: #fffbfc;
+
+  h3 {
+    margin: 0;
+    color: $gestion-dark;
+    font-size: 13px;
+  }
+}
+
+.gestion-registration-checklist {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.gestion-registration-document {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  padding: 12px 13px;
+  border: 1px solid $gestion-border;
+  border-radius: 9px;
+  background: white;
+  transition: border-color 0.2s, background 0.2s;
+
+  &:has(input:checked) {
+    border-color: #c9e8d7;
+    background: #fbfefc;
+  }
+
+  input {
+    width: 16px;
+    height: 16px;
+    margin: 1px 0 0;
+    flex-shrink: 0;
+    accent-color: $gestion-primary;
+  }
+
+  strong {
+    display: block;
+    font-size: 10px;
+    line-height: 1.6;
+  }
+
+  small {
+    display: block;
+    margin-top: 4px;
+    color: $gestion-muted;
+    font-size: 9px;
+    line-height: 1.6;
+  }
+}
+
+.gestion-registration-progress {
+  height: 7px;
+  margin: 12px 0;
+  border-radius: 20px;
+  background: #eee9ed;
+  overflow: hidden;
+
+  span {
+    display: block;
+    height: 100%;
+    border-radius: inherit;
+    background: $gestion-green;
+    transition: width 0.2s;
+  }
+}
+
+.gestion-file-placeholder {
+  padding: 15px;
+  border: 1px dashed #dfb9c6;
+  border-radius: 9px;
+  background: white;
+
+  strong {
+    font-size: 11px;
+  }
+
+  p {
+    color: $gestion-muted;
+    font-size: 10px;
+    line-height: 1.6;
+  }
+
+  span {
+    color: $gestion-primary;
+    font-size: 10px;
+    font-weight: 700;
+    line-height: 1.8;
+  }
+}
+
+.gestion-registration-notice {
+  padding: 14px 16px;
+  border-left: 3px solid $gestion-primary;
+  border-radius: 0 8px 8px 0;
+  background: $gestion-light;
+  color: $gestion-dark;
+  font-size: 11px;
+  line-height: 1.7;
+}
+
+// ======================================================
+// HORAIRES
+// ======================================================
+
+.gestion-schedule {
+  display: flex;
+  flex-direction: column;
+}
+
+.gestion-schedule-row {
+  display: grid;
+  grid-template-columns: 105px 55px minmax(0, 1fr);
+  align-items: center;
+  gap: 15px;
+  padding: 15px 5px;
+  border-bottom: 1px solid $gestion-border;
+
+  &:last-child {
+    border-bottom: 0;
+  }
+
+  > strong {
+    font-size: 12px;
+  }
+}
+
+.gestion-switch {
+  position: relative;
+  display: inline-block;
+  width: 39px;
+  height: 22px;
+
+  input {
+    width: 0;
+    height: 0;
+    opacity: 0;
+  }
+
+  span {
+    position: absolute;
+    inset: 0;
+    border-radius: 30px;
+    background: #dedade;
+    cursor: pointer;
+    transition: 0.2s;
+  }
+
+  span::before {
+    content: "";
+    position: absolute;
+    left: 3px;
+    bottom: 3px;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: white;
+    transition: 0.2s;
+  }
+
+  input:checked + span {
+    background: $gestion-primary;
+  }
+
+  input:checked + span::before {
+    transform: translateX(17px);
+  }
+}
+
+.gestion-schedule-times {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 7px;
+
+  input {
+    width: 105px;
+    min-height: 35px;
+    padding: 7px;
+    border: 1px solid $gestion-border;
+    border-radius: 7px;
+    background: white;
+    color: $gestion-ink;
+    font-size: 10px;
+  }
+
+  span {
+    color: $gestion-muted;
+    font-size: 10px;
+  }
+}
+
+.gestion-closed {
+  color: $gestion-red;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.gestion-form-footer {
+  display: flex;
+  justify-content: flex-end;
+  padding-top: 20px;
+  margin-top: 10px;
+  border-top: 1px solid $gestion-border;
+}
+
+.gestion-exceptions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.gestion-exception {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  padding: 17px;
+  border: 1px solid $gestion-border;
+  border-radius: 10px;
+
+  > div:first-child {
+    strong,
+    span,
+    small {
+      display: block;
+    }
+
+    strong {
+      font-size: 12px;
+    }
+
+    span {
+      margin-top: 5px;
+      color: $gestion-primary;
+      font-size: 10px;
+      font-weight: 700;
+    }
+
+    small {
+      margin-top: 5px;
+      color: $gestion-muted;
+      font-size: 10px;
+    }
+  }
+}
+
+// ======================================================
+// ANNULATIONS DE LEÇONS
+// ======================================================
+
+.gestion-cancellation-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.gestion-cancellation {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  padding: 16px;
+  border: 1px solid $gestion-border;
+  border-radius: 11px;
+  background: white;
+
+  &.cancelled {
+    border-left: 3px solid $gestion-red;
+  }
+
+  &.pending {
+    border-left: 3px solid $gestion-orange;
+  }
+
+  > div:first-child {
+    min-width: 0;
+  }
+
+  strong {
+    display: block;
+    font-size: 11px;
+  }
+
+  p {
+    margin: 6px 0;
+    color: $gestion-muted;
+    font-size: 10px;
+    line-height: 1.6;
+  }
+
+  small {
+    color: $gestion-muted;
+    font-size: 9px;
+  }
+}
+
+.gestion-cancellation-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+// ======================================================
+// STAGES POST-PERMIS
+// ======================================================
+
+.gestion-stage-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.gestion-stage-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  padding: 15px 0;
+  border-bottom: 1px solid $gestion-border;
+
+  &:last-child {
+    border-bottom: 0;
+  }
+
+  strong,
+  span {
+    display: block;
+  }
+
+  strong {
+    font-size: 12px;
+  }
+
+  span {
+    margin-top: 6px;
+    color: $gestion-muted;
+    font-size: 10px;
+  }
+}
+
+.gestion-stage-capacity {
+  color: $gestion-primary;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.gestion-stage-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 15px;
+}
+
+.gestion-stage-card {
+  padding: 20px;
+  border: 1px solid $gestion-border;
+  border-radius: 12px;
+  background: #fdfcfd;
+
+  h3 {
+    margin: 17px 0;
+    font-size: 16px;
+  }
+}
+
+.gestion-stage-card-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.gestion-stage-dates {
+  display: grid;
+  grid-template-columns: 75px 1fr;
+  gap: 9px;
+  padding: 14px 0;
+  border-top: 1px solid $gestion-border;
+  border-bottom: 1px solid $gestion-border;
+
+  span {
+    color: $gestion-muted;
+    font-size: 10px;
+  }
+
+  strong {
+    font-size: 10px;
+  }
+}
+
+.gestion-capacity {
+  padding: 15px 0;
+
+  > div:first-child {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 9px;
+
+    span {
+      color: $gestion-muted;
+      font-size: 10px;
+    }
+
+    strong {
+      font-size: 10px;
+    }
+  }
+}
+
+.gestion-capacity-bar {
+  height: 7px;
+  border-radius: 20px;
+  background: #eee9ed;
+  overflow: hidden;
+
+  span {
+    display: block;
+    height: 100%;
+    border-radius: inherit;
+    background: $gestion-primary;
+  }
+}
+
+// ======================================================
+// ROUE / GAGNANTS
+// ======================================================
+
+.gestion-wheel-highlight {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 20px;
+  margin-bottom: 20px;
+  border: 1px solid #f1d9e1;
+  border-radius: 12px;
+  background: linear-gradient(110deg, #fff4f7, #fff);
+
+  > span {
+    display: grid;
+    place-items: center;
+    width: 46px;
+    height: 46px;
+    flex-shrink: 0;
+    border-radius: 13px;
+    background: $gestion-light;
+    color: $gestion-primary;
+    font-size: 23px;
+  }
+
+  strong {
+    display: block;
+    font-size: 13px;
+  }
+
+  p {
+    margin: 5px 0 0;
+    color: $gestion-muted;
+    font-size: 10px;
+    line-height: 1.6;
+  }
+}
+
+.gestion-winner-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.gestion-winner-card {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  min-width: 0;
+  padding: 16px;
+  border: 1px solid $gestion-border;
+  border-radius: 11px;
+  background: white;
+
+  > span {
+    display: grid;
+    place-items: center;
+    width: 38px;
+    height: 38px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: $gestion-orange-bg;
+    color: $gestion-orange;
+    font-size: 17px;
+  }
+
+  > div {
+    flex: 1;
+    min-width: 0;
+  }
+
+  strong {
+    display: block;
+    font-size: 11px;
+  }
+
+  small {
+    display: block;
+    margin-top: 5px;
+    color: $gestion-muted;
+    font-size: 10px;
+    overflow-wrap: anywhere;
+  }
+}
+
+.gestion-winner-prize {
+  display: inline-flex;
+  padding: 6px 9px;
+  margin-top: 7px;
+  border-radius: 20px;
+  background: $gestion-light;
+  color: $gestion-primary;
+  font-size: 9px;
+  font-weight: 800;
+}
+
+// ======================================================
+// EMAILS AUTOMATIQUES
+// ======================================================
+
+.gestion-email-notice {
+  padding: 16px 18px;
+  margin-bottom: 20px;
+  border: 1px solid #f1d9e1;
+  border-radius: 10px;
+  background: $gestion-tint;
+
+  strong {
+    color: $gestion-dark;
+    font-size: 11px;
+  }
+
+  p {
+    margin: 6px 0 0;
+    color: $gestion-muted;
+    font-size: 10px;
+    line-height: 1.7;
+  }
+}
+
+.gestion-email-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.gestion-email-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 17px;
+  border: 1px solid $gestion-border;
+  border-radius: 11px;
+  background: white;
+}
+
+.gestion-email-icon {
+  display: grid;
+  place-items: center;
+  width: 43px;
+  height: 43px;
+  flex-shrink: 0;
+  border-radius: 11px;
+  background: $gestion-light;
+  color: $gestion-primary;
+  font-size: 19px;
+}
+
+.gestion-email-info {
+  flex: 1;
+  min-width: 0;
+
+  strong,
+  span {
+    display: block;
+  }
+
+  strong {
+    font-size: 12px;
+  }
+
+  span {
+    margin-top: 5px;
+    color: $gestion-muted;
+    font-size: 10px;
+  }
+
+  p {
+    margin: 7px 0 0;
+    color: $gestion-muted;
+    font-size: 10px;
+  }
+}
+
+.gestion-email-recipient {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 8px;
+  color: $gestion-primary;
+  font-size: 10px;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.gestion-email-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 7px;
+
+  button {
+    padding: 8px 10px;
+    border: 1px solid $gestion-border;
+    border-radius: 7px;
+    background: white;
+    color: $gestion-ink;
+    font-size: 9px;
+    font-weight: 700;
+
+    &:hover {
+      border-color: $gestion-primary;
+      color: $gestion-primary;
+    }
+  }
+
+  .gestion-send-button {
+    border-color: $gestion-primary;
+    background: $gestion-primary;
+    color: white;
+
+    &:hover {
+      background: $gestion-dark;
+      color: white;
+    }
+  }
+}
+
+.gestion-email-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 10px;
+  border-radius: 7px;
+  background: $gestion-green-bg;
+  color: $gestion-green;
+  font-size: 9px;
+  font-weight: 800;
+}
+
+// ======================================================
+// FORMULAIRES / MODALES
+// ======================================================
+
+.gestion-modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(29, 22, 28, 0.58);
+  backdrop-filter: blur(5px);
+  overflow-y: auto;
+}
+
+.gestion-modal {
+  position: relative;
+  width: 100%;
+  max-width: 570px;
+  max-height: calc(100vh - 40px);
+  padding: 30px;
+  border-radius: 16px;
+  background: white;
+  box-shadow: 0 20px 70px rgba(0, 0, 0, 0.18);
+  overflow-y: auto;
+  animation: gestion-modal-in 0.2s ease;
+
+  &.large {
+    max-width: 780px;
+  }
+
+  h2 {
+    margin: 10px 0 23px;
+    font-size: 23px;
+    font-weight: 800;
+  }
+
+  form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  form > label {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    color: $gestion-ink;
+    font-size: 11px;
+    font-weight: 700;
+  }
+
+  input:not([type="checkbox"]),
+  input:not([type="radio"]):not([type="file"]),
+  select,
+  textarea {
+    width: 100%;
+    min-height: 41px;
+    padding: 11px 12px;
+    border: 1px solid $gestion-border;
+    border-radius: 8px;
+    background: #fff;
+    color: $gestion-ink;
+    font-size: 11px;
+    transition: border-color 0.2s;
+
+    &:focus {
+      border-color: $gestion-primary;
+      outline: none;
+    }
+
+    &::placeholder {
+      color: #b3adb4;
+    }
+  }
+
+  textarea {
+    min-height: 90px;
+    resize: vertical;
+    line-height: 1.6;
+  }
+
+  form > .gestion-primary-button {
+    width: 100%;
+    margin-top: 8px;
+  }
+}
+
+@keyframes gestion-modal-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.99);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.gestion-modal-close {
+  position: absolute;
+  top: 17px;
+  right: 17px;
+  display: grid;
+  place-items: center;
+  width: 31px;
+  height: 31px;
+  border: 1px solid $gestion-border;
+  border-radius: 8px;
+  background: white;
+  color: $gestion-muted;
+  font-size: 21px;
+
+  &:hover {
+    background: $gestion-light;
+    color: $gestion-primary;
+  }
+}
+
+.gestion-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+
+  > label {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    color: $gestion-ink;
+    font-size: 11px;
+    font-weight: 700;
+  }
+}
+
+.gestion-checkbox-label {
+  display: flex;
+  flex-direction: row !important;
+  align-items: center;
+  gap: 9px !important;
+
+  input {
+    accent-color: $gestion-primary;
+  }
+}
+
+.gestion-detail-list {
+  padding: 15px;
+  margin-bottom: 20px;
+  border-radius: 10px;
+  background: $gestion-background;
+
+  p {
+    margin: 9px 0;
+    color: $gestion-muted;
+    font-size: 11px;
+    line-height: 1.6;
+
+    strong {
+      color: $gestion-ink;
+    }
+  }
+}
+
+.gestion-modal-note {
+  margin-bottom: 20px;
+  color: $gestion-muted;
+  font-size: 11px;
+  line-height: 1.7;
+}
+
+// ======================================================
+// CONFIRMATION
+// ======================================================
+
+.gestion-confirmation {
+  width: 100%;
+  max-width: 420px;
+  padding: 30px;
+  border-radius: 16px;
+  background: white;
+  text-align: center;
+  box-shadow: 0 20px 70px rgba(0, 0, 0, 0.18);
+
+  h2 {
+    margin: 14px 0 9px;
+    font-size: 20px;
+  }
+
+  p {
+    color: $gestion-muted;
+    font-size: 12px;
+    line-height: 1.7;
+  }
+}
+
+.gestion-confirmation-icon {
+  display: grid;
+  place-items: center;
+  width: 45px;
+  height: 45px;
+  margin: 0 auto;
+  border-radius: 50%;
+  background: $gestion-light;
+  color: $gestion-primary;
+  font-size: 20px;
+  font-weight: 900;
+}
+
+.gestion-modal-actions {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 22px;
+
+  button {
+    flex: 1;
+  }
+}
+
+// ======================================================
+// FOOTER
+// ======================================================
+
+.gestion-footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  padding: 20px 3px;
+  color: $gestion-muted;
+  font-size: 10px;
+}
+
+// ======================================================
+// TABLETTES
+// ======================================================
+
+@media (max-width: 1050px) {
+  .gestion-navigation {
+    justify-content: flex-start;
+  }
+
+  .gestion-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .gestion-quick-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .gestion-email-card {
+    flex-wrap: wrap;
+  }
+
+  .gestion-email-actions {
+    width: 100%;
+    justify-content: flex-start;
+  }
+}
+
+// ======================================================
+// MOBILES
+// ======================================================
+
+@media (max-width: 650px) {
+  .gestion-interne {
+    padding: 28px 13px;
+  }
+
+  .gestion-header {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  .gestion-header-user {
+    width: 100%;
+  }
+
+  .gestion-welcome {
+    align-items: flex-start;
+    flex-direction: column;
+    padding: 21px;
+  }
+
+  .gestion-stats {
+    gap: 10px;
+  }
+
+  .gestion-stat-card {
+    padding: 16px;
+
+    strong {
+      font-size: 26px;
+    }
+  }
+
+  .gestion-quick-actions,
+  .gestion-section {
+    padding: 17px;
+  }
+
+  .gestion-quick-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 9px;
+
+    button {
+      padding: 14px;
+    }
+  }
+
+  .gestion-section-heading {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 13px;
+
+    h2 {
+      font-size: 18px;
+    }
+  }
+
+  .gestion-announcement-grid,
+  .gestion-stage-grid,
+  .gestion-winner-list {
+    grid-template-columns: 1fr;
+  }
+
+  .gestion-announcement-row {
+    flex-wrap: wrap;
+  }
+
+  .gestion-announcement-row > .gestion-status {
+    margin-left: 52px;
+  }
+
+  .gestion-toolbar,
+  .gestion-user-tools {
+    align-items: stretch;
+    flex-direction: column;
+
+    input,
+    select {
+      width: 100%;
+      max-width: none;
+    }
+  }
+
+  .gestion-document {
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+
+  .gestion-document-info {
+    flex: 1 1 calc(100% - 65px);
+  }
+
+  .gestion-document-actions {
+    width: 100%;
+    justify-content: flex-start;
+  }
+
+  .gestion-schedule-row {
+    grid-template-columns: 75px 45px minmax(0, 1fr);
+    gap: 8px;
+    padding: 15px 0;
+  }
+
+  .gestion-schedule-times {
+    grid-column: 1 / -1;
+    padding-left: 3px;
+  }
+
+  .gestion-exception,
+  .gestion-cancellation {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .gestion-cancellation-actions {
+    width: 100%;
+  }
+
+  .gestion-stage-row {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .gestion-email-card {
+    align-items: flex-start;
+  }
+
+  .gestion-email-info {
+    flex-basis: calc(100% - 65px);
+  }
+
+  .gestion-email-actions {
+    justify-content: flex-start;
+  }
+
+  .gestion-form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .gestion-modal-overlay {
+    align-items: flex-start;
+    padding: 12px;
+  }
+
+  .gestion-modal {
+    max-height: calc(100dvh - 24px);
+    padding: 23px 18px;
+    margin: auto 0;
+  }
+
+  .gestion-confirmation {
+    padding: 24px 18px;
+  }
+
+  .gestion-modal-actions {
+    flex-direction: column;
+  }
+
+  .gestion-footer {
+    flex-direction: column;
+  }
+}
+
+// ======================================================
+// ACCESSIBILITÉ
+// ======================================================
+
+@media (prefers-reduced-motion: reduce) {
+  .gestion-interne *,
+  .gestion-interne *::before,
+  .gestion-interne *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -46,16 +46,16 @@ function Navbar() {
 
         <div className="logo__text">
           <p>Ecsr Rafa</p>
-          <span className="separator"></span>
+          {/* <span className="separator"></span> */}
 
-          <NavLink
+          {/* <NavLink
             to="/label-qualite"
             className="logo__sub"
             onClick={closeMenu}
           >
             <span>Label qualité</span>
             <img src={LogoLabel} alt="Label qualité" />
-          </NavLink>
+          </NavLink> */}
         </div>
       </div>
 

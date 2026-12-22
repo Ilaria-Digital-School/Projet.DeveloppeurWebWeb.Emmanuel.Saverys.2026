@@ -207,7 +207,7 @@ const Offres = () => {
             price: "150€",
             description:
               "Stage de sensibilisation permettant de réduire la période probatoire et d'atteindre les 12 points plus rapidement : 2 ans au lieu de 3 ans (conduite classique) ou 1,5 an au lieu de 2 ans (conduite accompagnée).",
-            link: "/contact#stage-post-permis",
+            link: "/?annonces=1",
           },
 
 

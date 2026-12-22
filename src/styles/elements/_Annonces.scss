@@ -1,0 +1,1337 @@
+
+@use "../variables" as *;
+@use "../mixins" as *;
+
+// ======================================================
+// COULEURS
+// ======================================================
+
+$annonces-primary: #d12d5d;
+$annonces-primary-medium: #c92453;
+$annonces-primary-dark: #b11f4a;
+
+$annonces-secondary: #bd7133;
+$annonces-text: #292b2e;
+$annonces-muted: #696969;
+$annonces-border: #e8e4df;
+
+$annonces-pink-light: #fff5f8;
+$annonces-pink-soft: #fff8fa;
+$annonces-pink-border: #f0d7df;
+
+// ======================================================
+// OVERLAY
+// ======================================================
+
+.annonces-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483647;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(25, 27, 30, 0.62);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+}
+
+// ======================================================
+// MODALE
+// ======================================================
+
+.annonces-modal {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: min(93vw, 940px);
+  height: min(680px, 89vh);
+  height: min(680px, 89dvh);
+  min-height: 0;
+  overflow: hidden;
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  border-radius: 15px;
+  background: #fff;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+
+  // ====================================================
+  // EN-TÊTE
+  // ====================================================
+
+  .annonces-header {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-shrink: 0;
+    min-height: 110px;
+    padding: 21px 78px 21px 35px;
+    background: $annonces-primary;
+    color: #fff;
+  }
+
+  .annonces-header__main {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    min-width: 0;
+  }
+
+  .annonces-header__icon {
+    display: none;
+  }
+
+  .annonces-header__text {
+    min-width: 0;
+  }
+
+  .annonces-header h2 {
+    margin: 0;
+    color: #fff;
+    font-size: clamp(29px, 3vw, 36px);
+    font-weight: 750;
+    line-height: 1.15;
+    letter-spacing: -0.5px;
+
+    span {
+      font-weight: 450;
+    }
+  }
+
+  .annonces-header__text p {
+    margin: 7px 0 0;
+    color: rgba(255, 255, 255, 0.92);
+    font-size: 14.5px;
+    line-height: 1.5;
+  }
+  
+
+  // ====================================================
+  // CROIX DE FERMETURE
+  // ====================================================
+
+  .annonces-close {
+    position: absolute;
+    top: 50%;
+    right: 25px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 43px;
+    height: 43px;
+    padding: 0;
+    border: 1px solid rgba(255, 255, 255, 0.45);
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.08);
+    color: #fff;
+    font-size: 19px;
+    cursor: pointer;
+    transform: translateY(-50%);
+    transition: background 0.2s ease, border-color 0.2s ease;
+
+    &:hover {
+      border-color: rgba(255, 255, 255, 0.8);
+      background: rgba(255, 255, 255, 0.2);
+    }
+
+    &:focus-visible {
+      outline: 3px solid rgba(255, 255, 255, 0.65);
+      outline-offset: 3px;
+    }
+  }
+
+  // ====================================================
+  // CONTENU GÉNÉRAL
+  //
+  // C'est l'unique zone qui défile.
+  // Le footer est son dernier enfant dans le JSX.
+  // Il reste donc naturellement sous le contenu.
+  // ====================================================
+
+  .annonces-content {
+    flex: 1;
+    min-height: 0;
+    overflow-x: hidden;
+    overflow-y: auto;
+    padding: 29px 35px 28px;
+    scrollbar-width: thin;
+    scrollbar-color: #d7d0ca transparent;
+
+    &::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    &::-webkit-scrollbar-thumb {
+      border-radius: 10px;
+      background: #d7d0ca;
+    }
+
+    &::-webkit-scrollbar-track {
+      background: transparent;
+    }
+  }
+
+  .annonces-section-label {
+    display: inline-block;
+    margin-bottom: 7px;
+    color: $annonces-primary-medium;
+    font-size: 11.5px;
+    font-weight: 750;
+    letter-spacing: 1px;
+  }
+
+  // ====================================================
+  // LISTE DES ANNONCES
+  // ====================================================
+
+  .annonces-list {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+  }
+
+  .annonces-list__heading {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 15px;
+
+    h3 {
+      margin: 0;
+      color: $annonces-text;
+      font-size: 26px;
+      font-weight: 750;
+      line-height: 1.2;
+      letter-spacing: -0.4px;
+    }
+  }
+
+  .annonces-count {
+    flex-shrink: 0;
+    padding: 7px 13px;
+    border: 1px solid $annonces-pink-border;
+    border-radius: 20px;
+    background: $annonces-pink-light;
+    color: $annonces-primary-dark;
+    font-size: 12.5px;
+    font-weight: 750;
+  }
+
+  .annonces-list__items {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+// ======================================================
+// LIEN EN SAVOIR PLUS
+// ======================================================
+
+.annonce-info__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 8px;
+
+  color: #d12d5d;
+  font-size: 0.9rem;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+
+  transition:
+    color 0.2s ease,
+    gap 0.2s ease;
+
+  svg {
+    font-size: 0.75rem;
+    transition: transform 0.2s ease;
+  }
+
+  &:hover {
+    color: #b11f4a;
+    gap: 10px;
+
+    svg {
+      transform: translateX(3px);
+    }
+  }
+
+  &:focus-visible {
+    outline: 2px solid #d12d5d;
+    outline-offset: 4px;
+    border-radius: 3px;
+  }
+}
+  // ====================================================
+  // CARTES D'ANNONCES
+  // ====================================================
+
+  .annonce-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 0;
+    min-width: 0;
+    min-height: 182px;
+    padding: 22px;
+    border: 1px solid $annonces-border;
+    border-radius: 11px;
+    background: #fff;
+    color: inherit;
+    text-align: left;
+    cursor: pointer;
+    transition:
+      border-color 0.2s ease,
+      background-color 0.2s ease,
+      box-shadow 0.2s ease;
+
+    &:hover {
+      border-color: rgba($annonces-primary, 0.5);
+      background: $annonces-pink-light;
+      box-shadow: 0 5px 16px rgba($annonces-primary, 0.07);
+
+      .annonce-card__action {
+        color: $annonces-primary-dark;
+      }
+    }
+
+    &:focus-visible {
+      outline: 3px solid rgba($annonces-primary, 0.25);
+      outline-offset: 3px;
+    }
+  }
+
+  .annonce-card__icon,
+  .annonce-card__arrow {
+    display: none;
+  }
+
+  .annonce-card__content {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: flex-start;
+    min-width: 0;
+  }
+
+  .annonce-card__category {
+    margin-bottom: 9px;
+    color: $annonces-primary-medium;
+    font-size: 11.5px;
+    font-weight: 750;
+    letter-spacing: 0.7px;
+  }
+
+  .annonce-card__title {
+    color: $annonces-text;
+    font-size: 21px;
+    font-weight: 750;
+    line-height: 1.3;
+  }
+
+  .annonce-card__description {
+    margin-top: 8px;
+    color: $annonces-muted;
+    font-size: 14.5px;
+    line-height: 1.55;
+  }
+
+  .annonce-card__action {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: auto;
+    padding-top: 18px;
+    color: $annonces-primary;
+    font-size: 14.5px;
+    font-weight: 700;
+    transition: color 0.2s ease;
+
+    svg {
+      font-size: 12px;
+    }
+  }
+
+  // ====================================================
+  // FOOTER DE CONTACT
+  //
+  // Aucun position: fixed ou sticky.
+  // Le footer est placé après les vues dans le JSX.
+  // Il est atteint en descendant jusqu'en bas.
+  // ====================================================
+
+  .annonces-modal-footer {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 11px;
+    margin-top: 30px;
+    padding: 18px 28px 17px;
+    border-top: 1px solid #eee5e8;
+    background: #fff;
+
+    > p {
+      margin: 0;
+      color: #777;
+      font-size: 13.5px;
+      line-height: 1.45;
+      text-align: center;
+    }
+  }
+
+  .annonces-footer__contacts {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px 20px;
+
+    a {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 13px;
+      border: 1px solid $annonces-pink-border;
+      border-radius: 7px;
+      background: $annonces-pink-light;
+      color: $annonces-primary-dark;
+      font-size: 13.5px;
+      font-weight: 700;
+      text-decoration: none;
+      transition:
+        background-color 0.2s ease,
+        border-color 0.2s ease,
+        color 0.2s ease;
+
+      svg {
+        flex-shrink: 0;
+        color: $annonces-primary;
+        font-size: 13px;
+      }
+
+      &:hover {
+        border-color: $annonces-primary;
+        background: $annonces-primary;
+        color: #fff;
+
+        svg {
+          color: #fff;
+        }
+      }
+
+      &:focus-visible {
+        outline: 3px solid rgba($annonces-primary, 0.25);
+        outline-offset: 3px;
+      }
+    }
+  }
+
+  // ====================================================
+  // DÉTAIL D'ANNONCE
+  // ====================================================
+
+  .annonce-detail {
+    display: flex;
+    flex-direction: column;
+    gap: 19px;
+  }
+
+  // ====================================================
+  // BOUTON RETOUR
+  // ====================================================
+
+  .annonce-back {
+    display: inline-flex;
+    align-items: center;
+    align-self: flex-start;
+    gap: 10px;
+    min-height: 43px;
+    padding: 8px 14px;
+    border: 1px solid $annonces-pink-border;
+    border-radius: 8px;
+    background: $annonces-pink-light;
+    color: $annonces-primary-dark;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition:
+      color 0.2s ease,
+      background-color 0.2s ease,
+      border-color 0.2s ease;
+
+    &:hover {
+      border-color: $annonces-primary;
+      background: $annonces-primary;
+      color: #fff;
+    }
+
+    &:focus-visible {
+      outline: 3px solid rgba($annonces-primary, 0.25);
+      outline-offset: 3px;
+    }
+
+    svg {
+      font-size: 15px;
+    }
+  }
+
+  .annonce-detail__heading {
+    display: flex;
+    align-items: center;
+    gap: 0;
+
+    h3 {
+      margin: 0;
+      color: $annonces-text;
+      font-size: 26px;
+      font-weight: 750;
+      line-height: 1.2;
+    }
+  }
+
+  .annonce-detail__icon {
+    display: none;
+  }
+
+  // ====================================================
+  // PROCHAINE SESSION
+  // ====================================================
+
+  .annonce-info {
+    display: block;
+    padding: 20px 22px;
+    border: 1px solid $annonces-pink-border;
+    border-left: 4px solid $annonces-primary;
+    border-radius: 9px;
+    background: $annonces-pink-soft;
+  }
+
+  .annonce-info__icon {
+    display: none;
+  }
+
+  .annonce-info__content {
+    min-width: 0;
+  }
+
+  .annonce-info__label {
+    display: block;
+    margin-bottom: 8px;
+    color: $annonces-primary-medium;
+    font-size: 11.5px;
+    font-weight: 800;
+    letter-spacing: 0.9px;
+  }
+
+  .annonce-info__content strong {
+    display: block;
+    color: $annonces-text;
+    font-size: 18.5px;
+    font-weight: 750;
+    line-height: 1.4;
+  }
+
+  .annonce-info__content p {
+    margin: 9px 0 0;
+    color: $annonces-muted;
+    font-size: 14.5px;
+    line-height: 1.6;
+  }
+
+  // ====================================================
+  // FORMULAIRE
+  // ====================================================
+
+  .annonce-form-container {
+    padding: 24px;
+    border: 1px solid $annonces-border;
+    border-radius: 10px;
+    background: #fff;
+  }
+
+  .annonce-form-container__heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 22px;
+
+    h4 {
+      margin: 0;
+      color: $annonces-text;
+      font-size: 20px;
+      font-weight: 750;
+    }
+
+    p {
+      margin: 8px 0 0;
+      color: #747474;
+      font-size: 14.5px;
+      line-height: 1.5;
+    }
+  }
+
+  .annonce-form-container__icon {
+    display: none;
+  }
+
+  .annonce-form {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  .annonce-form__fields {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 19px 20px;
+  }
+
+  .annonce-form__field {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    min-width: 0;
+
+    label {
+      color: #444;
+      font-size: 14px;
+      font-weight: 650;
+    }
+  }
+
+  .annonce-form__field--full {
+    grid-column: 1 / -1;
+  }
+
+  .annonce-input {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    height: 48px;
+    padding: 0 14px;
+    border: 1px solid #dedbd7;
+    border-radius: 8px;
+    background: #fff;
+    transition:
+      border-color 0.2s ease,
+      box-shadow 0.2s ease;
+
+    &:focus-within {
+      border-color: $annonces-primary;
+      box-shadow: 0 0 0 3px rgba($annonces-primary, 0.1);
+    }
+
+    > svg {
+      display: none;
+    }
+
+    input {
+      width: 100%;
+      min-width: 0;
+      height: 100%;
+      padding: 0;
+      border: 0;
+      outline: none;
+      background: transparent;
+      color: $annonces-text;
+      font-family: inherit;
+      font-size: 14.5px;
+
+      &::placeholder {
+        color: #a19c97;
+      }
+    }
+  }
+
+  // ====================================================
+  // BOUTON M'INFORMER
+  //
+  // Animation discrète au survol.
+  // Le fond reste toujours rose.
+  // Aucun flash blanc, aucun filtre lumineux.
+  // ====================================================
+
+  .annonce-submit {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 13px;
+    width: 100%;
+    min-height: 53px;
+    margin-top: 4px;
+    padding: 13px 22px;
+    border: 1px solid $annonces-primary-dark;
+    border-radius: 9px;
+
+    // Fond explicite sur tous les états.
+    background-color: $annonces-primary;
+    background-image: linear-gradient(
+      135deg,
+      $annonces-primary 0%,
+      $annonces-primary-dark 100%
+    );
+
+    box-shadow: 0 4px 11px rgba($annonces-primary-dark, 0.2);
+    color: #fff;
+    font-family: inherit;
+    font-size: 14.5px;
+    font-weight: 750;
+    cursor: pointer;
+
+    // Uniquement des transitions discrètes.
+    transition:
+      transform 0.18s ease,
+      box-shadow 0.18s ease,
+      border-color 0.18s ease;
+
+    -webkit-tap-highlight-color: transparent;
+
+    &:hover:not(:disabled) {
+      border-color: $annonces-primary-dark;
+      background-color: $annonces-primary;
+      background-image: linear-gradient(
+        135deg,
+        $annonces-primary 0%,
+        $annonces-primary-dark 100%
+      );
+      box-shadow: 0 7px 15px rgba($annonces-primary-dark, 0.24);
+      color: #fff;
+      transform: translateY(-2px);
+    }
+
+    &:active:not(:disabled) {
+      border-color: $annonces-primary-dark;
+      background-color: $annonces-primary;
+      background-image: linear-gradient(
+        135deg,
+        $annonces-primary 0%,
+        $annonces-primary-dark 100%
+      );
+      box-shadow: 0 3px 7px rgba($annonces-primary-dark, 0.2);
+      color: #fff;
+      transform: translateY(0);
+    }
+
+    &:focus-visible {
+      outline: 3px solid rgba($annonces-primary, 0.3);
+      outline-offset: 3px;
+    }
+
+    &:disabled {
+      border-color: #bd8292;
+      background-color: #bd8292;
+      background-image: none;
+      box-shadow: none;
+      color: #fff;
+      opacity: 0.75;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    svg {
+      flex-shrink: 0;
+      color: #fff;
+      font-size: 13px;
+      transition: transform 0.18s ease;
+    }
+
+    &:hover:not(:disabled) svg {
+      transform: translateX(3px);
+    }
+  }
+
+  .annonce-legal {
+    margin: 12px 0 0;
+    color: #89847f;
+    font-size: 12px;
+    line-height: 1.5;
+    text-align: center;
+  }
+
+  .annonce-error {
+    margin: 12px 0 0;
+    color: #b34242;
+    font-size: 13px;
+    line-height: 1.5;
+    text-align: center;
+  }
+
+  // ====================================================
+  // CONFIRMATION
+  // ====================================================
+
+  .annonce-success {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 19px;
+    border: 1px solid #d6e8db;
+    border-radius: 9px;
+    background: #f3f8f4;
+
+    > div {
+      flex: 1;
+      min-width: 0;
+    }
+
+    strong {
+      display: block;
+      color: #34764b;
+      font-size: 15.5px;
+      font-weight: 750;
+    }
+
+    p {
+      margin: 6px 0 0;
+      color: #66836e;
+      font-size: 13.5px;
+      line-height: 1.5;
+    }
+
+    > button {
+      flex-shrink: 0;
+      padding: 10px 15px;
+      border: 0;
+      border-radius: 6px;
+      background: #34764b;
+      color: #fff;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+
+      &:hover {
+        background: #28623c;
+      }
+    }
+  }
+
+  .annonce-success__icon {
+    flex-shrink: 0;
+    color: #34764b;
+    font-size: 22px;
+  }
+
+  // ====================================================
+  // SOUTIEN
+  // ====================================================
+
+  .annonce-highlight {
+    padding: 18px 21px;
+    border: 1px solid $annonces-pink-border;
+    border-left: 4px solid $annonces-primary;
+    border-radius: 9px;
+    background: $annonces-pink-soft;
+
+    strong {
+      display: block;
+      color: #302e2b;
+      font-size: 17.5px;
+      font-weight: 750;
+    }
+
+    p {
+      margin: 8px 0 0;
+      color: $annonces-muted;
+      font-size: 14.5px;
+      line-height: 1.55;
+    }
+  }
+
+  .annonce-support-heading {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 15px;
+
+    h4 {
+      margin: 0;
+      color: $annonces-text;
+      font-size: 20px;
+      font-weight: 750;
+    }
+
+    p {
+      margin: 0;
+      color: #777;
+      font-size: 13px;
+      text-align: right;
+    }
+  }
+
+  // ====================================================
+  // TROIS MÉTHODES DE SOUTIEN
+  // ====================================================
+
+  .annonce-support-list {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 13px;
+  }
+
+  .annonce-support-link {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    min-width: 0;
+    min-height: 155px;
+    padding: 18px;
+    border: 1px solid $annonces-border;
+    border-radius: 10px;
+    background: #fff;
+    color: inherit;
+    text-decoration: none;
+    transition:
+      border-color 0.2s ease,
+      background-color 0.2s ease,
+      box-shadow 0.2s ease;
+
+    &:hover {
+      border-color: rgba($annonces-primary, 0.5);
+      background: $annonces-pink-light;
+      box-shadow: 0 4px 14px rgba($annonces-primary, 0.06);
+
+      .annonce-support-link__content strong {
+        color: $annonces-primary-dark;
+      }
+    }
+
+    &:focus-visible {
+      outline: 3px solid rgba($annonces-primary, 0.25);
+      outline-offset: 3px;
+    }
+  }
+
+  .annonce-support-link__number {
+    display: block;
+    margin-bottom: 9px;
+    color: $annonces-primary;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.8px;
+  }
+
+  .annonce-support-link__icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 27px;
+    height: 27px;
+    margin-bottom: 10px;
+    border: 1px solid $annonces-pink-border;
+    border-radius: 7px;
+    background: $annonces-pink-light;
+    color: $annonces-primary;
+
+    svg {
+      color: $annonces-primary;
+      font-size: 12px;
+    }
+  }
+
+  .annonce-support-link__content {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: flex-start;
+    min-width: 0;
+
+    strong {
+      color: #302e2b;
+      font-size: 15.5px;
+      font-weight: 750;
+      line-height: 1.4;
+      transition: color 0.2s ease;
+    }
+
+    small {
+      margin-top: 7px;
+      color: #747474;
+      font-size: 13.5px;
+      line-height: 1.5;
+    }
+  }
+
+  .annonce-support-link__arrow {
+    align-self: flex-end;
+    margin-top: 10px;
+    color: $annonces-primary;
+    font-size: 12px;
+  }
+
+  // ====================================================
+  // MESSAGE DE FIN D'ANNONCE
+  // ====================================================
+
+  .annonces-footer {
+    padding: 3px 0;
+    text-align: center;
+
+    p {
+      margin: 0;
+      color: $annonces-muted;
+      font-size: 13.5px;
+      line-height: 1.5;
+    }
+  }
+
+  // ====================================================
+  // RESPONSIVE - TABLETTE
+  // ====================================================
+
+  @media (max-width: 800px) {
+    width: min(95vw, 740px);
+    height: auto;
+    max-height: 91vh;
+    max-height: 91dvh;
+
+    .annonces-header {
+      min-height: 105px;
+      padding: 19px 72px 19px 26px;
+    }
+
+    .annonces-close {
+      right: 18px;
+    }
+
+    .annonces-content {
+      padding: 25px 26px;
+    }
+
+    .annonce-support-list {
+      gap: 11px;
+    }
+
+    .annonce-support-link {
+      padding: 15px;
+    }
+  }
+
+  // ====================================================
+  // RESPONSIVE - MOBILE
+  // ====================================================
+
+  @media (max-width: 600px) {
+    width: 100%;
+    max-height: 93vh;
+    max-height: 93dvh;
+    border-radius: 12px;
+
+    .annonces-header {
+      min-height: 96px;
+      padding: 16px 62px 16px 19px;
+    }
+
+    .annonces-header__main {
+      padding-right: 0;
+    }
+
+    .annonces-header h2 {
+      font-size: 24px;
+    }
+
+    .annonces-header__text p {
+      font-size: 12.5px;
+    }
+
+    .annonces-close {
+      top: 50%;
+      right: 12px;
+      width: 38px;
+      height: 38px;
+      font-size: 17px;
+    }
+
+    .annonces-content {
+      padding: 21px 18px 23px;
+    }
+
+    .annonces-list {
+      gap: 18px;
+    }
+
+    .annonces-list__heading {
+      align-items: flex-start;
+
+      h3 {
+        font-size: 22px;
+      }
+    }
+
+    .annonces-count {
+      padding: 6px 10px;
+      font-size: 10.5px;
+    }
+
+    .annonces-list__items {
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    .annonce-card {
+      min-height: 150px;
+      padding: 18px;
+    }
+
+    .annonce-card__title {
+      font-size: 19px;
+    }
+
+    .annonce-card__description {
+      font-size: 14px;
+    }
+
+    .annonce-card__action {
+      padding-top: 13px;
+      font-size: 13.5px;
+    }
+
+    .annonces-modal-footer {
+      gap: 9px;
+      margin-top: 25px;
+      padding: 15px 15px 14px;
+
+      > p {
+        font-size: 11.5px;
+      }
+    }
+
+    .annonces-footer__contacts {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 7px;
+      width: 100%;
+
+      a {
+        justify-content: center;
+        min-height: 37px;
+        padding: 7px 10px;
+        font-size: 12.5px;
+      }
+    }
+
+    .annonce-detail {
+      gap: 17px;
+    }
+
+    .annonce-back {
+      min-height: 42px;
+      padding: 8px 12px;
+      font-size: 13.5px;
+    }
+
+    .annonce-detail__heading h3 {
+      font-size: 23px;
+    }
+
+    .annonce-info {
+      padding: 17px;
+    }
+
+    .annonce-info__content strong {
+      font-size: 17.5px;
+    }
+
+    .annonce-info__content p {
+      font-size: 13.5px;
+    }
+
+    .annonce-form-container {
+      padding: 20px 17px;
+    }
+
+    .annonce-form-container__heading {
+      margin-bottom: 19px;
+
+      h4 {
+        font-size: 18px;
+      }
+
+      p {
+        font-size: 13.5px;
+      }
+    }
+
+    .annonce-form__fields {
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    .annonce-form__field--full {
+      grid-column: auto;
+    }
+
+    .annonce-form__field label {
+      font-size: 13.5px;
+    }
+
+    .annonce-input {
+      height: 46px;
+    }
+
+    .annonce-input input {
+      font-size: 14px;
+    }
+
+    .annonce-submit {
+      min-height: 50px;
+      margin-top: 5px;
+      padding: 12px 15px;
+      font-size: 13.5px;
+    }
+
+    .annonce-legal {
+      font-size: 11.5px;
+    }
+
+    .annonce-highlight {
+      padding: 16px 17px;
+
+      strong {
+        font-size: 16.5px;
+      }
+
+      p {
+        font-size: 13.5px;
+      }
+    }
+
+    .annonce-support-heading {
+      align-items: flex-start;
+      flex-direction: column;
+      gap: 6px;
+
+      h4 {
+        font-size: 19px;
+      }
+
+      p {
+        font-size: 12.5px;
+        text-align: left;
+      }
+    }
+
+    .annonce-support-list {
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    .annonce-support-link {
+      min-height: 110px;
+      padding: 14px;
+    }
+
+    .annonce-support-link__number {
+      margin-bottom: 7px;
+    }
+
+    .annonce-support-link__icon {
+      width: 25px;
+      height: 25px;
+      margin-bottom: 8px;
+
+      svg {
+        font-size: 11px;
+      }
+    }
+
+    .annonce-support-link__content strong {
+      font-size: 15px;
+    }
+
+    .annonce-support-link__content small {
+      font-size: 12.5px;
+    }
+
+    .annonce-success {
+      align-items: flex-start;
+      flex-wrap: wrap;
+    }
+
+    .annonce-success > button {
+      margin-left: 0;
+    }
+  }
+
+  // ====================================================
+  // RESPONSIVE - PETITS MOBILES
+  // ====================================================
+
+  @media (max-width: 380px) {
+    .annonces-header {
+      min-height: 89px;
+      padding: 13px 58px 13px 15px;
+    }
+
+    .annonces-header h2 {
+      font-size: 22px;
+    }
+
+    .annonces-header__text p {
+      font-size: 11.5px;
+    }
+
+    .annonces-close {
+      right: 10px;
+      width: 35px;
+      height: 35px;
+      font-size: 16px;
+    }
+
+    .annonces-content {
+      padding: 17px 14px 19px;
+    }
+
+    .annonces-list__heading h3 {
+      font-size: 20px;
+    }
+
+    .annonce-card {
+      min-height: 140px;
+      padding: 15px;
+    }
+
+    .annonce-card__title {
+      font-size: 18px;
+    }
+
+    .annonce-detail__heading h3 {
+      font-size: 21px;
+    }
+
+    .annonce-back {
+      min-height: 40px;
+      font-size: 12.5px;
+    }
+
+    .annonce-form-container {
+      padding: 17px 14px;
+    }
+
+    .annonces-modal-footer {
+      padding: 13px 12px 13px;
+    }
+
+    .annonces-footer__contacts a {
+      font-size: 11.5px;
+    }
+  }
+}
+
+// ======================================================
+// ACCESSIBILITÉ : MOUVEMENTS RÉDUITS
+// ======================================================
+
+@media (prefers-reduced-motion: reduce) {
+  .annonces-overlay,
+  .annonces-modal,
+  .annonces-modal * {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
